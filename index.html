@@ -36,7 +36,7 @@ h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,6vw,54px)/1.05 "LX
 .steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
 .steps li.done{background:rgba(255,255,255,.2);color:#fff}
 .steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
-.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:6px}
+.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:6px;overflow:visible}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;padding-top:28px;padding-bottom:56px}
 .card{background:var(--tag);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
 h2{font:700 clamp(26px,3.4vw,32px)/1.15 "LXGW WenKai TC","Noto Sans TC",serif;margin:0 0 6px}
@@ -256,32 +256,28 @@ let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
 const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.8}l${h*.2}-${h*.45}h-${h*.12}z" fill="${c}"/><path d="M${x} ${b-h}l${h*.12} ${h*.2}q-${h*.12} 5-${h*.24} 0z" fill="#e8f0ff"/>`;
 /* 彩蛋小屋：窗戶 2×3 格，上排 ㄘㄞˇ、下排 ㄉㄢˋ，目前只有淡淡的輪廓（空格）。之後收集到方塊就填進對應格子 */
 const EGG=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'];
-const house=cx=>{const L=cx-62,R=cx+62,T=80,B=FLOOR-2,wx=cx-37,wy=92,P=22,G=4;
-  const planks=Array.from({length:11},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+8+i*14}" y2="${T+8+i*14}" stroke="#5e2a22" stroke-width="1.4"/>`).join('');
-  const panes=EGG.map((c,i)=>{const x=wx+G+(i%3)*(P+G),y=wy+G+Math.floor(i/3)*(P+G);
-    return`<g class="pane" data-i="${i}"><rect x="${x}" y="${y}" width="${P}" height="${P}" rx="2" fill="url(#winGlow)"/><text x="${x+P/2}" y="${y+P/2+1}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="none" stroke="#b9772f" stroke-width=".8" stroke-dasharray="2 1.6" opacity=".55">${c}</text></g>`}).join('');
+const house=cx=>{const W=128,L=cx-W/2,R=cx+W/2,B=154,T=B-54,ap=T-36,wx=cx-6,wy=T+9,P=15,G=2;
+  const logs=Array.from({length:6},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+6+i*9}" y2="${T+6+i*9}" stroke="#4e2a22" stroke-width="1"/>`).join('');
+  const panes=EGG.map((c,i)=>`<rect class="pane" data-i="${i}" x="${wx+G+(i%3)*(P+G)}" y="${wy+G+Math.floor(i/3)*(P+G)}" width="${P}" height="${P}" fill="url(#winGlow)"/>`).join('');
   return`<g id="eggHouse">
-  <ellipse cx="${cx}" cy="${B+1}" rx="88" ry="7" fill="#ffd27a" opacity=".18"/>
-  <rect x="${cx+30}" y="${T-38}" width="14" height="30" fill="#4a2d2a"/><rect x="${cx+28}" y="${T-42}" width="18" height="6" rx="2" fill="#efeff7"/>
-  <rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="#7d3529"/>${planks}
-  <path d="M${L-12} ${T+4}L${cx} ${T-40}L${R+12} ${T+4}z" fill="#3a2430"/>
-  <path d="M${L-14} ${T+5}L${cx} ${T-42}L${R+14} ${T+5}l-5 3q-6-4-11 1q-6-5-12 0L${cx} ${T-30}l-22 13q-6-4-12 1q-6-5-11 0z" fill="#f2f6ff"/>
-  <circle cx="${cx}" cy="${T-14}" r="8" fill="none" stroke="#2f6b3f" stroke-width="4"/><path d="M${cx-3} ${T-6}l3 5 3-5z" fill="#c8323a"/>
-  <rect x="${wx-4}" y="${wy-4}" width="${3*P+4*G+8}" height="${2*P+3*G+8}" rx="3" fill="#4a2620"/>
-  <rect x="${wx}" y="${wy}" width="${3*P+4*G}" height="${2*P+3*G}" fill="#5b3024"/>
+  <rect x="${cx+24}" y="${ap+8}" width="12" height="26" fill="#4a2d2a"/><rect x="${cx+22}" y="${ap+5}" width="16" height="5" rx="2" fill="#eef3ff"/>
+  <rect x="${L}" y="${T}" width="${W}" height="${B-T}" fill="#6e3428"/>${logs}
+  <path d="M${L-8} ${T+2}L${cx} ${ap}L${R+8} ${T+2}z" fill="#33222c"/>
+  <path d="M${L-9} ${T+3}L${cx} ${ap-2}L${R+9} ${T+3}q-4 3-8 0q-5 3-10 0L${cx} ${ap+8}L${L+9} ${T+3}q-5 3-9 0z" fill="#eef3ff"/>
+  <circle cx="${cx}" cy="${T-13}" r="6" fill="#3a2028"/><circle cx="${cx}" cy="${T-13}" r="4.4" fill="#f0b45a" opacity=".8"/>
+  <rect x="${L+14}" y="${B-36}" width="20" height="36" rx="2" fill="#3a1f1a"/><rect x="${L+16}" y="${B-34}" width="16" height="34" fill="#8a4a2a"/><circle cx="${L+28}" cy="${B-17}" r="1.3" fill="#e8b84a"/>
+  <rect x="${wx-2}" y="${wy-2}" width="${3*P+4*G+4}" height="${2*P+3*G+4}" fill="#3a1f1a"/>
+  <rect x="${wx}" y="${wy}" width="${3*P+4*G}" height="${2*P+3*G}" fill="#4a2a20"/>
   <g id="eggWin">${panes}</g>
-  <rect x="${wx-7}" y="${wy+2*P+3*G+3}" width="${3*P+4*G+14}" height="5" rx="2" fill="#f2f6ff"/>
-  <rect x="${L-3}" y="${T+76}" width="${R-L+6}" height="5" fill="#4a2620"/>
-  <rect x="${cx-14}" y="${T+92}" width="28" height="${B-T-92}" rx="3" fill="#4a2620"/><rect x="${cx-11}" y="${T+95}" width="22" height="${B-T-95}" rx="2" fill="#a0562e"/><circle cx="${cx+6}" cy="${T+122}" r="1.6" fill="#f3c04a"/>
-  <rect x="${L+10}" y="${T+96}" width="20" height="18" rx="2" fill="#4a2620"/><rect x="${L+12}" y="${T+98}" width="16" height="14" fill="#f3b85c" opacity=".85"/>
-  <rect x="${R-30}" y="${T+96}" width="20" height="18" rx="2" fill="#4a2620"/><rect x="${R-28}" y="${T+98}" width="16" height="14" fill="#f3b85c" opacity=".85"/>
+  <rect x="${wx-4}" y="${wy+2*P+3*G+1}" width="${3*P+4*G+8}" height="3" rx="1" fill="#eef3ff"/>
+  <path d="M${L-4} ${B}h${W+8}v3h-${W+8}z" fill="#eef3ff"/>
   </g>`};
 const rollers=Array.from({length:16},(_,i)=>20+i*56);
 SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".18"/></pattern>
 <clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
 <path d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>
 ${Array.from({length:22},(_,i)=>tree(i*58+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
-${house(808)}
+${house(770)}
 <path d="M0 ${FLOOR-4}q300-8 600 0t600 0V250H0z" fill="url(#gnd)"/>
 ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
 <rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
