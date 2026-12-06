@@ -258,7 +258,7 @@ function elfBody(x,b,tun,hat,face,v){const hy=b-62;
   ${v?`<path d="M${x-4+face} ${hy+20}q3 1 4 5q1-4 4-5" stroke="#22141a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`}
   <path d="M${x-19} ${hy+6}q4-28 28-32q-6 9 3 17q4 8-2 15z" fill="${hat}"/><rect x="${x-20}" y="${hy+1}" width="40" height="8" rx="4" fill="#fff"/><circle cx="${x+13}" cy="${hy-27}" r="4.5" fill="#fff"/>`}
 /* 手臂：上臂 + 前臂兩節（各 25），手肘自動往下彎；搆不到時手停在最遠處 */
-function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const sx=x+(i?13:-13),sy=b-27;let dx=hd[0]-sx,dy=hd[1]-sy;
+function elfArms(x,b,tun,hands,pick){const U=25,F=25;return hands.map((hd,i)=>{if(pick!=null&&i!==pick)return '';const sx=x+(i?13:-13),sy=b-27;let dx=hd[0]-sx,dy=hd[1]-sy;
   const D=Math.min(Math.max(Math.hypot(dx,dy),6),U+F-.5),a=Math.atan2(dy,dx),k=Math.acos((U*U+D*D-F*F)/(2*U*D));
   const e1=[sx+Math.cos(a+k)*U,sy+Math.sin(a+k)*U],e2=[sx+Math.cos(a-k)*U,sy+Math.sin(a-k)*U],e=e1[1]>e2[1]?e1:e2,hx=sx+Math.cos(a)*D,hy=sy+Math.sin(a)*D,f=v=>v.toFixed(1);
   return `<path d="M${sx} ${f(sy)}L${f(e[0])} ${f(e[1])}L${f(hx)} ${f(hy)}" stroke="${tun}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${f(hx)}" cy="${f(hy)}" r="5.5" fill="#fff"/><circle cx="${f(hx)}" cy="${f(hy)}" r="4.5" fill="#f6c9a8"/>`}).join('')}
@@ -402,9 +402,10 @@ function frame(now,dt){const tc=now%CYC;
   /* 後面的小精靈：手放在箱子後緣時，手臂畫在箱子後面，不會穿過箱子 */
   const hid=duck>8,cArms=hid?'':elfArms(c0[0],c0[1],'#1f7a4d',hC);
   L.elves.innerHTML=`<rect x="${BX-24}" y="${TABLE-40}" width="48" height="7" rx="2" fill="#8a5a35"/><path d="M${BX-18} ${TABLE-33}L${BX-22} ${TABLE}M${BX+18} ${TABLE-33}L${BX+22} ${TABLE}" stroke="#6b4428" stroke-width="5"/>`
-    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+(cBehind?cArms:'')+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3,!egHas(2))+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
+    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+(cBehind?cArms:'')+(hid?'':elfArms(a0[0],a0[1],'#1f7a4d',hA,0))+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3,!egHas(2))+elfArms(b0[0],b0[1],'#c4122f',hB,1)+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
+  /* 側身的小精靈：後面那隻手畫在身體後面（藏在肩膀後），前面那隻手才畫在身體前 */
   /* 躲起來（蹲到桌子後面）時不畫左邊和後面小精靈的手；拉包裝紙時後面小精靈的手臂畫在紙捲底下 */
-  L.arms.innerHTML=(hid?'':elfArms(a0[0],a0[1],'#1f7a4d',hA))+elfArms(b0[0],b0[1],'#c4122f',hB);
+  L.arms.innerHTML=(hid?'':elfArms(a0[0],a0[1],'#1f7a4d',hA,1))+elfArms(b0[0],b0[1],'#c4122f',hB,0);
   L.roll.innerHTML=(cBehind?'':cArms)+roll;
   L.hit.innerHTML=((!egHas(2)&&!hid)?`<circle data-egg="2" cx="${a0[0]+3}" cy="${a0[1]-40}" r="10" fill="#000" fill-opacity="0"/>`:'')
     /* 彩蛋全部找完：右邊的小精靈冒出對話框，點他或對話框就重玩 */
