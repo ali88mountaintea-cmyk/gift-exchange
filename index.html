@@ -640,7 +640,7 @@ function renderSide(){const ps=S.st.people,p=phase(),pp=ps.filter(x=>x.play!==fa
   $('#bEvL').onclick=()=>copy(evLink())}
 
 /* ---- 主辦人 ---- */
-async function admin(action,data){const r=await rpc('admin_action',{p_event:EID,p_admin:S.adm,p_action:action,p_data:data||{}});S.st=r.state;S.admPeople=r.people;onState();return r}
+async function admin(action,data){const r=await rpc('admin_action',{p_event:EID,p_admin:S.adm,p_action:action,p_data:data||{}});S.st=r.state;S.admPeople=r.people;if(S.tok){S.key='';await refresh()}else onState();return r}
 function renderAdmin(){if(!S.adm)return;const box=$('#admin');
   if(!S.admBuilt){S.admBuilt=true;const e=S.st.event;box.innerHTML=`<details class="adm"><summary>主辦人控制台</summary>
     <form id="fCfg"><div class="hgrid"><div><label for="cT">活動名稱</label><input id="cT" maxlength="30"></div><div><label for="cD">活動日期時間</label><input id="cD" maxlength="30" placeholder="12/31（四）晚上 8 點"></div>
