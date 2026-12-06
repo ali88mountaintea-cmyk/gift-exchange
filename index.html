@@ -165,7 +165,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 
 <div class="dlg" id="dlg" hidden><div><p id="dlgMsg" style="margin-top:0;font-size:17px"></p><div class="row"><button class="btn" id="dlgOk">確定</button><button class="ghost" id="dlgNo">取消</button></div></div></div>
 <div id="toast" role="status"></div>
-<div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><p class="egs">（噓～找到了先別說出去，把驚喜留給其他人！）</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="btn egre" id="egre">↻ 重玩一次</button><button class="lnk" id="egx">關閉</button></div></div>
+<div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><p class="egs">（噓～找到了先別說出去，把驚喜留給其他人！）</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="lnk" id="egx">關閉</button></div></div>
 
 <script>
 {
@@ -404,7 +404,9 @@ function frame(now,dt){const tc=now%CYC;
   /* 躲起來（蹲到桌子後面）時不畫左邊和後面小精靈的手；拉包裝紙時後面小精靈的手臂畫在紙捲底下 */
   L.arms.innerHTML=(hid?'':elfArms(a0[0],a0[1],'#1f7a4d',hA))+elfArms(b0[0],b0[1],'#c4122f',hB);
   L.roll.innerHTML=(cBehind?'':cArms)+roll;
-  L.hit.innerHTML=(!egHas(2)&&!hid)?`<circle data-egg="2" cx="${a0[0]+3}" cy="${a0[1]-40}" r="10" fill="#000" fill-opacity="0"/>`:'';
+  L.hit.innerHTML=((!egHas(2)&&!hid)?`<circle data-egg="2" cx="${a0[0]+3}" cy="${a0[1]-40}" r="10" fill="#000" fill-opacity="0"/>`:'')
+    /* 彩蛋全部找完：右邊的小精靈冒出對話框，點他或對話框就重玩 */
+    +(EGS.done?`<g data-replay="1" style="cursor:pointer"><circle cx="${b0[0]}" cy="${b0[1]-40}" r="16" fill="#000" fill-opacity="0"/><g transform="translate(${b0[0]+6} ${b0[1]-92+Math.sin(now*2.4)*1.5})"><rect x="-38" y="-11" width="76" height="20" rx="10" fill="#fffaf2" stroke="#c4122f" stroke-width="1"/><path d="M-8 8.5l-6 9 12-9z" fill="#fffaf2" stroke="#c4122f" stroke-width="1" stroke-linejoin="round"/><rect x="-10" y="7" width="8" height="3" fill="#fffaf2"/><text y="-1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="9.5" fill="#c4122f">想重玩請點我</text></g></g>`:'');
   L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
   arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
@@ -457,7 +459,7 @@ function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
 const S0={done:false};if(!calm)H1.style.opacity="0";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
 egRefresh=()=>{const sb=$('#sblk');if(sb)sb.style.display=egHas(0)?'none':'';const bk=SH.querySelector('#brk');if(bk)bk.style.display=egHas(5)?'none':'';
   if(egHas(1)){for(const b of belt)if(b.s.egg){b.s.egg=0;b.s.lab=null;b.g.innerHTML=box(b.s,DONE)}for(const x of [tS,cS])if(x&&x.egg){x.egg=0;x.lab=null}}};egRefresh();
-SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane');if(!t)return;
+SH.addEventListener('pointerdown',e=>{if(e.target.closest('[data-replay]')){egReplay();return}const t=e.target.closest('[data-egg],.pane');if(!t)return;
   if(t.classList.contains('pane'))egPlace(+t.dataset.i,t);else egCollect(+t.dataset.egg,e.clientX,e.clientY)});
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
@@ -517,7 +519,7 @@ function egDialog(){const d=$('#egd');d.hidden=false;d.querySelectorAll('.conf')
   const done=EGS.rank>0;$('#egn').hidden=done;$('#egs').hidden=done;$('#egr').textContent=done?`你是第 ${EGS.rank} 位找到彩蛋的人！`:''}
 $('#egx').onclick=()=>{$('#egd').hidden=true};
 /* 重玩：方塊全部放回原位，登記過的名次保留（不會重複登記） */
-$('#egre').onclick=()=>{try{localStorage.setItem(EGG_K,JSON.stringify({ground:{},put:[],dk:0,done:false,rank:EGS.rank||0}))}catch(e){}location.reload()};
+function egReplay(){try{localStorage.setItem(EGG_K,JSON.stringify({ground:{},put:[],dk:0,done:false,rank:EGS.rank||0}))}catch(e){}location.reload()}
 $('#egs').onclick=async()=>{const n=$('#egn').value.trim();if(!n){$('#egn').focus();return}$('#egs').disabled=true;
   try{const r=await rpc('egg_found',{p_nick:n,p_code:EGS.put.slice().sort((a,b)=>a-b).map(i=>EGG_CH[i]).join('')});EGS.rank=r.rank;egSave();egDialog()}catch(e){toast(e.message)}finally{$('#egs').disabled=false}};
 for(const [i,x] of Object.entries(EGS.ground))tileFall(+i,x,GY,false);
