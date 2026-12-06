@@ -439,7 +439,7 @@ function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS
   const ss=$('#ss'),T0=15,PER=35,DUR=1.9,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER;
   if(now>=T0&&ph<DUR){const k=ph/DUR,x0=SW*(.12+((c*37)%40)/100),y0=8,vx=Math.min(260,SW*.5),vy=vx*.58,hx=x0+vx*k,hy=y0+vy*k,L=70,ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);
     let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
-    ss.innerHTML=t+`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`;EGPOS.star=egHas(4)?null:[hx,hy]}
+    ss.innerHTML=t+(egHas(4)?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`:`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="13" fill="#fff6d8" opacity=".25"/><g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(now*540%360).toFixed(1)})"><rect x="-8" y="-8" width="16" height="16" rx="2.5" fill="#fffaf2" stroke="#e8d9bd"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="12" fill="#c4122f">ㄢ</text></g>`);EGPOS.star=egHas(4)?null:[hx,hy]}
   else{ss.innerHTML='';EGPOS.star=null}}
 /* 標題停下來的瞬間，鬆掉的 ㄢ 字卡被慣性甩動，阻尼擺盪後停住 */
 function anSwing(){document.querySelectorAll('.an').forEach(a=>{a.classList.remove('tow');const f=[];for(let j=0;j<=40;j++){const k=j/40,ang=16+10*Math.exp(-3.2*k)*Math.cos(2*Math.PI*2.3*k);f.push({transform:`rotate(${ang.toFixed(2)}deg) translate(.08em,.02em)`})}a.animate(f,{duration:2000,easing:'linear'})})}
@@ -453,7 +453,7 @@ SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
   if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
-  else if(near(EGPOS.star,34)){egCollect(4,e.clientX,e.clientY);document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>')}
+  else if(near(EGPOS.star,34))egCollect(4,e.clientX,e.clientY);
   else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
@@ -462,13 +462,9 @@ requestAnimationFrame(tick);
 })();
 
 /* ---- 彩蛋：找到的方塊會掉進畫面落在雪地上，拖（或點一下再點窗格）放進小木屋窗戶 ---- */
-function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=egHas(4)?'<i class="zcard an-gap">ㄢ</i>':'<i class="zcard an" data-egg="4">ㄢ</i>';
+function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an='<i class="zcard an">ㄢ</i>';
   el.innerHTML=`注音<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>禮物`}
 zyBrand(document.querySelector('.brand'));
-document.addEventListener('click',e=>{if(e.target.closest('.an,.an-gap'))e.preventDefault()},true);
-document.addEventListener('pointerdown',e=>{const a=e.target.closest('.an');if(!a)return;e.preventDefault();a.dataset.n=(+a.dataset.n||0)+1;
-  if(a.dataset.n>=3){const r=a.getBoundingClientRect();document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>');egCollect(4,r.left+r.width/2,r.top+r.height/2)}
-  else{const b='translate(.08em,.02em)';a.animate([{transform:`rotate(16deg) ${b}`},{transform:`rotate(34deg) ${b}`},{transform:`rotate(4deg) ${b}`},{transform:`rotate(26deg) ${b}`},{transform:`rotate(16deg) ${b}`}],{duration:520,easing:'ease-out'})}});
 const SVGNS='http://www.w3.org/2000/svg',GY=238,GR=[-12,9,-6,14,-14,7];
 const toVB=(cx,cy)=>new DOMPoint(cx,cy).matrixTransform($('#shelf').getScreenCTM().inverse());
 function tileEl(i){const sh=$('#shelf');let g=sh.querySelector(`.etg[data-t="${i}"]`);
