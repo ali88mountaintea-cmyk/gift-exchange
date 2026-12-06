@@ -36,7 +36,7 @@ h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,6vw,54px)/1.05 "LX
 .steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
 .steps li.done{background:rgba(255,255,255,.2);color:#fff}
 .steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
-.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:6px;overflow:visible}
+.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:clamp(36px,6vw,110px);overflow:visible}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;padding-top:28px;padding-bottom:56px}
 .card{background:var(--tag);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
 h2{font:700 clamp(26px,3.4vw,32px)/1.15 "LXGW WenKai TC","Noto Sans TC",serif;margin:0 0 6px}
@@ -257,8 +257,9 @@ const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2}
 /* 彩蛋小屋：窗戶 2×3 格，上排 ㄘㄞˇ、下排 ㄉㄢˋ，目前只有淡淡的輪廓（空格）。之後收集到方塊就填進對應格子 */
 const EGG=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'];
 const house=cx=>{const W=150,L=cx-W/2,R=cx+W/2,B=154,T=B-94,ap=T-30,P=15,G=2,wy=T+10;
-  const win=(x,cols,cls)=>{const w=cols*P+(cols+1)*G,h=2*P+3*G;let ps='';for(let i=0;i<cols*2;i++){const c=i%cols,r=Math.floor(i/cols);ps+=`<rect${cls?` class="pane" data-i="${i}"`:''} x="${x+G+c*(P+G)}" y="${wy+G+r*(P+G)}" width="${P}" height="${P}" fill="#f6c560"/>`}
-    return`<rect x="${x-2}" y="${wy-2}" width="${w+4}" height="${h+4}" fill="#3a1f1a"/><rect x="${x}" y="${wy}" width="${w}" height="${h}" fill="#4a2a20"/><g${cls?' id="eggWin"':''}>${ps}</g><rect x="${x-4}" y="${wy+h+1}" width="${w+8}" height="3" rx="1" fill="#eef3ff"/>`};
+  /* 田字窗，右半邊兩格合成一長格：左上=聲母、左下=韻母、右長格=聲調（直式注音排法）。k=0 →「彩」ㄘㄞˇ，k=1 →「蛋」ㄉㄢˋ */
+  const win=(x,k)=>{const w=2*P+3*G,h=2*P+3*G,f='#f6c560',pane=(i,px,py,pw,ph)=>`<rect class="pane" data-i="${k*3+i}" x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${f}"/>`;
+    return`<rect x="${x-2}" y="${wy-2}" width="${w+4}" height="${h+4}" fill="#3a1f1a"/><rect x="${x}" y="${wy}" width="${w}" height="${h}" fill="#4a2a20"/><g class="eggWin">${pane(0,x+G,wy+G,P,P)}${pane(1,x+G,wy+2*G+P,P,P)}${pane(2,x+2*G+P,wy+G,P,2*P+G)}</g><rect x="${x-4}" y="${wy+h+1}" width="${w+8}" height="3" rx="1" fill="#eef3ff"/>`};
   const logs=Array.from({length:10},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+6+i*9}" y2="${T+6+i*9}" stroke="#4e2a22" stroke-width="1"/>`).join('');
   return`<g id="eggHouse" transform="translate(${cx} ${FLOOR-2}) scale(2) translate(${-cx} ${-B})">
   <rect x="${cx+30}" y="${ap+10}" width="12" height="26" fill="#4a2d2a"/><rect x="${cx+28}" y="${ap+7}" width="16" height="5" rx="2" fill="#eef3ff"/>
@@ -266,7 +267,7 @@ const house=cx=>{const W=150,L=cx-W/2,R=cx+W/2,B=154,T=B-94,ap=T-30,P=15,G=2,wy=
   <path d="M${L-8} ${T+2}L${cx} ${ap}L${R+8} ${T+2}z" fill="#33222c"/>
   <path d="M${L-9} ${T+3}L${cx} ${ap-2}L${R+9} ${T+3}q-4 3-8 0q-5 3-10 0L${cx} ${ap+9}L${L+9} ${T+3}q-5 3-9 0z" fill="#eef3ff"/>
   <circle cx="${cx}" cy="${T-14}" r="6" fill="#3a2028"/><circle cx="${cx}" cy="${T-14}" r="4.4" fill="#f0b45a" opacity=".8"/>
-  ${win(L+10,2,false)}${win(R-61,3,true)}
+  ${win(L+16,0)}${win(R-16-(2*P+3*G),1)}
   <rect x="${cx-12}" y="${B-44}" width="24" height="44" rx="2" fill="#3a1f1a"/><rect x="${cx-10}" y="${B-42}" width="20" height="42" fill="#8a4a2a"/>
   <path d="M${cx-10} ${B-30}h20M${cx-10} ${B-15}h20" stroke="#6e3a22" stroke-width="1"/><circle cx="${cx+6}" cy="${B-21}" r="1.3" fill="#e8b84a"/>
   <circle cx="${cx}" cy="${B-48}" r="5" fill="none" stroke="#2f6b3f" stroke-width="2.6"/><path d="M${cx-2} ${B-43.5}l2 3 2-3z" fill="#c8323a"/>
