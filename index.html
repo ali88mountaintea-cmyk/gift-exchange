@@ -254,11 +254,34 @@ const SANTA=`<path d="M-60 -6L60 4M-60 -6L60 12M-130 -8L-60 -6" stroke="#f3b33d"
 /* 地景、輸送帶、工作桌 */
 let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
 const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.8}l${h*.2}-${h*.45}h-${h*.12}z" fill="${c}"/><path d="M${x} ${b-h}l${h*.12} ${h*.2}q-${h*.12} 5-${h*.24} 0z" fill="#e8f0ff"/>`;
+/* 彩蛋小屋：窗戶 2×3 格，上排 ㄘㄞˇ、下排 ㄉㄢˋ，目前只有淡淡的輪廓（空格）。之後收集到方塊就填進對應格子 */
+const EGG=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'];
+const house=cx=>{const L=cx-62,R=cx+62,T=80,B=FLOOR-2,wx=cx-37,wy=92,P=22,G=4;
+  const planks=Array.from({length:11},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+8+i*14}" y2="${T+8+i*14}" stroke="#5e2a22" stroke-width="1.4"/>`).join('');
+  const panes=EGG.map((c,i)=>{const x=wx+G+(i%3)*(P+G),y=wy+G+Math.floor(i/3)*(P+G);
+    return`<g class="pane" data-i="${i}"><rect x="${x}" y="${y}" width="${P}" height="${P}" rx="2" fill="url(#winGlow)"/><text x="${x+P/2}" y="${y+P/2+1}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="none" stroke="#b9772f" stroke-width=".8" stroke-dasharray="2 1.6" opacity=".55">${c}</text></g>`}).join('');
+  return`<g id="eggHouse">
+  <ellipse cx="${cx}" cy="${B+1}" rx="88" ry="7" fill="#ffd27a" opacity=".18"/>
+  <rect x="${cx+30}" y="${T-38}" width="14" height="30" fill="#4a2d2a"/><rect x="${cx+28}" y="${T-42}" width="18" height="6" rx="2" fill="#efeff7"/>
+  <rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="#7d3529"/>${planks}
+  <path d="M${L-12} ${T+4}L${cx} ${T-40}L${R+12} ${T+4}z" fill="#3a2430"/>
+  <path d="M${L-14} ${T+5}L${cx} ${T-42}L${R+14} ${T+5}l-5 3q-6-4-11 1q-6-5-12 0L${cx} ${T-30}l-22 13q-6-4-12 1q-6-5-11 0z" fill="#f2f6ff"/>
+  <circle cx="${cx}" cy="${T-14}" r="8" fill="none" stroke="#2f6b3f" stroke-width="4"/><path d="M${cx-3} ${T-6}l3 5 3-5z" fill="#c8323a"/>
+  <rect x="${wx-4}" y="${wy-4}" width="${3*P+4*G+8}" height="${2*P+3*G+8}" rx="3" fill="#4a2620"/>
+  <rect x="${wx}" y="${wy}" width="${3*P+4*G}" height="${2*P+3*G}" fill="#5b3024"/>
+  <g id="eggWin">${panes}</g>
+  <rect x="${wx-7}" y="${wy+2*P+3*G+3}" width="${3*P+4*G+14}" height="5" rx="2" fill="#f2f6ff"/>
+  <rect x="${L-3}" y="${T+76}" width="${R-L+6}" height="5" fill="#4a2620"/>
+  <rect x="${cx-14}" y="${T+92}" width="28" height="${B-T-92}" rx="3" fill="#4a2620"/><rect x="${cx-11}" y="${T+95}" width="22" height="${B-T-95}" rx="2" fill="#a0562e"/><circle cx="${cx+6}" cy="${T+122}" r="1.6" fill="#f3c04a"/>
+  <rect x="${L+10}" y="${T+96}" width="20" height="18" rx="2" fill="#4a2620"/><rect x="${L+12}" y="${T+98}" width="16" height="14" fill="#f3b85c" opacity=".85"/>
+  <rect x="${R-30}" y="${T+96}" width="20" height="18" rx="2" fill="#4a2620"/><rect x="${R-28}" y="${T+98}" width="16" height="14" fill="#f3b85c" opacity=".85"/>
+  </g>`};
 const rollers=Array.from({length:16},(_,i)=>20+i*56);
 SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".18"/></pattern>
-<clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
+<clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
 <path d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>
 ${Array.from({length:22},(_,i)=>tree(i*58+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
+${house(808)}
 <path d="M0 ${FLOOR-4}q300-8 600 0t600 0V250H0z" fill="url(#gnd)"/>
 ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
 <rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
