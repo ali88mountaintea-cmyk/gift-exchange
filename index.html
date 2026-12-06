@@ -139,9 +139,9 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 #eggHouse.won .eggWin{animation:won 1.2s ease-in-out infinite alternate}@keyframes won{to{filter:drop-shadow(0 0 6px #ffe08a) brightness(1.15)}}
 .egd{position:fixed;inset:0;z-index:70;background:rgba(10,21,48,.72);display:grid;place-items:center;padding:20px;overflow:hidden}
 .egcard{position:relative;background:#fffaf2;border-radius:20px;padding:28px 24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.egcard h2{font:700 28px/1.2 "LXGW WenKai TC","Noto Sans TC",serif;margin:12px 0 6px;color:#c4122f}.egcard p{margin:6px 0;color:#5a4a4f}
+.egcard h2{font:700 28px/1.2 "LXGW WenKai TC","Noto Sans TC",serif;margin:12px 0 6px;color:#c4122f}.egcard p{margin:6px 0;color:#3a2a2f}.egcard .egs{font-size:13px;color:#8a6a55}.egcard #egr{color:#c4122f;font-weight:700}
 .egk{display:flex;gap:6px;justify-content:center}.egk .etile{width:36px;height:36px;font-size:21px}
-.egcard input{width:100%;margin:12px 0 10px;padding:12px;border:1.5px solid #e3d3bd;border-radius:12px;font:inherit;background:#fff}
+.egcard input{width:100%;margin:12px 0 10px;padding:12px;border:1.5px solid #e3d3bd;border-radius:12px;font:inherit;background:#fff;color:#2a1a1f;font-weight:600}.egcard input::placeholder{color:#9a8a80;font-weight:400}
 .egcard .btn{width:100%}.egcard .lnk{background:none;color:#8a7a7f;margin-top:6px;min-height:36px}
 .conf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:conf linear forwards}@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
@@ -165,7 +165,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 
 <div class="dlg" id="dlg" hidden><div><p id="dlgMsg" style="margin-top:0;font-size:17px"></p><div class="row"><button class="btn" id="dlgOk">確定</button><button class="ghost" id="dlgNo">取消</button></div></div></div>
 <div id="toast" role="status"></div>
-<div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="lnk" id="egx">關閉</button></div></div>
+<div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><p class="egs">（噓～找到了先別說出去，把驚喜留給其他人！）</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="lnk" id="egx">關閉</button></div></div>
 
 <script>
 {
