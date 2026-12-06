@@ -161,14 +161,24 @@ const glyphs=a=>(Array.isArray(a)?a:[]).map(c=>`<span class="g">${esc(c)}</span>
 function drawShelf(){const cols=[['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#0f5c45'],['#1d6fa8','#ffffff'],['#0f5c45','#ffffff'],['#f7d2d8','#c4122f'],['#3a2a6b','#f3b33d']];
   let s=7,r=()=>(s=s*16807%2147483647)/2147483647,x=-30,out='',k=0;const lab=['ㄅ','ㄒ','ㄇ','ㄑ','ㄉ','ㄓ','ㄌ','ㄏ','ㄗ','ㄎ','ㄈ'];
   out+='<rect x="0" y="222" width="1200" height="8" fill="#000" opacity=".22"/>';
-  while(x<1220){const w=90+r()*80,h=95+r()*95,c=cols[k%cols.length],y=222-h;
-    out+=`<g><ellipse cx="${x+w/2}" cy="222" rx="${w/2+8}" ry="6" fill="#000" opacity=".25"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${c[0]}"/>
-    <rect x="${x+w*.62}" y="${y}" width="${w*.38}" height="${h}" rx="5" fill="#000" opacity=".12"/>
-    <rect x="${x}" y="${y}" width="${w}" height="5" fill="#fff" opacity=".35"/>
-    <rect x="${x+w/2-7}" y="${y}" width="14" height="${h}" fill="${c[1]}"/>
-    <rect x="${x}" y="${y+h*.42}" width="${w}" height="12" fill="${c[1]}"/>
-    <path d="M${x+w/2} ${y}c-26-26-44-4-28 2zM${x+w/2} ${y}c26-26 44-4 28 2z" fill="${c[1]}" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+  const poly=(pts,f,o)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
+  while(x<1220){const w=90+r()*80,h=95+r()*95,c=cols[k%cols.length],y=222-h,fw=w*.74,sw=w*.26,d=sw*.6,B=222,cx=x+fw/2,rw=7;
+    /* 正面、側面、頂面三個面；緞帶：A 繞正面→頂面，B 繞側面→頂面，十字交在頂面中央 */
+    const top=(u,t)=>[x+u+sw*t,y-d*t],side=(t,yy)=>[x+fw+sw*t,yy-d*t];
+    const t1=.4,t2=.6;
+    out+=`<g><ellipse cx="${x+w/2}" cy="${B}" rx="${w/2+8}" ry="6" fill="#000" opacity=".25"/>
+    <rect x="${x}" y="${y}" width="${fw}" height="${h}" fill="${c[0]}"/>
+    ${poly([side(0,y),side(1,y),side(1,B),side(0,B)],c[0])}${poly([side(0,y),side(1,y),side(1,B),side(0,B)],'#000',.22)}
+    ${poly([top(0,0),top(fw,0),top(fw,1),top(0,1)],c[0])}${poly([top(0,0),top(fw,0),top(fw,1),top(0,1)],'#fff',.28)}
+    <rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h}" fill="${c[1]}"/>
+    ${poly([top(fw/2-rw,0),top(fw/2+rw,0),top(fw/2+rw,1),top(fw/2-rw,1)],c[1])}
+    ${poly([side(t1,y),side(t2,y),side(t2,B),side(t1,B)],c[1])}${poly([side(t1,y),side(t2,y),side(t2,B),side(t1,B)],'#000',.22)}
+    ${poly([top(0,t1),top(fw,t1),top(fw,t2),top(0,t2)],c[1])}
+    <rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h}" fill="#000" opacity=".06"/>
+    <line x1="${x}" y1="${y}" x2="${x+fw}" y2="${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+    <line x1="${x+fw}" y1="${y}" x2="${x+fw}" y2="${B}" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/>
+    <path d="M${top(fw/2,.5)[0]} ${top(fw/2,.5)[1]}c-26-26-44-4-28 2zM${top(fw/2,.5)[0]} ${top(fw/2,.5)[1]}c26-26 44-4 28 2z" fill="${c[1]}" stroke="rgba(0,0,0,.2)" stroke-width="2"/>
+    <circle cx="${top(fw/2,.5)[0]}" cy="${top(fw/2,.5)[1]}" r="5" fill="${c[1]}" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>
     ${k%2===0?`<g class="sway" style="transform-origin:${x+w*.18}px ${y+12}px"><path d="M${x+w*.18} ${y+12}l-8 40" stroke="#fff" stroke-width="1.5"/>
       <g transform="rotate(-8 ${x+w*.18-8} ${y+52})"><rect x="${x+w*.18-28}" y="${y+52}" width="40" height="30" rx="5" fill="#fffaf2"/><circle cx="${x+w*.18-8}" cy="${y+58}" r="2.5" fill="#c4122f"/>
       <text x="${x+w*.18-8}" y="${y+77}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="17" fill="#22141a">${lab[k%lab.length]}</text></g></g>`:''}</g>`;
