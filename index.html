@@ -256,10 +256,10 @@ let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
 const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.8}l${h*.2}-${h*.45}h-${h*.12}z" fill="${c}"/><path d="M${x} ${b-h}l${h*.12} ${h*.2}q-${h*.12} 5-${h*.24} 0z" fill="#e8f0ff"/>`;
 /* 彩蛋小屋：窗戶 2×3 格，上排 ㄘㄞˇ、下排 ㄉㄢˋ，目前只有淡淡的輪廓（空格）。之後收集到方塊就填進對應格子 */
 const EGG=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'];
-const house=cx=>{const W=150,L=cx-W/2,R=cx+W/2,B=154,T=B-72,ap=T-38,P=15,G=2,wy=T+10;
+const house=cx=>{const W=150,L=cx-W/2,R=cx+W/2,B=154,T=B-94,ap=T-30,P=15,G=2,wy=T+10;
   const win=(x,cols,cls)=>{const w=cols*P+(cols+1)*G,h=2*P+3*G;let ps='';for(let i=0;i<cols*2;i++){const c=i%cols,r=Math.floor(i/cols);ps+=`<rect${cls?` class="pane" data-i="${i}"`:''} x="${x+G+c*(P+G)}" y="${wy+G+r*(P+G)}" width="${P}" height="${P}" fill="#f6c560"/>`}
     return`<rect x="${x-2}" y="${wy-2}" width="${w+4}" height="${h+4}" fill="#3a1f1a"/><rect x="${x}" y="${wy}" width="${w}" height="${h}" fill="#4a2a20"/><g${cls?' id="eggWin"':''}>${ps}</g><rect x="${x-4}" y="${wy+h+1}" width="${w+8}" height="3" rx="1" fill="#eef3ff"/>`};
-  const logs=Array.from({length:8},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+6+i*9}" y2="${T+6+i*9}" stroke="#4e2a22" stroke-width="1"/>`).join('');
+  const logs=Array.from({length:10},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+6+i*9}" y2="${T+6+i*9}" stroke="#4e2a22" stroke-width="1"/>`).join('');
   return`<g id="eggHouse" transform="translate(${cx} ${FLOOR-2}) scale(2) translate(${-cx} ${-B})">
   <rect x="${cx+30}" y="${ap+10}" width="12" height="26" fill="#4a2d2a"/><rect x="${cx+28}" y="${ap+7}" width="16" height="5" rx="2" fill="#eef3ff"/>
   <rect x="${L}" y="${T}" width="${W}" height="${B-T}" fill="#6e3428"/>${logs}
