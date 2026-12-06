@@ -25,15 +25,15 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .hand{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-header{position:relative;background:var(--red);color:#fff;overflow:hidden}
-header .pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+header{position:relative;background:linear-gradient(180deg,#0a1530 0%,#16295a 55%,#2a4780 100%);color:#fff;overflow:hidden}
+header .sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:relative;padding-top:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .brand{font:700 15px/1 "LXGW WenKai TC",serif;color:#ffe2a6;text-decoration:none;display:inline-block;margin-bottom:10px}
-h1{font:700 clamp(34px,6vw,54px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
-.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;color:#ffdfe4;font-size:15px}
+h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,6vw,54px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;color:#d4def5;font-size:15px}
 .meta b{color:#fff;white-space:nowrap}
 .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.steps li{padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.18);font-size:14px;color:#ffd4da;white-space:nowrap}
+.steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
 .steps li.done{background:rgba(255,255,255,.2);color:#fff}
 .steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
 .shelf{position:relative;display:block;width:100%;height:clamp(190px,22vw,260px);margin-top:6px}
@@ -118,7 +118,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 </head>
 <body>
 <header>
-  <svg class="pat" aria-hidden="true"><defs><pattern id="wp" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M28 14l3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8z" fill="#fff"/><circle cx="4" cy="44" r="2.5" fill="#fff"/><circle cx="50" cy="4" r="1.6" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#wp)"/></svg>
+  <svg class="sky" id="sky" aria-hidden="true"></svg>
   <div class="wrap top">
     <div><a class="brand" href="./">注音交換禮物</a><h1 id="title">交換禮物派對</h1><p class="meta" id="meta"></p></div>
     <ol class="steps" id="steps"></ol>
@@ -157,128 +157,195 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('已複製')}catch(e){toast('請長按連結手動複製')}}
 const glyphs=a=>(Array.isArray(a)?a:[]).map(c=>`<span class="g">${esc(c)}</span>`).join('');
 
-/* ---- 橫幅動畫：小精靈包禮物 → 機械臂夾到輸送帶 → 往左送 ---- */
+/* ---- 橫幅動畫：雪夜工坊。三隻小精靈把玩具裝箱、包裝、綁緞帶 → 機械臂夾到輸送帶 → 往左送 ---- */
 (()=>{
-const SH=$('#shelf'),VW=1200,BELT=212,TABLE=196,SPEED=42,CYC=5;
+const SH=$('#shelf'),SKY=$('#sky'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1078;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio','xMaxYMax slice');
-const COLS=[['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#0f5c45'],['#1d6fa8','#ffffff'],['#0f5c45','#ffffff'],['#f7d2d8','#c4122f'],['#3a2a6b','#f3b33d']];
-const LAB='ㄅㄒㄇㄑㄉㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split('');
+const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
+const LAB='ㄅㄒㄇㄑㄉㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const spec=()=>{const w=74+r()*38,s={w,h:58+r()*44,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length]};gi++;return s};
-const geo=s=>{const fw=s.w*.74,sw=s.w*.26;return{fw,sw,d:sw*.6}};
+const spec=()=>{const s={w:74+r()*16,h:56+r()*14,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};gi++;return s};
+const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
 const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const poly=(a,f,o)=>`<polygon points="${P(a)}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
-/* 禮物（原點在左下角），p = 包裝進度 0~1 */
-function gift(s,p=1){const {fw,sw,d}=geo(s),h=s.h,y=-h,cx=fw/2,rw=6,c=s.c;
+const cl=(k)=>Math.min(1,Math.max(0,k)),ease=k=>{k=cl(k);return k<.5?2*k*k:1-((-2*k+2)**2)/2};
+const back=k=>{k=cl(k);const c=1.9;return 1+(c+1)*(k-1)**3+c*(k-1)**2};
+const bounce=k=>{k=cl(k);return k<.7?(k/.7)**2:1-Math.sin((k-.7)/.3*Math.PI)*.12};
+
+/* 玩具（原點在底部中央） */
+const TOY={
+ bear:`<ellipse cx="0" cy="-12" rx="13" ry="12" fill="#a86b3c"/><ellipse cx="0" cy="-10" rx="7" ry="6" fill="#d9a877"/><circle cx="-8" cy="-38" r="5" fill="#a86b3c"/><circle cx="8" cy="-38" r="5" fill="#a86b3c"/><circle cx="0" cy="-30" r="10" fill="#b8784a"/><ellipse cx="0" cy="-27" rx="5" ry="4" fill="#e3bb8c"/><circle cx="-4" cy="-32" r="1.6" fill="#22141a"/><circle cx="4" cy="-32" r="1.6" fill="#22141a"/><circle cx="0" cy="-28" r="1.8" fill="#22141a"/><path d="M-6 -20h12" stroke="#c4122f" stroke-width="3"/>`,
+ duck:`<ellipse cx="0" cy="-10" rx="15" ry="10" fill="#ffd23f"/><path d="M8 -14q10-2 8 8q-6 2-10-2z" fill="#f2b632"/><circle cx="-5" cy="-24" r="8" fill="#ffd23f"/><path d="M-13 -24l-8 2 8 3z" fill="#f08a2e"/><circle cx="-7" cy="-26" r="1.6" fill="#22141a"/>`,
+ ball:`<circle cx="0" cy="-14" r="14" fill="#fff"/><polygon points="0,-20 5,-16 3,-10 -3,-10 -5,-16" fill="#22141a"/><path d="M0 -20v-7M5 -16l7-3M3 -10l4 6M-3 -10l-4 6M-5 -16l-7-3" stroke="#22141a" stroke-width="1.5"/><circle cx="0" cy="-14" r="14" fill="none" stroke="#c9ced6" stroke-width="1.5"/>`,
+ rocket:`<path d="M-7 0v-26q7-14 14 0v26z" fill="#fff"/><path d="M-7 -26q7-14 14 0z" fill="#c4122f"/><path d="M-7 -8l-7 8h7zM7 -8l7 8h-7z" fill="#c4122f"/><circle cx="0" cy="-17" r="4" fill="#1d6fa8" stroke="#c9ced6" stroke-width="1.5"/>`,
+ car:`<rect x="-17" y="-16" width="34" height="11" rx="4" fill="#1d6fa8"/><path d="M-9 -16l3-8h11l4 8z" fill="#1d6fa8"/><path d="M-6 -17l2-5h8l3 5z" fill="#bfe3ee"/><circle cx="-9" cy="-4" r="4.5" fill="#22141a"/><circle cx="9" cy="-4" r="4.5" fill="#22141a"/><circle cx="-9" cy="-4" r="1.6" fill="#c9ced6"/><circle cx="9" cy="-4" r="1.6" fill="#c9ced6"/>`};
+
+/* 禮物盒（原點左下）。st: aL/aR 蓋子角度(0=蓋好)、toy 是否在裡面、p 包裝紙由上往下、q 緞帶、b 蝴蝶結 */
+function box(s,st){const {fw,sw,d}=geo(s),h=s.h,y=-h,cx=fw/2,rw=5,c=s.c,K='#c99a5b';
   const top=(u,t)=>[u+sw*t,y-d*t],side=(t,yy)=>[fw+sw*t,yy-d*t];
   const F=[[0,y],[fw,y],[fw,0],[0,0]],SD=[side(0,y),side(1,y),side(1,0),side(0,0)],TP=[top(0,0),top(fw,0),top(fw,1),top(0,1)];
-  const wrapped=p>=1,b=wrapped?c[0]:'#c99a5b';
-  let o=`<ellipse cx="${s.w/2}" cy="0" rx="${s.w/2+6}" ry="5" fill="#000" opacity=".28"/>`+poly(F,b)+poly(SD,b)+poly(SD,'#000',.22)+poly(TP,b)+poly(TP,'#fff',.26);
-  if(!wrapped){o+=poly([top(fw/2-4,0),top(fw/2+4,0),top(fw/2+4,1),top(fw/2-4,1)],'#e8d3a8');
-    const ph=h*p;o+=`<rect x="0" y="${-ph}" width="${fw}" height="${ph}" fill="${c[0]}"/><line x1="0" y1="${-ph}" x2="${fw}" y2="${-ph}" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`;return o}
-  const t1=.4,t2=.6;
-  o+=`<rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h}" fill="${c[1]}"/>`+poly([top(cx-rw,0),top(cx+rw,0),top(cx+rw,1),top(cx-rw,1)],c[1])
-    +poly([side(t1,y),side(t2,y),side(t2,0),side(t1,0)],c[1])+poly([side(t1,y),side(t2,y),side(t2,0),side(t1,0)],'#000',.22)+poly([top(0,t1),top(fw,t1),top(fw,t2),top(0,t2)],c[1])
-    +`<line x1="0" y1="${y}" x2="${fw}" y2="${y}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`;
-  const [bx,by]=top(cx,.5);
-  o+=`<path d="M${bx} ${by}c-22-22-38-3-24 2zM${bx} ${by}c22-22 38-3 24 2z" fill="${c[1]}" stroke="rgba(0,0,0,.2)" stroke-width="2"/><circle cx="${bx}" cy="${by}" r="4.5" fill="${c[1]}" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/>`;
-  if(s.lab)o+=`<g class="sway"><path d="M${fw*.2} ${y+8}l-6 30" stroke="#fff" stroke-width="1.5"/><g transform="rotate(-8 ${fw*.2-6} ${y+40})"><rect x="${fw*.2-24}" y="${y+38}" width="36" height="27" rx="5" fill="#fffaf2"/><circle cx="${fw*.2-6}" cy="${y+44}" r="2.3" fill="#c4122f"/><text x="${fw*.2-6}" y="${y+60}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="15" fill="#22141a">${s.lab}</text></g></g>`;
+  const open=st.aL>0||st.aR>0;
+  let o=`<ellipse cx="${s.w/2}" cy="0" rx="${s.w/2+6}" ry="5" fill="#000" opacity=".3"/>`;
+  if(open)o+=poly(TP,'#4a3018')+poly([top(0,1),top(fw,1),[fw+sw,y-d+10],[sw,y-d+10]],'#2e1d0e',.6);
+  if(st.toy)o+=`<g transform="translate(${cx+sw*.5} ${-h*.5})">${TOY[s.toy]}</g>`;
+  o+=poly(F,K)+poly(SD,K)+poly(SD,'#000',.22)+`<line x1="${fw}" y1="${y}" x2="${fw}" y2="0" stroke="#000" stroke-opacity=".15"/>`;
+  const flap=(a,left)=>{const L=fw/2,t=a*Math.PI/180,v=[(left?1:-1)*L*Math.cos(t),-L*Math.sin(t)],h0=left?top(0,0):top(fw,0),h1=left?top(0,1):top(fw,1);
+    return poly([h0,h1,[h1[0]+v[0],h1[1]+v[1]],[h0[0]+v[0],h0[1]+v[1]]],a>90?'#a97a45':'#d8ab68')};
+  if(open){o+=flap(st.aR,false)+flap(st.aL,true)}
+  else{o+=poly(TP,'#d8ab68')+`<path d="M${P([top(cx,0),top(cx,1)])}" stroke="#a97a45" stroke-width="1.5"/>`+poly([top(cx-5,0),top(cx+5,0),top(cx+5,1),top(cx-5,1)],'#e8dcc0',.8)}
+  if(st.p>0){const ph=h*st.p,pp=`url(#pp)`;
+    for(const f of [pp])void f;
+    o+=poly(TP,c[0])+poly(TP,'#fff',.25)+poly(TP,'url(#pp)')+`<rect x="0" y="${y}" width="${fw}" height="${ph}" fill="${c[0]}"/><rect x="0" y="${y}" width="${fw}" height="${ph}" fill="url(#pp)"/>`
+      +poly([side(0,y),side(1,y),side(1,y+ph),side(0,y+ph)],c[0])+poly([side(0,y),side(1,y),side(1,y+ph),side(0,y+ph)],'#000',.2)
+      +(st.p<1?`<path d="M0 ${y+ph}h${fw}L${fw+sw} ${y+ph-d}" stroke="#fff" stroke-opacity=".8" stroke-width="2" fill="none"/>`:'')}
+  if(st.q>0){const qt=cl(st.q/.35),qd=cl((st.q-.35)/.65),t1=.42,t2=.58;
+    o+=poly([top(cx-rw,0),top(cx+rw,0),top(cx+rw,qt),top(cx-rw,qt)],c[1])+poly([top(0,t1),top(fw*qt,t1),top(fw*qt,t2),top(0,t2)],c[1]);
+    if(qd>0){const yy=y+h*qd;o+=`<rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h*qd}" fill="${c[1]}"/>`+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],c[1])+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],'#000',.2)}}
+  if(st.b>0){const [bx,by]=top(cx,.5);o+=`<g transform="translate(${bx} ${by}) scale(${st.b.toFixed(3)})"><path d="M0 0c-20-20-34-3-22 2zM0 0c20-20 34-3 22 2z" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="2"/><path d="M0 0l-8 14M0 0l8 14" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/></g>`}
+  if(st.tag&&s.lab)o+=`<g class="sway"><path d="M${fw*.22} ${y+6}l-5 26" stroke="#fff" stroke-width="1.5"/><g transform="rotate(-8 ${fw*.22-5} ${y+34})"><rect x="${fw*.22-22}" y="${y+32}" width="34" height="25" rx="5" fill="#fffaf2"/><circle cx="${fw*.22-5}" cy="${y+37}" r="2.2" fill="#c4122f"/><text x="${fw*.22-5}" y="${y+52}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="14" fill="#22141a">${s.lab}</text></g></g>`;
   return o}
-const bow=s=>{const {fw,sw,d}=geo(s);return[fw/2+sw*.5,-s.h-d*.5]};
+const DONE={aL:0,aR:0,toy:false,p:1,q:1,b:1,tag:true};
 
-/* 靜態場景 */
-const rollers=Array.from({length:16},(_,i)=>20+i*56);
+/* 小精靈：身體與手臂分開畫，手臂疊在箱子前面，手會落在真正接觸的位置 */
+function elfBody(x,b,tun,hat,face){const hy=b-62;
+  return `<path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
+  <rect x="${x-19}" y="${b-20}" width="38" height="6" fill="#22181d"/><rect x="${x-4}" y="${b-21}" width="8" height="8" rx="2" fill="none" stroke="#f3b33d" stroke-width="2"/>
+  <path d="M${x-17} ${hy+13}l-11-7 7 13zM${x+17} ${hy+13}l11-7-7 13z" fill="#f0b896"/><circle cx="${x}" cy="${hy+15}" r="17" fill="#f6c9a8"/>
+  <circle cx="${x-6+face}" cy="${hy+14}" r="2.2" fill="#22141a"/><circle cx="${x+5+face}" cy="${hy+14}" r="2.2" fill="#22141a"/>
+  <circle cx="${x-10+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/><circle cx="${x+9+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/>
+  <path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M${x-19} ${hy+6}q4-28 28-32q-6 9 3 17q4 8-2 15z" fill="${hat}"/><rect x="${x-20}" y="${hy+1}" width="40" height="8" rx="4" fill="#fff"/><circle cx="${x+13}" cy="${hy-27}" r="4.5" fill="#fff"/>`}
+function elfArms(x,b,tun,hands){return hands.map((hd,i)=>{const sx=x+(i?12:-12),sy=b-40;let dx=hd[0]-sx,dy=hd[1]-sy;const D=Math.hypot(dx,dy),M=62;if(D>M){dx*=M/D;dy*=M/D}
+  const hx=sx+dx,hy=sy+dy;return `<path d="M${sx} ${sy}L${hx.toFixed(1)} ${hy.toFixed(1)}" stroke="${tun}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5" fill="#f6c9a8"/>`}).join('')}
+
+/* 夜空 */
+let SW=0,SHh=0,stars='',snow=[];
+function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
+  stars=Array.from({length:Math.round(SW/14)},()=>`<circle cx="${(rr()*SW).toFixed(0)}" cy="${(rr()*SHh*.6).toFixed(0)}" r="${(.6+rr()*1.2).toFixed(1)}" fill="#fff" opacity="${(.3+rr()*.6).toFixed(2)}"/>`).join('');
+  snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
+  SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
+  <circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="70" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="24" fill="#fff6d8"/><circle cx="${SW*.62+9}" cy="${Math.min(70,SHh*.2)-5}" r="21" fill="#e9e1c4" opacity=".35"/>
+  <g id="santa" opacity="0"></g><g id="snow"></g>`;
+  $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t=''}
+/* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
+function banner(t){const fs=28,bw=Math.max(140,[...t].length*fs+44),R=-196,Lx=R-bw,g=$('#bn');
+  g.innerHTML=`<path d="M-152 -2L${R} -10M-152 10L${R} 6" stroke="#e9d7b5" stroke-width="2"/>
+  <path d="M${R} -30C${R-bw/3} -40 ${R-bw*2/3} -20 ${Lx} -30L${Lx} 14C${R-bw*2/3} 4 ${R-bw/3} 24 ${R} 14z" fill="#fffaf2" stroke="#c4122f" stroke-width="3"/>
+  <path d="M${Lx} -30l-16 22 16 22z" fill="#c4122f"/>`;
+  const tx=document.createElementNS(NS,'text');tx.setAttribute('x',R-bw/2);tx.setAttribute('y',-8);tx.setAttribute('text-anchor','middle');tx.setAttribute('dominant-baseline','middle');
+  tx.setAttribute('font-family','LXGW WenKai TC,Noto Sans TC,sans-serif');tx.setAttribute('font-weight','700');tx.setAttribute('font-size',fs);tx.setAttribute('fill','#c4122f');tx.textContent=t;g.appendChild(tx)}
 const deer=(x,nose)=>`<g transform="translate(${x} 0)"><g class="gal"><path d="M-14 8l-6 14M-8 9l-2 15M10 8l6 13M14 7l10 10" stroke="#7a4e2c" stroke-width="3" stroke-linecap="round"/></g>
   <ellipse cx="0" cy="2" rx="19" ry="9" fill="#9a6639"/><path d="M-14 -2q-6-12-14-14l-2 8q6 2 10 10z" fill="#9a6639"/><ellipse cx="-30" cy="-14" rx="8" ry="6" fill="#9a6639"/>
   <path d="M-28 -19l-2-12m0 6l-5-4m5 -2l4-5M-24 -19l3-11m-1 5l5-3" stroke="#e9d7b5" stroke-width="2" stroke-linecap="round"/><circle cx="-31" cy="-16" r="1.5" fill="#22141a"/>
-  <circle cx="-38" cy="-13" r="${nose?4:2.5}" fill="${nose?'#ff3b3b':'#5a3a22'}"/>${nose?'<circle cx="-38" cy="-13" r="8" fill="#ff3b3b" opacity=".3"/>':''}<path d="M18 0l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
-const SANTA=`<g transform="scale(.62)">
-  ${[0,1,2].map(i=>`<circle cx="${250+i*26}" cy="${14+(i%2)*10}" r="${3-i*.7}" fill="#fff6c8" opacity="${.9-i*.25}"/>`).join('')}
-  <path d="M-60 -6L60 4M-60 -6L60 12M-130 -8L-60 -6" stroke="#f3b33d" stroke-width="1.5" fill="none"/>
-  ${deer(-130,true)}${deer(-75,false)}${deer(-20,false)}
+  <circle cx="-38" cy="-13" r="${nose?4:2.5}" fill="${nose?'#ff3b3b':'#5a3a22'}"/>${nose?'<circle cx="-38" cy="-13" r="8" fill="#ff3b3b" opacity=".35"/>':''}<path d="M18 0l6-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+const SANTA=`<path d="M-60 -6L60 4M-60 -6L60 12M-130 -8L-60 -6" stroke="#f3b33d" stroke-width="1.5" fill="none"/>${deer(-130,true)}${deer(-75,false)}${deer(-20,false)}
   <g transform="translate(110 0)"><path d="M-50 22q-6 0-8-6M-50 22h96q16 0 18-14" stroke="#f3b33d" stroke-width="4" fill="none" stroke-linecap="round"/>
   <path d="M-46 -4h70q18 0 22-22l6 2q-2 40-30 40h-58q-12 0-10-20z" fill="#c4122f"/><path d="M-46 -4h70" stroke="#f3b33d" stroke-width="3"/>
-  <ellipse cx="34" cy="-18" rx="20" ry="16" fill="#8a5a35"/><path d="M28 -32q6-8 14 0" stroke="#6b4428" stroke-width="3" fill="none"/><rect x="22" y="-40" width="12" height="10" rx="2" fill="#0f5c45"/><rect x="36" y="-38" width="10" height="9" rx="2" fill="#f3b33d"/>
+  <ellipse cx="34" cy="-18" rx="20" ry="16" fill="#8a5a35"/><rect x="22" y="-40" width="12" height="10" rx="2" fill="#0f5c45"/><rect x="36" y="-38" width="10" height="9" rx="2" fill="#f3b33d"/>
   <circle cx="-14" cy="-14" r="15" fill="#c4122f"/><circle cx="-18" cy="-32" r="10" fill="#f6c9a8"/><path d="M-30 -30q12 22 22 0q-2 12-11 16q-10-2-11-16z" fill="#fff"/>
   <path d="M-28 -36q8-18 22-6l6 14-4 2-5-9z" fill="#c4122f"/><circle cx="2" cy="-26" r="4" fill="#fff"/><rect x="-29" y="-40" width="22" height="6" rx="3" fill="#fff"/><circle cx="-22" cy="-33" r="1.5" fill="#22141a"/>
-  <path d="M-30 -14l-22 0" stroke="#c4122f" stroke-width="7" stroke-linecap="round"/><circle cx="-54" cy="-14" r="4" fill="#fff"/></g></g>`;
-SH.innerHTML=`<g id="santa" opacity="0">${SANTA}</g><defs><clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="10"/></clipPath></defs>
-<rect x="0" y="244" width="${VW}" height="6" fill="#000" opacity=".2"/>
-<g>${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${244-BELT-16}" fill="#5b4a52"/>`).join('')}
-<rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="10" fill="#22181d"/>
-<g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="10" fill="#4a3a42"/>`).join('')}</g>
+  <path d="M-30 -14l-22 0" stroke="#c4122f" stroke-width="7" stroke-linecap="round"/><circle cx="-54" cy="-14" r="4" fill="#fff"/></g>`;
+
+/* 地景、輸送帶、工作桌 */
+let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
+const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.8}l${h*.2}-${h*.45}h-${h*.12}z" fill="${c}"/><path d="M${x} ${b-h}l${h*.12} ${h*.2}q-${h*.12} 5-${h*.24} 0z" fill="#e8f0ff"/>`;
+const rollers=Array.from({length:16},(_,i)=>20+i*56);
+SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".18"/></pattern>
+<clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
+<path d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>
+${Array.from({length:22},(_,i)=>tree(i*58+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
+<path d="M0 ${FLOOR-4}q300-8 600 0t600 0V250H0z" fill="url(#gnd)"/>
+${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
+<rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
+<g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
 ${rollers.map(x=>`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
-<rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/></g>
-<g id="belt"></g>
-<g><rect x="985" y="${TABLE}" width="200" height="12" rx="3" fill="#8a5a35"/><rect x="985" y="${TABLE}" width="200" height="4" fill="#fff" opacity=".2"/>
-<rect x="995" y="${TABLE+12}" width="10" height="${244-TABLE-12}" fill="#6b4428"/><rect x="1165" y="${TABLE+12}" width="10" height="${244-TABLE-12}" fill="#6b4428"/>
-<rect x="990" y="${TABLE-14}" width="34" height="14" rx="7" fill="#f7d2d8"/><rect x="990" y="${TABLE-14}" width="34" height="5" rx="2" fill="#c4122f" opacity=".7"/></g>
-<g id="elf"></g><g id="table"></g>
-<g id="carry"></g><g id="arm"></g>`;
-const L={santa:$('#santa'),belt:$('#belt'),table:$('#table'),carry:$('#carry'),arm:$('#arm'),elf:$('#elf'),stripes:$('#stripes')},spk=[...SH.querySelectorAll('.spk')];
+<rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/>
+<g id="belt"></g><g id="elves"></g>
+<rect x="968" y="${TABLE}" width="228" height="11" rx="3" fill="#8a5a35"/><rect x="968" y="${TABLE}" width="228" height="3" fill="#fff" opacity=".22"/><rect x="972" y="${TABLE+11}" width="220" height="10" fill="#6b4428"/>
+<rect x="978" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/><rect x="1178" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/>
+<g transform="translate(986 ${TABLE})">${TOY.ball}</g><g id="pile"></g>
+<g id="tbox"></g><g id="fly"></g><g id="arms"></g><g id="roll"></g><g id="carry"></g><g id="arm"></g>`;
+const L={};for(const k of ['belt','elves','pile','tbox','fly','arms','roll','carry','arm','stripes'])L[k]=SH.querySelector('#'+k);const spk=[...SH.querySelectorAll('.spk')];
 
 /* 輸送帶上的禮物 */
-const NS='http://www.w3.org/2000/svg',belt=[];
-function addBelt(s,x){const g=document.createElementNS(NS,'g');g.innerHTML=gift(s);L.belt.appendChild(g);belt.push({s,x,g})}
-for(let x=820;x>-140;x-=SPEED*CYC)addBelt(spec(),x+r()*20);
+const belt=[];
+function addBelt(s,x){const g=document.createElementNS(NS,'g');g.innerHTML=box(s,DONE);L.belt.appendChild(g);belt.push({s,x,g})}
+for(let x=830;x>-140;x-=SPEED*CYC)addBelt(spec(),x+r()*14);
 
-/* 小精靈 */
-function elf(t,busy){const X=1158,Y=TABLE,bob=Math.sin(t*(busy?9:2))*(busy?1.5:1),a=busy?Math.sin(t*14)*10:Math.sin(t*2)*4,hy=Y-78+bob;
-  const hand=k=>{const ang=(200+k*16+a*(k?-1:1))*Math.PI/180;return[X-6+Math.cos(ang)*40,hy+40+Math.sin(ang)*18]};
-  const [h1x,h1y]=hand(0),[h2x,h2y]=hand(1);
-  L.elf.innerHTML=`<path d="M${X-22} ${Y}q0-46 22-50q22 4 22 50z" fill="#1f7a4d"/><path d="M${X-22} ${Y}q0-46 22-50q8 2 13 10q-10 16-10 40z" fill="#000" opacity=".12"/>
-  <rect x="${X-22}" y="${Y-22}" width="44" height="7" fill="#22181d"/><rect x="${X-5}" y="${Y-23}" width="10" height="9" rx="2" fill="none" stroke="#f3b33d" stroke-width="2.5"/>
-  <path d="M${X-12} ${hy+42}L${h1x} ${h1y}M${X-4} ${hy+44}L${h2x} ${h2y}" stroke="#1f7a4d" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="${h1x}" cy="${h1y}" r="5.5" fill="#f6c9a8"/><circle cx="${h2x}" cy="${h2y}" r="5.5" fill="#f6c9a8"/>
-  <path d="M${X-19} ${hy+14}l-12-8 8 14zM${X+19} ${hy+14}l12-8-8 14z" fill="#f0b896"/>
-  <circle cx="${X}" cy="${hy+16}" r="19" fill="#f6c9a8"/><circle cx="${X+6}" cy="${hy+18}" r="17" fill="#000" opacity=".05"/>
-  <circle cx="${X-7}" cy="${hy+15}" r="2.4" fill="#22141a"/><circle cx="${X+5}" cy="${hy+15}" r="2.4" fill="#22141a"/>
-  <circle cx="${X-11}" cy="${hy+22}" r="3.5" fill="#f08a8a" opacity=".6"/><circle cx="${X+9}" cy="${hy+22}" r="3.5" fill="#f08a8a" opacity=".6"/>
-  <path d="M${X-5} ${hy+24}q4 4 8 0" stroke="#22141a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <path d="M${X-21} ${hy+6}q4-30 30-34q-6 10 4 18q4 8-2 16z" fill="#c4122f"/><rect x="${X-22}" y="${hy+1}" width="44" height="8" rx="4" fill="#fff"/><circle cx="${X+15}" cy="${hy-30}" r="5" fill="#fff"/>`}
+/* 機械臂：兩節反向運動學，夾爪從兩側夾住箱子 */
+const BASE=[1004,12],L1=118,L2=118,HOME=[905,70];
+function arm(G,s,open){let dx=G[0]-BASE[0],dy=G[1]-BASE[1],D=Math.min(Math.max(Math.hypot(dx,dy),20),L1+L2-1);
+  const a=Math.atan2(dy,dx),b=Math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)),t=a-b,E=[BASE[0]+Math.cos(t)*L1,BASE[1]+Math.sin(t)*L1];
+  const w=s?s.w:80,hh=s?s.h+geo(s).d:70,half=w/2+(open?14:4),fy=G[1]+30+(hh-geo(s||{w:80}).d)*0+16;
+  L.arm.innerHTML=`<rect x="${BASE[0]-70}" y="0" width="140" height="9" rx="3" fill="#3d3036"/><rect x="${BASE[0]-18}" y="3" width="36" height="16" rx="4" fill="#8d7f86"/>
+  <path d="M${BASE[0]} ${BASE[1]}L${E[0].toFixed(1)} ${E[1].toFixed(1)}L${G[0].toFixed(1)} ${G[1].toFixed(1)}" stroke="#c9ced6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M${BASE[0]} ${BASE[1]}L${E[0].toFixed(1)} ${E[1].toFixed(1)}L${G[0].toFixed(1)} ${G[1].toFixed(1)}" stroke="#8d96a3" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="${BASE[0]}" cy="${BASE[1]}" r="11" fill="#f3b33d"/><circle cx="${E[0].toFixed(1)}" cy="${E[1].toFixed(1)}" r="10" fill="#f3b33d"/><circle cx="${E[0].toFixed(1)}" cy="${E[1].toFixed(1)}" r="3.5" fill="#3d3036"/>
+  <rect x="${G[0]-half-4}" y="${G[1]-5}" width="${half*2+8}" height="10" rx="4" fill="#5b4a52"/><circle cx="${G[0]}" cy="${G[1]}" r="7" fill="#f3b33d"/>
+  <path d="M${G[0]-half} ${G[1]+3}V${fy}l6 5M${G[0]+half} ${G[1]+3}V${fy}l-6 5" stroke="#5b4a52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`}
+const grip=(s,ox,oy)=>{const {d}=geo(s);return[ox+s.w/2,oy-s.h-d-30]};
 
-/* 機械臂（兩節，反向運動學） */
-const BASE=[1000,14],L1=118,L2=118;
-function arm(g,open){let dx=g[0]-BASE[0],dy=g[1]-18-BASE[1],D=Math.min(Math.hypot(dx,dy),L1+L2-1);
-  const a=Math.atan2(dy,dx),b=Math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)),s=a-b,E=[BASE[0]+Math.cos(s)*L1,BASE[1]+Math.sin(s)*L1],W=[g[0],g[1]-18],o=open?13:7;
-  L.arm.innerHTML=`<rect x="${BASE[0]-60}" y="0" width="120" height="10" rx="3" fill="#5b4a52"/><rect x="${BASE[0]-18}" y="4" width="36" height="16" rx="4" fill="#8d7f86"/>
-  <path d="M${BASE[0]} ${BASE[1]}L${E[0]} ${E[1]}L${W[0]} ${W[1]}" stroke="#c9ced6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M${BASE[0]} ${BASE[1]}L${E[0]} ${E[1]}L${W[0]} ${W[1]}" stroke="#8d96a3" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <circle cx="${BASE[0]}" cy="${BASE[1]}" r="11" fill="#f3b33d"/><circle cx="${E[0]}" cy="${E[1]}" r="10" fill="#f3b33d"/><circle cx="${E[0]}" cy="${E[1]}" r="3.5" fill="#5b4a52"/>
-  <rect x="${W[0]-16}" y="${W[1]-4}" width="32" height="9" rx="3" fill="#5b4a52"/>
-  <path d="M${W[0]-o} ${W[1]+4}v14l4 4M${W[0]+o} ${W[1]+4}v14l-4 4" stroke="#5b4a52" stroke-width="5" stroke-linecap="round" fill="none"/>`}
-
-/* 時間軸 */
-const HOME=[930,96];let tableS=spec(),carryS=null,prevTc=0,t0=null;
-const lerp=(a,b,k)=>{k=Math.min(1,Math.max(0,k));k=k<.5?2*k*k:1-((-2*k+2)**2)/2;return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
-const tableX=s=>1056-s.w/2;
+/* 時間軸（一輪 7 秒） */
+let tS=spec(),cS=null,prev=0,lastDrop=null,fx=null;
+const tX=s=>BX-s.w/2;
 function frame(now,dt){const tc=now%CYC;
-  const pick=(s=>{const [bx,by]=bow(s);return[tableX(s)+bx,TABLE+by]})(carryS&&tc>=2.8?carryS:tableS);
-  const dropS=carryS||tableS,[dbx,dby]=bow(dropS),DX=850-dropS.w/2,drop=[DX+dbx,BELT+dby];
-  const up=p=>[p[0],p[1]-46];let g,open=true;
-  if(tc<2.0)g=lerp(HOME,HOME,0);else if(tc<2.5)g=lerp(HOME,up(pick),(tc-2)/.5);else if(tc<2.8)g=lerp(up(pick),pick,(tc-2.5)/.3);
-  else if(tc<3.1)g=lerp(pick,up(pick),(tc-2.8)/.3);else if(tc<3.9)g=lerp(up(pick),up(drop),(tc-3.1)/.8);else if(tc<4.2)g=lerp(up(drop),drop,(tc-3.9)/.3);
-  else g=lerp(drop,HOME,(tc-4.2)/.8);
-  if(prevTc<2.8&&tc>=2.8&&!carryS){carryS=tableS;tableS=null}
-  if(prevTc<3.0&&tc>=3.0&&!tableS)tableS=spec();
-  if(prevTc<4.2&&tc>=4.2&&carryS){addBelt(carryS,DX);carryS=null}
-  if(tc<prevTc&&carryS){addBelt(carryS,DX);carryS=null}
-  prevTc=tc;open=!(carryS&&tc>=2.8&&tc<4.2);
-  /* 包裝進度：3.0 秒開始包，到下一輪 2.0 秒包好 */
-  const p=tableS?Math.min(1,(((tc-3+CYC)%CYC))/4):0;
-  L.table.innerHTML=tableS?`<g transform="translate(${tableX(tableS)} ${TABLE})">${gift(tableS,p)}</g>`:'';
-  L.carry.innerHTML=carryS?(()=>{const [bx,by]=bow(carryS);return`<g transform="translate(${g[0]-bx} ${g[1]-by})">${gift(carryS)}</g>`})():'';
-  arm(g,open);elf(now,!!tableS&&p<1);
+  if(tc<prev){if(cS){addBelt(cS,lastDrop[0]);cS=null}if(!tS)tS=spec()}
+  if(prev<5.7&&tc>=5.7&&tS){cS=tS;tS=null}
+  const dS=cS||tS||{w:80,h:60},DX=848-dS.w/2,pick=tS||cS?grip(tS||cS,tX(tS||cS),TABLE):HOME,drop=grip(dS,DX,BELT),up=p=>[p[0],p[1]-40];
+  if(prev<6.9&&tc>=6.9&&cS){addBelt(cS,DX);lastDrop=[DX,drop];cS=null}
+  prev=tc;
+  /* 機械臂路徑 */
+  let G=HOME;const ld=lastDrop?lastDrop[1]:drop;
+  if(tc<.8)G=lerp(up(ld),HOME,tc/.8);else if(tc<5)G=HOME;else if(tc<5.4)G=lerp(HOME,up(pick),(tc-5)/.4);else if(tc<5.7)G=lerp(up(pick),pick,(tc-5.4)/.3);
+  else if(tc<6)G=lerp(pick,up(pick),(tc-5.7)/.3);else if(tc<6.6)G=lerp(up(pick),up(drop),(tc-6)/.6);else if(tc<6.9)G=lerp(up(drop),drop,(tc-6.6)/.3);else G=lerp(drop,up(drop),(tc-6.9)/.1);
+  const holding=cS&&tc>=5.7&&tc<6.9;
+  /* 桌上箱子狀態 */
+  let st=null,ox=0,oy=TABLE,sq=1;
+  if(tS){const {fw,sw,d}=geo(tS),h=tS.h;ox=tX(tS);
+    st={aL:tc<1?118:tc<1.4?118*(1-ease((tc-1)/.4)):0,aR:tc<1.4?118:tc<1.8?118*(1-ease((tc-1.4)/.4)):0,toy:tc>=.9,p:tc<1.8?0:cl((tc-1.8)/1.6),q:tc<3.4?0:cl((tc-3.4)/.8),b:tc<4.2?0:back((tc-4.2)/.3),tag:false};
+    if(tc<.25)oy=TABLE-26*(1-bounce(tc/.25));if(tc>.9&&tc<1.08)sq=.94}
+  L.tbox.innerHTML=tS?`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(1 ${sq})">${box(tS,st)}</g>`:'';
+  /* 飛行中的玩具：A 從玩具堆拿起，拋進箱子 */
+  const A=[1006,TABLE],B=[1158,TABLE],Cx=BX,duck=40*(ease((tc-4.9)/.4)-ease((tc-6.2)/.4)),C=[Cx,TABLE-30+duck];
+  let toyP=null;if(tS&&tc<.9){const {fw,sw}=geo(tS),R=[ox+fw/2+sw*.5,TABLE-tS.h*.5],pile=[996,TABLE-2],hand=[1022,TABLE-36];
+    if(tc<.25)toyP=lerp(pile,hand,tc/.25);else if(tc<.35)toyP=hand;else{const k=(tc-.35)/.55;toyP=[hand[0]+(R[0]-hand[0])*k,hand[1]+(R[1]-hand[1])*k-Math.sin(k*Math.PI)*55]}
+    L.fly.innerHTML=`<g transform="translate(${toyP[0].toFixed(1)} ${toyP[1].toFixed(1)}) rotate(${tc<.35?0:((tc-.35)/.55*300).toFixed(0)} 0 -14)">${TOY[tS.toy]}</g>`}else L.fly.innerHTML='';
+  /* 手的位置 */
+  let hA=[[1020,TABLE-6],[1034,TABLE-4]],hB=[[1142,TABLE-6],[1132,TABLE-4]],hC=[[Cx-10,C[1]-36],[Cx+10,C[1]-36]],roll='';
+  const cheer=tc>=4.4&&tc<5;if(tS){const {fw,sw,d}=geo(tS),h=tS.h,top=oy-h,L0=ox,R0=ox+fw+sw;hC=[[L0+sw+8,top-d+2],[R0-8,top-d+2]];
+    if(tc<.9)hA=toyP&&tc<.35?[[toyP[0]-6,toyP[1]-12],[toyP[0]+6,toyP[1]-12]]:[[1030,TABLE-50+Math.min(1,(tc-.35)/.3)*20],[1040,TABLE-46]];
+    else if(tc<1.4){const k=st.aL*Math.PI/180;hA=[[L0+fw/2*Math.cos(k)+sw*.5,top-d*.5-fw/2*Math.sin(k)],[L0+6,top+8]]}
+    else if(tc<1.8){const k=st.aR*Math.PI/180;hB=[[L0+fw-fw/2*Math.cos(k)+sw*.5,top-d*.5-fw/2*Math.sin(k)],[R0-4,top+6]]}
+    else if(tc<3.4){const py=top+h*st.p;hA=[[L0-2,py-4],[L0+4,py+6]];hB=[[R0+2,py-d-4],[R0-2,py-d+6]];
+      const ry=top-d-22+8*st.p;hC=[[L0-6,ry],[R0+6,ry]];roll=`<rect x="${L0-6}" y="${ry-7}" width="${fw+sw+12}" height="14" rx="7" fill="${tS.c[0]}"/><rect x="${L0-6}" y="${ry-7}" width="${fw+sw+12}" height="14" rx="7" fill="url(#pp)"/><rect x="${L0}" y="${ry}" width="${fw+sw}" height="${Math.max(0,top-d-ry)}" fill="${tS.c[0]}" opacity=".9"/>`}
+    else if(tc<4.4){const qd=cl((st.q-.35)/.65),bx=L0+fw/2+sw*.5,by=top-d*.5;hC=[[bx-8,by-6],[bx+8,by-6]];
+      if(qd>0){hA=[[L0+fw/2-4,top+h*qd],[L0+fw/2+10,top+h*qd-6]];hB=[[R0-sw*.5,top-d*.5+h*qd],[R0,top-d*.5+h*qd-8]]}
+      roll=st.q<.6?`<circle cx="${bx}" cy="${by-14}" r="8" fill="${tS.c[1]}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`:''}
+  }
+  if(cheer){const j=Math.sin((tc-4.4)/.6*Math.PI*2)*6;hA=[[A[0]-14,A[1]-96+j],[A[0]+14,A[1]-96+j]];hB=[[B[0]-14,B[1]-96+j],[B[0]+14,B[1]-96+j]];hC=[[Cx-14,C[1]-96+j],[Cx+14,C[1]-96+j]]}
+  const jump=cheer?Math.abs(Math.sin((tc-4.4)/.6*Math.PI*2))*-5:0,bob=k=>Math.sin(now*3+k)*1.2;
+  const a0=[A[0],A[1]+jump+bob(0)],b0=[B[0],B[1]+jump+bob(1)],c0=[C[0],C[1]+jump+bob(2)];
+  L.elves.innerHTML=`<rect x="${Cx-24}" y="${(c0[1]+4).toFixed(1)}" width="48" height="7" rx="2" fill="#8a5a35"/><path d="M${Cx-18} ${(c0[1]+11).toFixed(1)}L${Cx-22} ${TABLE}M${Cx+18} ${(c0[1]+11).toFixed(1)}L${Cx+22} ${TABLE}" stroke="#6b4428" stroke-width="5"/>`+elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3)+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
+  L.arms.innerHTML=elfArms(a0[0],a0[1],'#1f7a4d',hA)+elfArms(b0[0],b0[1],'#c4122f',hB);
+  L.roll.innerHTML=roll+elfArms(c0[0],c0[1],'#1f7a4d',hC);
+  L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
+  arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
   while(belt.length&&belt[0].x<-140){belt[0].g.remove();belt.shift()}
-  /* 彩蛋：每 24 秒聖誕老人從右上飛過天空（開場 4 秒先飛一次） */
-  const st=(now+20)%24;
-  if(st<8){const k=st/8,sx=1350-k*1700,sy=58-Math.sin(k*Math.PI)*22+Math.sin(now*3)*3;L.santa.setAttribute('opacity','1');L.santa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) rotate(${(-4+Math.cos(k*Math.PI)*-6).toFixed(1)})`);
-    L.santa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`))}
-  else L.santa.setAttribute('opacity','0');
-  const off=-(now*SPEED%30);L.stripes.setAttribute('transform',`translate(${off.toFixed(1)} 0)`);
-  const ang=-(now*SPEED/6)*180/Math.PI;spk.forEach(s=>s.setAttribute('transform',`rotate(${(ang%360).toFixed(1)})`))}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){frame(3.5,0);return}
+  L.stripes.setAttribute('transform',`translate(${(-(now*SPEED%30)).toFixed(1)} 0)`);
+  const ang=(-(now*SPEED/6)*180/Math.PI)%360;spk.forEach(s=>s.setAttribute('transform',`rotate(${ang.toFixed(1)})`));
+  /* 夜空：飄雪 + 聖誕老人從左飛到右（每 26 秒，開場 3 秒先飛一次） */
+  const sn=$('#snow');if(sn){sn.innerHTML=snow.map(f=>{f.y+=f.v*dt;if(f.y>SHh+4){f.y=-4;f.x=Math.random()*SW}const x=f.x+Math.sin(now+f.ph)*8;return`<circle cx="${x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${f.r}" fill="#fff" opacity=".85"/>`}).join('')}
+  const sa=$('#santa');if(sa){const ss=(now+23)%26,sc=SW<600?.42:.6;
+    const tt=($('#title').textContent||'').trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
+    const bwp=(Math.max(140,[...tt].length*28+44)+200)*sc;
+    if(ss<9&&!calm){const k=ss/9,sx=-220+k*(SW+440+bwp),sy=26+Math.sin(k*Math.PI)*-6+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${(sy+30*sc).toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
+      sa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`))}else sa.setAttribute('opacity','0')}
+}
+function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
+if(calm){frame(3,0);return}
 let last=null,acc=0;
 function tick(ts){if(last==null)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;acc+=dt;frame(acc,dt);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
@@ -297,7 +364,7 @@ const evLink=()=>base()+'?e='+EID;
 function renderHead(){const e=S.st.event;$('#title').textContent=e.title||'交換禮物派對';document.title=(e.title||'交換禮物')+'｜注音交換禮物';
   const m=[];if(e.date)m.push(`活動日 <b>${esc(e.date)}</b>`);if(e.budget)m.push(`預算 <b>${esc(e.budget)}</b>`);m.push(`<b>${S.st.people.length}</b> 人參加`);if(e.note)m.push(esc(e.note));
   $('#meta').innerHTML=m.join('');const p=phase(),i=p==='wish'?0:p==='draw'?(S.me&&S.me.drawn?2:1):3;
-  $('#steps').innerHTML=['許願','抽籤','買禮物','開箱'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${k+1} ${s}</li>`).join('')}
+  $('#steps').innerHTML=['許願','抽籤','買禮物','開箱'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${"ㄅㄆㄇㄈ"[k]} ${s}</li>`).join('')}
 
 function tagHTML(c,cls=''){return `<div class="tagx ${cls}">${c.no?`<span class="no">No.${esc(c.no)}</span>`:''}<div class="ini">${glyphs(c.ini)}</div><p class="hint"><small>提示</small>${esc(c.hint||'（沒有提示）')}</p></div>`}
 
@@ -314,7 +381,7 @@ function render(){if(!S.st)return;renderHead();renderSide();renderAdmin();
 function vJoin(){return `<div class="card"><h2>加入這場交換禮物</h2><p class="sub">取一個大家認得的暱稱，不用註冊。這台裝置會記住你。</p>
   <form id="fJoin"><label for="nick">你的暱稱</label><input id="nick" maxlength="16" autocomplete="nickname" placeholder="例如：小美" required>
   <div class="row"><button class="btn big">加入</button></div></form>
-  <div class="how"><div><b>1 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>2 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>3 開箱</b>當天隨機抽號碼拆禮物，沒人知道誰買的</div></div></div>`}
+  <div class="how"><div><b>ㄅ 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，沒人知道誰買的</div></div></div>`}
 function bJoin(){$('#fJoin').onsubmit=async e=>{e.preventDefault();const n=$('#nick').value.trim();if(!n)return;
   try{const r=await rpc('join_event',{p_event:EID,p_nick:n});S.tok=r.token;store.set('gx:'+EID,r.token);await refresh()}catch(err){toast(err.message)}}}
 
@@ -404,7 +471,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
 function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';$('#title').textContent='注音交換禮物';$('#meta').innerHTML='用注音聲母許願・匿名抽籤・當天一起開箱';$('#steps').innerHTML='';$('#side').innerHTML='';
   $('#main').innerHTML=`<div class="card"><h2>開一場交換禮物</h2><p class="sub">建立後會拿到一個邀請連結，丟到群組裡，朋友打開就能加入，不用註冊。</p>
     <form id="fNew"><label for="nt">活動名稱</label><input id="nt" maxlength="30" value="聖誕交換禮物"><div class="row"><button class="btn big">建立活動</button></div></form>
-    <div class="how"><div><b>1 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>2 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>3 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
+    <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
   $('#fNew').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('create_event',{p_title:$('#nt').value});
     store.set('gxa:'+r.id,r.admin);const inv=base()+'?e='+r.id,adm=inv+'&admin='+r.admin;
     $('#main').innerHTML=`<div class="card"><h2>活動建好了</h2><p class="sub">先存好主辦人連結，再把邀請連結丟到群組。</p>
