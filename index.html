@@ -119,8 +119,8 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 .zc{display:flex;flex-direction:column;align-items:center;gap:.1em}
 .zcard{font-style:normal;display:block;background:#fffaf2;color:#c4122f;border-radius:.16em;padding:.1em .16em;box-shadow:0 .08em 0 #d8c7a3,0 .14em .3em rgba(0,0,0,.3);transform:rotate(var(--r,0deg))}
 .zt{color:#fff;margin-left:.1em;font-size:1.15em;margin-bottom:.5em}
-.an{display:block;transform-origin:15% 10%;transform:rotate(16deg) translate(.08em,.02em);animation:loose 5s ease-in-out infinite}.an-gap{visibility:hidden}
-@keyframes loose{0%,82%,100%{transform:rotate(16deg) translate(.08em,.02em)}86%{transform:rotate(24deg) translate(.08em,.04em)}90%{transform:rotate(11deg) translate(.08em,.02em)}94%{transform:rotate(19deg) translate(.08em,.03em)}}
+.an{display:block;transform-origin:15% 10%;transform:rotate(16deg) translate(.08em,.02em)}.an.wob{animation:loose 1.4s ease-in-out 1}.an-gap{visibility:hidden}
+@keyframes loose{0%,100%{transform:rotate(16deg) translate(.08em,.02em)}20%{transform:rotate(30deg) translate(.08em,.05em)}45%{transform:rotate(8deg) translate(.08em,.02em)}70%{transform:rotate(22deg) translate(.08em,.03em)}}
 .an.fall{animation:anFall .9s cubic-bezier(.5,0,.9,.5) forwards}
 @keyframes anFall{0%{transform:rotate(16deg) translate(.08em,.02em)}25%{transform:rotate(55deg) translate(.15em,.1em)}100%{transform:translate(.4em,7em) rotate(200deg);opacity:0}}
 .etile{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:7px;background:#fffaf2;color:#c4122f;font:700 24px/1 "LXGW WenKai TC","Noto Sans TC",sans-serif;box-shadow:0 2px 0 #d8c7a3,0 4px 10px rgba(0,0,0,.18);border:0;padding:0;min-height:0}
@@ -199,7 +199,7 @@ let MY=70;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio','xMaxYMax slice');
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
-const LAB='ㄅㄒㄇㄑㄉㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
+const LAB='ㄅㄒㄇㄑㄍㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
 const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%10===6&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
 const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
@@ -318,7 +318,7 @@ ${house(760)}
 ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
 <rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
 <g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
-${rollers.map(x=>`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
+${rollers.map((x,i)=>i===13?`<g transform="translate(${x} ${BELT+15})" data-egg="5"><circle r="9" fill="#000" fill-opacity="0"/><circle r="6" fill="#7d7076"/><line id="brk" x1="-3.6" y1="-3.6" x2="3.6" y2="3.6" stroke="#3a2c33" stroke-width="2.2" stroke-linecap="round"/></g>`:`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
 <rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/>
 <g><rect x="1186" y="14" width="14" height="${FLOOR-14}" fill="#5b4a52"/><rect x="1186" y="14" width="4" height="${FLOOR-14}" fill="#fff" opacity=".18"/><rect x="1178" y="${FLOOR-6}" width="30" height="8" rx="2" fill="#3d3036"/><path d="M1186 70L1150 26" stroke="#5b4a52" stroke-width="7"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="16" rx="3" fill="#6b5a62"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="4" fill="#fff" opacity=".2"/>${Array.from({length:9},(_,i)=>`<path d="M${BX-26+i*18} 28l8-12h6l-8 12z" fill="#f3b33d" opacity=".85"/>`).join("")}</g><clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)" pointer-events="none"></g>
 <rect x="940" y="${TABLE}" width="200" height="11" rx="3" fill="#8a5a35"/><rect x="940" y="${TABLE}" width="200" height="3" fill="#fff" opacity=".22"/><rect x="944" y="${TABLE+11}" width="192" height="10" fill="#6b4428"/>
@@ -423,34 +423,34 @@ function frame(now,dt){const tc=now%CYC;
         const {tx0,ty,w}=S0.b,rear=sx-150*sc,x=Math.min(tx0,rear-36-w);
         H1.style.transform=`translateX(${(x-tx0).toFixed(1)}px)`;H1.style.opacity='';$('#towt').textContent='';
         const ex=x+w+4;$('#rope').setAttribute('d',`M${rear.toFixed(1)} ${sy.toFixed(1)}Q${((rear+ex)/2).toFixed(1)} ${((sy+ty)/2+14).toFixed(1)} ${ex.toFixed(1)} ${ty.toFixed(1)}`);tw.style.display='';
-        if(x>=tx0){S0.done=true;tw.style.display='none';H1.style.transform=''}}}
+        if(x>=tx0){S0.done=true;tw.style.display='none';H1.style.transform='';setTimeout(()=>document.querySelectorAll('.an').forEach(a=>a.classList.add('wob')),250)}}}
     else{EGPOS.santa=null;sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity='';H1.style.transform=''}}}
 }
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
-const DKP=[[.4,0],[1,0],[.97,.52],[.86,1],[.66,.88],[.24,.5],[0,.94]],DKL=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6]];
-function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w*1.05]}
+const DKP=[[.25,0],[.15,.35],[.01,.75],[.93,.31],[.9,.7],[.77,1.11],[.53,1.02]],DKL=[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]];
+function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
   for(const [a,b] of DKL)if(b<n){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
   for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff6d8" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#fff"/>`}
   if(n<7){const [x,y]=dkXY(n);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#fff" opacity="${(.18+.82*Math.max(0,Math.sin(now*3.4))**3).toFixed(2)}"/>`;EGPOS.dk=[x,y]}else EGPOS.dk=null;
   g.innerHTML=o;
   /* ˋ 流星：30 秒後第一顆，之後每 90 秒一顆，從左上劃到右下 */
-  const ss=$('#ss'),T0=30,PER=90,DUR=1.9,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER;
+  const ss=$('#ss'),T0=15,PER=35,DUR=1.9,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER;
   if(now>=T0&&ph<DUR){const k=ph/DUR,x0=SW*(.12+((c*37)%40)/100),y0=8,vx=Math.min(260,SW*.5),vy=vx*.58,hx=x0+vx*k,hy=y0+vy*k,L=70,ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);
     let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
-    ss.innerHTML=t+`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`;EGPOS.star=egHas(5)?null:[hx,hy]}
+    ss.innerHTML=t+`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`;EGPOS.star=egHas(4)?null:[hx,hy]}
   else{ss.innerHTML='';EGPOS.star=null}}
 function plain(el){const c=el.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent||''}
 function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
 const S0={done:false};if(!calm)H1.style.opacity="0";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
-egRefresh=()=>{const sb=$('#sblk');if(sb)sb.style.display=egHas(0)?'none':'';
+egRefresh=()=>{const sb=$('#sblk');if(sb)sb.style.display=egHas(0)?'none':'';const bk=SH.querySelector('#brk');if(bk)bk.style.display=egHas(5)?'none':'';
   if(egHas(1)){for(const b of belt)if(b.s.egg){b.s.egg=0;b.s.lab='ㄍ';b.g.innerHTML=box(b.s,DONE)}for(const x of [tS,cS])if(x&&x.egg){x.egg=0;x.lab='ㄍ'}}};egRefresh();
 SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane');if(!t)return;
   if(t.classList.contains('pane'))egPlace(+t.dataset.i,t);else egCollect(+t.dataset.egg,e.clientX,e.clientY)});
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
   if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
-  else if(near(EGPOS.star,34))egCollect(5,e.clientX,e.clientY);
+  else if(near(EGPOS.star,34)){egCollect(4,e.clientX,e.clientY);document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>')}
   else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
