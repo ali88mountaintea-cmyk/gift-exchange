@@ -132,6 +132,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 .tray{position:fixed;right:16px;bottom:84px;z-index:50;background:#fffaf2;border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:8px;flex-wrap:wrap;max-width:260px}
 .tray .etile{cursor:pointer}.tray .etile.sel{outline:3px solid #f3b33d;transform:translateY(-3px)}.tray .etile.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#shelf .etg{cursor:grab;touch-action:none}#shelf .etg.sel .eb{stroke:#f3b33d;stroke-width:3}#shelf .etg.sel{filter:drop-shadow(0 0 4px #ffe08a)}
 #shelf .pane.nope{animation:nope .45s}@keyframes nope{50%{fill:#e0574f}}
 #eggHouse.won .eggWin{animation:won 1.2s ease-in-out infinite alternate}@keyframes won{to{filter:drop-shadow(0 0 6px #ffe08a) brightness(1.15)}}
 .egd{position:fixed;inset:0;z-index:70;background:rgba(10,21,48,.72);display:grid;place-items:center;padding:20px;overflow:hidden}
@@ -162,8 +163,6 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 
 <div class="dlg" id="dlg" hidden><div><p id="dlgMsg" style="margin-top:0;font-size:17px"></p><div class="row"><button class="btn" id="dlgOk">確定</button><button class="ghost" id="dlgNo">取消</button></div></div></div>
 <div id="toast" role="status"></div>
-<button id="mit" class="mit" hidden aria-label="收集到的方塊"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 25V12a7 7 0 0 1 14 0v3l3-4a3 3 0 0 1 4.6 3.8L23 25z" fill="#c4122f"/><rect x="7" y="24" width="18" height="7" rx="3" fill="#fff" stroke="#e3d3bd"/></svg><b>0</b></button>
-<div id="tray" class="tray" hidden></div>
 <div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="lnk" id="egx">關閉</button></div></div>
 
 <script>
@@ -189,8 +188,9 @@ const glyphs=a=>(Array.isArray(a)?a:[]).map(c=>`<span class="g">${esc(c)}</span>
 
 /* ---- 彩蛋狀態：收集 ㄘㄞˇㄉㄢˋ 六個方塊（0..5），放進小木屋窗戶 ---- */
 const EGG_CH=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'],EGG_K='gx:egg';
-const EGS=(()=>{const d={got:[],put:[],dk:0,done:false,rank:0};try{const v=JSON.parse(localStorage.getItem(EGG_K));if(v&&Array.isArray(v.got))return Object.assign(d,v)}catch(e){}return d})();
-const egHas=i=>EGS.got.includes(i)||EGS.put.includes(i),egSave=()=>{try{localStorage.setItem(EGG_K,JSON.stringify(EGS))}catch(e){}};
+const EGS=(()=>{const d={ground:{},put:[],dk:0,done:false,rank:0};try{const v=JSON.parse(localStorage.getItem(EGG_K));if(v&&Array.isArray(v.put)){Object.assign(d,v);d.ground=d.ground||{};
+  if(Array.isArray(v.got))v.got.forEach(i=>{d.ground[i]=120+i*90});if(v.anX!=null&&!d.put.includes(4))d.ground[4]=v.anX;delete d.got;delete d.anX}}catch(e){}return d})();
+const egHas=i=>EGS.put.includes(i)||EGS.ground[i]!=null,egSave=()=>{try{localStorage.setItem(EGG_K,JSON.stringify(EGS))}catch(e){}};
 const EGPOS={};let egRefresh=()=>{};
 /* ---- 橫幅動畫：雪夜工坊。三隻小精靈把玩具裝箱、包裝、綁緞帶 → 機械臂夾到輸送帶 → 往左送 ---- */
 (()=>{
@@ -427,8 +427,8 @@ function frame(now,dt){const tc=now%CYC;
     else{EGPOS.santa=null;sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity='';H1.style.transform=''}}}
 }
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
-const DKP=[[0,0],[1,0],[.95,.5],[.8,1],[.58,.88],[.5,.04],[.1,.86]],DKL=[[0,1],[1,2],[2,3],[3,4],[5,6]];
-function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w*.95]}
+const DKP=[[.4,0],[1,0],[.97,.52],[.86,1],[.66,.88],[.24,.5],[0,.94]],DKL=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6]];
+function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w*1.05]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
   for(const [a,b] of DKL)if(b<n){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
   for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff6d8" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#fff"/>`}
@@ -458,37 +458,46 @@ function tick(ts){if(last==null)last=ts;const dt=Math.min(.1,(ts-last)/1000);las
 requestAnimationFrame(tick);
 })();
 
-/* ---- 彩蛋：ㄢ（標題「交換」的注音）、收集、放進窗戶、完成 ---- */
-function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=(egHas(4)||EGS.anX!=null)?'<i class="zcard an-gap">ㄢ</i>':'<i class="zcard an" data-egg="4">ㄢ</i>';
+/* ---- 彩蛋：找到的方塊會掉進畫面落在雪地上，拖（或點一下再點窗格）放進小木屋窗戶 ---- */
+function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=egHas(4)?'<i class="zcard an-gap">ㄢ</i>':'<i class="zcard an" data-egg="4">ㄢ</i>';
   el.innerHTML=`注音<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>禮物`}
 zyBrand(document.querySelector('.brand'));
 document.addEventListener('click',e=>{if(e.target.closest('.an,.an-gap'))e.preventDefault()},true);
-document.addEventListener('pointerdown',e=>{const a=e.target.closest('.an');if(!a||a.classList.contains('fall'))return;e.preventDefault();a.dataset.n=(+a.dataset.n||0)+1;
-  if(a.dataset.n>=3){const r=a.getBoundingClientRect(),pt=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform($('#shelf').getScreenCTM().inverse());
-    document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>');EGS.anX=Math.round(Math.min(1180,Math.max(20,pt.x)));egSave();anGround(EGS.anX,pt.y,true)}
+document.addEventListener('pointerdown',e=>{const a=e.target.closest('.an');if(!a)return;e.preventDefault();a.dataset.n=(+a.dataset.n||0)+1;
+  if(a.dataset.n>=3){const r=a.getBoundingClientRect();document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>');egCollect(4,r.left+r.width/2,r.top+r.height/2)}
   else{const b='translate(.08em,.02em)';a.animate([{transform:`rotate(16deg) ${b}`},{transform:`rotate(34deg) ${b}`},{transform:`rotate(4deg) ${b}`},{transform:`rotate(26deg) ${b}`},{transform:`rotate(16deg) ${b}`}],{duration:520,easing:'ease-out'})}});
-/* ㄢ 字卡掉進畫面裡，落在雪地上，要再去撿 */
-function anGround(x,y0,anim){const sh=$('#shelf');let g=sh.querySelector('#anTile');
-  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='anTile';g.setAttribute('data-egg','4');g.innerHTML='<rect x="-12" y="-12" width="24" height="24" rx="3" fill="#fffaf2" stroke="#d8c7a3"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="17" fill="#c4122f">ㄢ</text>';sh.appendChild(g)}
-  const Y=238,R=-14;if(!anim){g.setAttribute('transform',`translate(${x} ${Y}) rotate(${R})`);return}
-  const t0=performance.now(),D=1000;(function st(n){const k=Math.min(1,(n-t0)/D),y=k<.8?y0+(Y-y0)*(k/.8)**2:Y-Math.sin((k-.8)/.2*Math.PI)*7,rot=16+(R+360-16)*Math.min(1,k/.8);
-    g.setAttribute('transform',`translate(${(x-8*(1-k)).toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);if(k<1)requestAnimationFrame(st)})(t0)}
-let egSel=null;
-function egCollect(i,cx,cy){if(egHas(i)||EGS.done)return;if(i===4){const t=$('#anTile');if(t)t.remove()}EGS.got.push(i);egSave();egRefresh();egMitten();
-  const f=document.createElement('div');f.className='etile fly';f.textContent=EGG_CH[i];f.style.left=cx+'px';f.style.top=cy+'px';document.body.appendChild(f);
-  const m=$('#mit').getBoundingClientRect();f.animate([{transform:'scale(.3)'},{transform:'scale(1.25)'}],{duration:260,fill:'forwards'});
-  setTimeout(()=>{f.style.transform=`translate(${m.left+29-cx}px,${m.top+29-cy}px) scale(.5)`;f.style.opacity='.3'},300);
-  setTimeout(()=>{f.remove();const b=$('#mit');b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),400)},1080)}
-function egMitten(){const b=$('#mit');b.hidden=EGS.done||EGS.got.length===0;b.querySelector('b').textContent=EGS.got.length;if(b.hidden)$('#tray').hidden=true;egTray()}
-function egTray(){const t=$('#tray');t.innerHTML=EGS.got.slice().sort((a,b)=>a-b).map(i=>`<button class="etile${egSel===i?' sel':''}" data-i="${i}">${EGG_CH[i]}</button>`).join('')}
-$('#mit').onclick=()=>{const t=$('#tray');t.hidden=!t.hidden;if(t.hidden)egSel=null;egTray()};
-$('#tray').onclick=e=>{const b=e.target.closest('.etile');if(!b)return;const i=+b.dataset.i;egSel=egSel===i?null:i;egTray()};
-function egPlace(i,pane){if(EGS.done){egDialog();return}if(egSel==null)return;
-  if(egSel!==i){pane.classList.remove('nope');void pane.getBBox();pane.classList.add('nope');const s=$('#tray .sel');if(s){s.classList.add('shake');setTimeout(()=>s.classList.remove('shake'),400)}return}
-  EGS.got=EGS.got.filter(x=>x!==i);EGS.put.push(i);egSel=null;egSave();egPut();egMitten();
-  if(EGS.put.length===6){EGS.done=true;egSave();egMitten();document.querySelector('#eggHouse').classList.add('won');setTimeout(egDialog,1400)}}
+const SVGNS='http://www.w3.org/2000/svg',GY=238,GR=[-12,9,-6,14,-14,7];
+const toVB=(cx,cy)=>new DOMPoint(cx,cy).matrixTransform($('#shelf').getScreenCTM().inverse());
+function tileEl(i){const sh=$('#shelf');let g=sh.querySelector(`.etg[data-t="${i}"]`);
+  if(!g){g=document.createElementNS(SVGNS,'g');g.setAttribute('class','etg');g.dataset.t=i;g.innerHTML=`<rect class="eb" x="-12" y="-12" width="24" height="24" rx="3" fill="#fffaf2" stroke="#d8c7a3"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="17" fill="#c4122f"></text>`;g.querySelector('text').textContent=EGG_CH[i];sh.appendChild(g);
+    g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
+  return g}
+/* 掉到地上（x 會避開其他方塊） */
+function tileFall(i,x,y0,anim){x=Math.min(1180,Math.max(20,x));for(let k=0;k<6;k++){const near=Object.entries(EGS.ground).some(([j,v])=>+j!==i&&Math.abs(v-x)<28);if(!near)break;x=x>1100?x-30:x+30}
+  EGS.ground[i]=Math.round(x);egSave();const g=tileEl(i),R=GR[i];g.classList.remove('sel');
+  if(!anim){g.setAttribute('transform',`translate(${x} ${GY}) rotate(${R})`);return}
+  const t0=performance.now(),D=Math.max(450,Math.min(1100,(GY-y0)*4));(function st(n){if(!g.isConnected)return;const k=Math.min(1,(n-t0)/D),y=k<.8?y0+(GY-y0)*(k/.8)**2:GY-Math.sin((k-.8)/.2*Math.PI)*6,rot=R+360*(1-Math.min(1,k/.8));
+    g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);if(k<1)requestAnimationFrame(st)})(t0)}
+/* 找到：方塊從發現的位置掉下來 */
+function egCollect(i,cx,cy){if(egHas(i)||EGS.done)return;const p=toVB(cx,cy);EGS.ground[i]=-999;egRefresh();delete EGS.ground[i];tileFall(i,p.x,p.y,true)}
+/* 拖曳／點選 */
+let egSel=null,drag=null;
+function egSelect(i){egSel=i;$('#shelf').querySelectorAll('.etg').forEach(g=>g.classList.toggle('sel',+g.dataset.t===i))}
+$('#shelf').addEventListener('pointerdown',e=>{const g=e.target.closest('.etg');if(!g||EGS.done)return;e.preventDefault();e.stopPropagation();
+  drag={i:+g.dataset.t,g,x0:e.clientX,y0:e.clientY,moved:false};try{g.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;
+  if(!drag.moved){drag.moved=true;egSelect(null);drag.g.parentNode.appendChild(drag.g)}const p=toVB(e.clientX,e.clientY);drag.g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(1.15)`)});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+  if(!d.moved){egSelect(egSel===d.i?null:d.i);return}
+  d.g.style.display='none';const el=document.elementFromPoint(e.clientX,e.clientY);d.g.style.display='';
+  const pane=el&&el.closest&&el.closest('.pane'),p=toVB(e.clientX,e.clientY);if(pane)tryPlace(d.i,pane,p);else tileFall(d.i,p.x,p.y,true)});
+function egPlace(pi,pane){if(EGS.done){egDialog();return}if(egSel==null)return;const g=tileEl(egSel),t=g.transform.baseVal.consolidate(),m=t?t.matrix:{e:0,f:GY};tryPlace(egSel,pane,{x:m.e,y:m.f})}
+function tryPlace(i,pane,p){const pi=+pane.dataset.i;
+  if(pi!==i||pane.dataset.put){pane.classList.remove('nope');void pane.getBBox();pane.classList.add('nope');tileFall(i,p.x,p.y,true);egSelect(null);return}
+  delete EGS.ground[i];EGS.put.push(i);egSave();const g=$('#shelf').querySelector(`.etg[data-t="${i}"]`);if(g)g.remove();egSelect(null);egPut();
+  if(EGS.put.length===6){EGS.done=true;egSave();document.querySelector('#eggHouse').classList.add('won');setTimeout(egDialog,1400)}}
 function egPut(){const sh=$('#shelf');for(const i of EGS.put){const p=sh.querySelector(`.pane[data-i="${i}"]`);if(!p||p.dataset.put)continue;p.dataset.put=1;
-  const x=+p.getAttribute('x'),y=+p.getAttribute('y'),w=+p.getAttribute('width'),h=+p.getAttribute('height'),g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  const x=+p.getAttribute('x'),y=+p.getAttribute('y'),w=+p.getAttribute('width'),h=+p.getAttribute('height'),g=document.createElementNS(SVGNS,'g');
   g.setAttribute('pointer-events','none');g.innerHTML=`<rect x="${x+.6}" y="${y+.6}" width="${w-1.2}" height="${h-1.2}" rx="1.5" fill="#fffaf2"/><text x="${x+w/2}" y="${y+h/2+.5}" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="${(Math.min(w,h)*.8).toFixed(1)}" fill="#c4122f"></text>`;
   g.querySelector('text').textContent=EGG_CH[i];p.parentNode.appendChild(g);g.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:300})}}
 function egDialog(){const d=$('#egd');d.hidden=false;d.querySelectorAll('.conf').forEach(x=>x.remove());
@@ -496,9 +505,9 @@ function egDialog(){const d=$('#egd');d.hidden=false;d.querySelectorAll('.conf')
   const done=EGS.rank>0;$('#egn').hidden=done;$('#egs').hidden=done;$('#egr').textContent=done?`你是第 ${EGS.rank} 位找到彩蛋的人！`:''}
 $('#egx').onclick=()=>{$('#egd').hidden=true};
 $('#egs').onclick=async()=>{const n=$('#egn').value.trim();if(!n){$('#egn').focus();return}$('#egs').disabled=true;
-  try{const r=await rpc('egg_found',{p_nick:n,p_code:EGS.put.map(i=>EGG_CH[i]).sort((a,b)=>EGG_CH.indexOf(a)-EGG_CH.indexOf(b)).join('')});EGS.rank=r.rank;egSave();egDialog()}catch(e){toast(e.message)}finally{$('#egs').disabled=false}};
-if(EGS.anX!=null&&!egHas(4))anGround(EGS.anX,0,false);
-egPut();egMitten();if(EGS.done)document.querySelector('#eggHouse').classList.add('won');
+  try{const r=await rpc('egg_found',{p_nick:n,p_code:EGS.put.slice().sort((a,b)=>a-b).map(i=>EGG_CH[i]).join('')});EGS.rank=r.rank;egSave();egDialog()}catch(e){toast(e.message)}finally{$('#egs').disabled=false}};
+for(const [i,x] of Object.entries(EGS.ground))tileFall(+i,x,GY,false);
+egPut();if(EGS.done)document.querySelector('#eggHouse').classList.add('won');
 
 /* ---- 狀態 ---- */
 const P=new URLSearchParams(location.search);
