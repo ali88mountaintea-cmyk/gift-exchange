@@ -256,10 +256,10 @@ let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
 const tree=(x,b,h,c)=>`<path d="M${x} ${b-h}l${h*.32} ${h*.55}h-${h*.12}l${h*.2} ${h*.45}h-${h*.8}l${h*.2}-${h*.45}h-${h*.12}z" fill="${c}"/><path d="M${x} ${b-h}l${h*.12} ${h*.2}q-${h*.12} 5-${h*.24} 0z" fill="#e8f0ff"/>`;
 /* 彩蛋小屋：窗戶 2×3 格，上排 ㄘㄞˇ、下排 ㄉㄢˋ，目前只有淡淡的輪廓（空格）。之後收集到方塊就填進對應格子 */
 const EGG=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'];
-const house=cx=>{const W=128,L=cx-W/2,R=cx+W/2,B=154,T=B-54,ap=T-36,wx=cx-6,wy=T+9,P=15,G=2;
+const house=cx=>{const W=128,L=cx-W/2,R=cx+W/2,B=154,T=B-54,ap=T-36,wx=cx-6,wy=T+6,P=15,G=2;
   const logs=Array.from({length:6},(_,i)=>`<line x1="${L}" x2="${R}" y1="${T+6+i*9}" y2="${T+6+i*9}" stroke="#4e2a22" stroke-width="1"/>`).join('');
-  const panes=EGG.map((c,i)=>`<rect class="pane" data-i="${i}" x="${wx+G+(i%3)*(P+G)}" y="${wy+G+Math.floor(i/3)*(P+G)}" width="${P}" height="${P}" fill="url(#winGlow)"/>`).join('');
-  return`<g id="eggHouse">
+  const panes=EGG.map((c,i)=>`<rect class="pane" data-i="${i}" x="${wx+G+(i%3)*(P+G)}" y="${wy+G+Math.floor(i/3)*(P+G)}" width="${P}" height="${P}" fill="#f6c560"/>`).join('');
+  return`<g id="eggHouse" transform="translate(${cx} ${FLOOR-2}) scale(2) translate(${-cx} ${-B})">
   <rect x="${cx+24}" y="${ap+8}" width="12" height="26" fill="#4a2d2a"/><rect x="${cx+22}" y="${ap+5}" width="16" height="5" rx="2" fill="#eef3ff"/>
   <rect x="${L}" y="${T}" width="${W}" height="${B-T}" fill="#6e3428"/>${logs}
   <path d="M${L-8} ${T+2}L${cx} ${ap}L${R+8} ${T+2}z" fill="#33222c"/>
@@ -277,7 +277,7 @@ SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSp
 <clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
 <path d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>
 ${Array.from({length:22},(_,i)=>tree(i*58+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
-${house(770)}
+${house(772)}
 <path d="M0 ${FLOOR-4}q300-8 600 0t600 0V250H0z" fill="url(#gnd)"/>
 ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
 <rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
