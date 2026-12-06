@@ -468,7 +468,7 @@ SH.addEventListener('pointerdown',e=>{if(e.target.closest('[data-replay]')){egRe
   if(t.classList.contains('pane'))egPlace(+t.dataset.i,t);else egCollect(+t.dataset.egg,e.clientX,e.clientY)});
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
-  if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
+  /* 雪橇在動：點在禮物附近或稍微後面一點都算 */if(EGPOS.santa&&(near(EGPOS.santa,26)||near([EGPOS.santa[0]-24,EGPOS.santa[1]],26)))egCollect(0,e.clientX,e.clientY);
   else if(EGPOS.star&&(()=>{/* 反應慢一點點、點在尾巴上也算 */const [ax,ay,bx,by]=EGPOS.star,dx=ax-bx,dy=ay-by,t=Math.max(0,Math.min(1,((x-bx)*dx+(y-by)*dy)/(dx*dx+dy*dy)));return Math.hypot(bx+dx*t-x,by+dy*t-y)<Math.max(34,36*U)})())egCollect(4,e.clientX,e.clientY);
   else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
