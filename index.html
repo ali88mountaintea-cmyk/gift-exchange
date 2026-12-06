@@ -248,9 +248,11 @@ const DONE={aL:0,aR:0,toy:false,p:1,q:1,b:1,tag:true};
 
 /* 小精靈：身體與手臂分開畫，手臂疊在箱子前面，手會落在真正接觸的位置 */
 function elfBody(x,b,tun,hat,face,v){const hy=b-62;
-  return `<rect x="${x-11}" y="${b}" width="8" height="26" fill="#c4122f"/><rect x="${x+3}" y="${b}" width="8" height="26" fill="#fff"/><rect x="${x-11}" y="${b+8}" width="8" height="5" fill="#fff"/><rect x="${x+3}" y="${b+8}" width="8" height="5" fill="#c4122f"/><path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
+  /* 兩隻腳一樣：紅白條紋長襪 + 尖頭小靴 */
+  const leg=lx=>`<rect x="${lx}" y="${b}" width="8" height="22" fill="#fff"/>${[0,8,16].map(o=>`<rect x="${lx}" y="${b+o}" width="8" height="4" fill="#c4122f"/>`).join('')}`;
+  return `${leg(x-11)}${leg(x+3)}<path d="M${x-12} ${b+21}h10v5h-13q-4 0-4-3z" fill="#22181d"/><path d="M${x+2} ${b+21}h10q4 0 4 3q0 2-2 2h-12z" fill="#22181d"/><path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
   <rect x="${x-19}" y="${b-20}" width="38" height="6" fill="#22181d"/><rect x="${x-4}" y="${b-21}" width="8" height="8" rx="2" fill="none" stroke="#f3b33d" stroke-width="2"/>
-  <path d="M${x-17} ${hy+13}l-11-7 7 13zM${x+17} ${hy+13}l11-7-7 13z" fill="#f0b896"/><circle cx="${x}" cy="${hy+15}" r="17" fill="#f6c9a8"/>
+  <path d="M${x-11} ${hy+9}L${x-29} ${hy+3}L${x-12} ${hy+22}zM${x+11} ${hy+9}L${x+29} ${hy+3}L${x+12} ${hy+22}z" fill="#f0b896" stroke="#f0b896" stroke-width="2" stroke-linejoin="round"/><path d="M${x-17} ${hy+11}L${x-25} ${hy+7}L${x-18} ${hy+17}zM${x+17} ${hy+11}L${x+25} ${hy+7}L${x+18} ${hy+17}z" fill="#e39a86" opacity=".6"/><circle cx="${x}" cy="${hy+15}" r="17" fill="#f6c9a8"/>
   <circle cx="${x-6+face}" cy="${hy+14}" r="2.2" fill="#22141a"/><circle cx="${x+5+face}" cy="${hy+14}" r="2.2" fill="#22141a"/>
   <circle cx="${x-10+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/><circle cx="${x+9+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/>
   ${v?`<path d="M${x-4+face} ${hy+20}q3 1 4 5q1-4 4-5" stroke="#22141a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`}
@@ -406,7 +408,7 @@ function frame(now,dt){const tc=now%CYC;
   L.roll.innerHTML=(cBehind?'':cArms)+roll;
   L.hit.innerHTML=((!egHas(2)&&!hid)?`<circle data-egg="2" cx="${a0[0]+3}" cy="${a0[1]-40}" r="10" fill="#000" fill-opacity="0"/>`:'')
     /* 彩蛋全部找完：右邊的小精靈冒出對話框，點他或對話框就重玩 */
-    +(EGS.done?`<g data-replay="1" style="cursor:pointer"><circle cx="${b0[0]}" cy="${b0[1]-40}" r="16" fill="#000" fill-opacity="0"/><g transform="translate(${b0[0]+6} ${b0[1]-92+Math.sin(now*2.4)*1.5})"><rect x="-38" y="-11" width="76" height="20" rx="10" fill="#fffaf2" stroke="#c4122f" stroke-width="1"/><path d="M-8 8.5l-6 9 12-9z" fill="#fffaf2" stroke="#c4122f" stroke-width="1" stroke-linejoin="round"/><rect x="-10" y="7" width="8" height="3" fill="#fffaf2"/><text y="-1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="9.5" fill="#c4122f">想重玩請點我</text></g></g>`:'');
+    +(EGS.done?`<g data-replay="1" style="cursor:pointer"><circle cx="${b0[0]}" cy="${b0[1]-40}" r="16" fill="#000" fill-opacity="0"/><g transform="translate(${b0[0]+4} ${b0[1]-98+Math.sin(now*2.4)*1.5})"><rect x="-46" y="-13" width="92" height="24" rx="12" fill="#fffaf2" stroke="#c4122f" stroke-width="1"/><path d="M-8 10.5l-6 9 12-9z" fill="#fffaf2" stroke="#c4122f" stroke-width="1" stroke-linejoin="round"/><rect x="-10" y="9" width="8" height="3" fill="#fffaf2"/><text y="-1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="12" fill="#c4122f">想重玩請點我</text></g></g>`:'');
   L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
   arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
