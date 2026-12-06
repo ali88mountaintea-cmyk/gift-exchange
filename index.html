@@ -118,7 +118,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.pop,.sway{animation:none}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
+@media(max-width:600px){.meta{gap:4px 14px;font-size:14px}.steps{flex-wrap:nowrap;gap:5px}.steps li{padding:6px 9px;font-size:13px}.top{gap:10px}.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
 /* 彩蛋 */
 .zk{display:inline-flex;align-items:flex-end;vertical-align:middle;font-size:.38em;line-height:1;margin:0 .16em;text-shadow:none;position:relative;top:-.05em}.zk+.zk{margin-left:.7em}.brand .zk{font-size:.42em;top:0}
 .zc{display:flex;flex-direction:column;align-items:center;gap:.1em}
@@ -200,7 +200,7 @@ const EGPOS={};let egRefresh=()=>{};
 /* ---- 橫幅動畫：雪夜工坊。三隻小精靈把玩具裝箱、包裝、綁緞帶 → 機械臂夾到輸送帶 → 往左送 ---- */
 (()=>{
 const SH=$('#shelf'),SKY=$('#sky'),H1=$('#title'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1040,IN=TABLE-8;
-let MY=70,U=1;
+let MY=70,MX=0,U=1;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let VX0=0;function sizeShelf(){const w=SH.clientWidth||VW,h=SH.clientHeight||250,W=Math.max(300,250*w/h);VX0=VW-W;const hm=SH.querySelector('#hseMove');if(hm){/* 房子原本 x 610–910；寬螢幕放中間偏左。手機太窄時往右推、稍微縮小，兩扇窗都不被切掉也不被小精靈擋住 */const L0=Math.max(VX0+12,Math.min(610,VX0+W*.4-150)),k=Math.min(1,Math.max(.55,(BX-62-L0)/300));hm.setAttribute('transform',`translate(${L0.toFixed(1)} ${FLOOR}) scale(${k.toFixed(3)}) translate(-610 ${-FLOOR})`)};SH.setAttribute('viewBox',`${VX0.toFixed(1)} 0 ${W.toFixed(1)} 250`)}
 SH.setAttribute('preserveAspectRatio','xMaxYMax meet');sizeShelf();
@@ -270,11 +270,11 @@ function elfArms(x,b,tun,hands,pick){const U=25,F=25;return hands.map((hd,i)=>{i
 
 /* 夜空 */
 let SW=0,SHh=0,stars='',snow=[];
-function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;sizeShelf();if(typeof fillLeft==='function'&&belt.length)fillLeft();U=Math.min(2,Math.max(.6,(SH.clientHeight||190)/195));MY=Math.min(70*U,SHh*.2);SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
+function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;sizeShelf();if(typeof fillLeft==='function'&&belt.length)fillLeft();U=Math.min(2,Math.max(.6,(SH.clientHeight||190)/195));MY=Math.min(70*U,SHh*.2);MX=SW<640?SW*.86:SW*.62;SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
   stars=Array.from({length:Math.round(SW/14)},()=>`<circle cx="${(rr()*SW).toFixed(0)}" cy="${(rr()*SHh*.6).toFixed(0)}" r="${(.6+rr()*1.2).toFixed(1)}" fill="#fff" opacity="${(.3+rr()*.6).toFixed(2)}"/>`).join('');
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
-  <circle cx="${SW*.62}" cy="${MY}" r="${70*U}" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${MY}" r="${24*U}" fill="#fff6d8"/><circle cx="${SW*.62-7*U}" cy="${MY-6*U}" r="${5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${SW*.62+8*U}" cy="${MY+6*U}" r="${3.5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${SW*.62+4*U}" cy="${MY-11*U}" r="${2.2*U}" fill="#e9dfba" opacity=".7"/>
+  <circle cx="${MX}" cy="${MY}" r="${70*U}" fill="url(#mg)"/><circle cx="${MX}" cy="${MY}" r="${24*U}" fill="#fff6d8"/><circle cx="${MX-7*U}" cy="${MY-6*U}" r="${5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${MX+8*U}" cy="${MY+6*U}" r="${3.5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${MX+4*U}" cy="${MY-11*U}" r="${2.2*U}" fill="#e9dfba" opacity=".7"/>
   <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="dk"></g><g id="ss"></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
   $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t='';egRefresh()}
 /* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
@@ -443,9 +443,9 @@ function frame(now,dt){const tc=now%CYC;
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
 const DKP=[[.42,0],[.32,.2],[1,.2],[.97,.6],[.86,1],[.66,.9],[.14,.82],[.56,.2]],DKL=[[0,1],[1,2],[2,3],[3,4],[4,5],[7,6]];/* DKP[7] 不是星星，只是最後一撇的起點（橫線中間偏左） */
 /* 放在標題「物」和月亮中間；空間不夠（手機）就放回月亮左上 */
-function dkXY(i){const top=H1.parentElement.parentElement,tr=top.offsetLeft+H1.parentElement.offsetLeft+H1.offsetLeft+H1.offsetWidth,ml=SW*.62-34*U,gap=ml-tr;let w,x0,y0;
+function dkXY(i){const top=H1.parentElement.parentElement,tr=top.offsetLeft+H1.parentElement.offsetLeft+H1.offsetLeft+H1.offsetWidth,ml=MX-34*U,gap=ml-tr;let w,x0,y0;
   if(gap>70){w=Math.min(64*U,gap*.6);x0=tr+(gap-w)/2;y0=top.offsetTop+H1.parentElement.offsetTop+H1.offsetTop+H1.offsetHeight/2-w/2}
-  else{w=Math.min(58*U,SW*.12);x0=SW*.62-48*U-w*1.4;y0=Math.max(10,MY-58*U)}
+  else{w=Math.min(58*U,SW*.12);x0=MX-48*U-w*1.4;y0=Math.max(10,MY-58*U)}
   return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
   if(n>=7)for(const [a,b] of DKL){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
@@ -546,7 +546,7 @@ const evLink=()=>base()+'?e='+EID;
 function budgetTxt(){const st=S.st,e=st.event;if(e.budget)return esc(e.budget);if(st.avg!=null)return `NT$${st.avg}`;return ''}
 function renderHead(){const e=S.st.event;$('#title').textContent=e.title||'交換禮物派對';document.title=(e.title||'交換禮物')+'｜注音交換禮物';
   const m=[];if(e.date)m.push(`活動日 <b>${esc(e.date)}</b>`);{const b=budgetTxt();if(b)m.push(`預算 <b>${b}</b>${!e.budget&&S.st.avgN?`（${S.st.avgN} 人填的平均）`:''}`)}m.push(`<b>${S.st.people.length}</b> 人參加`);if(e.note)m.push(esc(e.note));
-  $('#meta').innerHTML=m.join('');const p=phase(),i=p==='wish'?0:p==='draw'?(S.me&&S.me.drawn?2:1):3;
+  $('#meta').innerHTML=m.map(x=>'<span>'+x+'</span>').join('');const p=phase(),i=p==='wish'?0:p==='draw'?(S.me&&S.me.drawn?2:1):3;
   $('#steps').innerHTML=['許願','抽籤','買禮物','開箱'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${"ㄅㄆㄇㄈ"[k]} ${s}</li>`).join('')}
 
 function tagHTML(c,cls=''){return `<div class="tagx ${cls}">${c.no?`<span class="no">No.${esc(c.no)}</span>`:''}<div class="ini">${glyphs(c.ini)}</div><p class="hint"><small>提示</small>${esc(c.hint||'（沒有提示）')}</p></div>`}
