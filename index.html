@@ -121,7 +121,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.pop,.sway{animation:none}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.shelf{height:172px;margin-top:28px}.infobar{padding-top:14px}.meta{gap:2px 14px;font-size:14px}.steps{flex-wrap:nowrap;gap:5px}.steps li{padding:6px 9px;font-size:13px}.top{gap:10px}.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
+@media(max-width:600px){h1{font-size:24px}.shelf{height:172px;margin-top:28px}.infobar{padding-top:14px}.meta{gap:2px 14px;font-size:14px}.steps{flex-wrap:nowrap;gap:5px}.steps li{padding:6px 9px;font-size:13px}.top{gap:10px}.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
 /* 彩蛋 */
 .zk{display:inline-flex;align-items:flex-end;vertical-align:middle;font-size:.38em;line-height:1;margin:0 .16em;text-shadow:none;position:relative;top:-.05em}.zk+.zk{margin-left:.7em}.brand .zk{font-size:.42em;top:0}
 .zc{display:flex;flex-direction:column;align-items:center;gap:.1em}
@@ -447,7 +447,7 @@ function frame(now,dt){const tc=now%CYC;
 const DKP=[[.42,0],[.32,.2],[1,.2],[.97,.6],[.86,1],[.66,.9],[.14,.82],[.56,.2]],DKL=[[0,1],[1,2],[2,3],[3,4],[4,5],[7,6]];/* DKP[7] 不是星星，只是最後一撇的起點（橫線中間偏左） */
 /* 放在標題「物」和月亮中間；空間不夠（手機）就放回月亮左上 */
 function dkXY(i){const top=H1.parentElement.parentElement,tr=top.offsetLeft+H1.parentElement.offsetLeft+H1.offsetLeft+H1.offsetWidth,ml=MX-34*U,gap=ml-tr;let w,x0,y0;
-  if(gap>70){w=Math.min(64*U,gap*.6);x0=tr+(gap-w)/2;y0=top.offsetTop+H1.parentElement.offsetTop+H1.offsetTop+H1.offsetHeight/2-w/2}
+  if(gap>50){w=Math.min(64*U,gap*.6,SW<640?44:999);x0=tr+(gap-w)/2;y0=Math.max(8,top.offsetTop+H1.parentElement.offsetTop+H1.offsetTop+H1.offsetHeight/2-w/2)}
   else{w=Math.min(58*U,SW*.12);x0=MX-48*U-w*1.4;y0=Math.max(10,MY-58*U)}
   return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
