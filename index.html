@@ -204,7 +204,9 @@ SH.setAttribute('preserveAspectRatio','xMaxYMax meet');sizeShelf();
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄍㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:LAB[(gi*5)%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%4===2&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
+/* 不同大小、形狀：方塊、一般、高瘦、扁長、大盒 */
+const SHAPES=[[54,46],[68,52],[50,66],[94,34],[82,60],[60,40]];
+const spec=()=>{const sh=SHAPES[(gi*3+Math.floor(gi/6))%SHAPES.length],s={w:sh[0]+r()*6,h:sh[1]+r()*5,c:COLS[gi%COLS.length],lab:LAB[(gi*5)%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%4===2&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
 const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
 const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const poly=(a,f,o)=>`<polygon points="${P(a)}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
@@ -242,7 +244,7 @@ function box(s,st){const {fw,sw,d}=geo(s),h=s.h,y=-h,cx=fw/2,rw=5,c=s.c,K='#c99a
     o+=poly([top(cx-rw,0),top(cx+rw,0),top(cx+rw,qt),top(cx-rw,qt)],c[1])+poly([top(0,t1),top(fw*qt,t1),top(fw*qt,t2),top(0,t2)],c[1]);
     if(qd>0){const yy=y+h*qd;o+=`<rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h*qd}" fill="${c[1]}"/>`+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],c[1])+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],'#000',.2)}}
   if(st.b>0){const [bx,by]=top(cx,.5);o+=`<g transform="translate(${bx} ${by}) scale(${st.b.toFixed(3)})"><path d="M0 0c-20-20-34-3-22 2zM0 0c20-20 34-3 22 2z" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="2"/><path d="M0 0l-8 14M0 0l8 14" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/></g>`}
-  if(st.tag&&s.lab)o+=`<g class="sway"${s.egg?' data-egg="1"':''}><path d="M${fw*.22} ${y+6}l-5 26" stroke="#fff" stroke-width="1.5"/><g transform="rotate(${s.egg?12:-8} ${fw*.22-5} ${y+34})"><rect x="${fw*.22-22}" y="${y+32}" width="34" height="25" rx="5" fill="#fffaf2"/><circle cx="${fw*.22-5}" cy="${y+37}" r="2.2" fill="#c4122f"/><text x="${fw*.22-5}" y="${y+52}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="14" fill="#22141a">${s.lab}</text></g></g>`;
+  const tg=Math.max(4,Math.min(26,h-34));if(st.tag&&s.lab)o+=`<g class="sway"${s.egg?' data-egg="1"':''}><path d="M${fw*.22} ${y+6}L${fw*.22-5*tg/26} ${y+6+tg}" stroke="#fff" stroke-width="1.5"/><g transform="rotate(${s.egg?12:-8} ${fw*.22-5} ${y+tg+8})"><rect x="${fw*.22-22}" y="${y+tg+6}" width="34" height="25" rx="5" fill="#fffaf2"/><circle cx="${fw*.22-5}" cy="${y+tg+11}" r="2.2" fill="#c4122f"/><text x="${fw*.22-5}" y="${y+tg+26}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="14" fill="#22141a">${s.lab}</text></g></g>`;
   return o}
 const DONE={aL:0,aR:0,toy:false,p:1,q:1,b:1,tag:true};
 
@@ -269,7 +271,7 @@ function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;sizeShelf();if(typeof
   stars=Array.from({length:Math.round(SW/14)},()=>`<circle cx="${(rr()*SW).toFixed(0)}" cy="${(rr()*SHh*.6).toFixed(0)}" r="${(.6+rr()*1.2).toFixed(1)}" fill="#fff" opacity="${(.3+rr()*.6).toFixed(2)}"/>`).join('');
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
-  <circle cx="${SW*.62}" cy="${MY}" r="${70*U}" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${MY}" r="${24*U}" fill="#fff6d8"/><circle cx="${SW*.62+9*U}" cy="${MY-5*U}" r="${21*U}" fill="#e9e1c4" opacity=".35"/>
+  <circle cx="${SW*.62}" cy="${MY}" r="${70*U}" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${MY}" r="${24*U}" fill="#fff6d8"/><circle cx="${SW*.62-7*U}" cy="${MY-6*U}" r="${5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${SW*.62+8*U}" cy="${MY+6*U}" r="${3.5*U}" fill="#e9dfba" opacity=".7"/><circle cx="${SW*.62+4*U}" cy="${MY-11*U}" r="${2.2*U}" fill="#e9dfba" opacity=".7"/>
   <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="dk"></g><g id="ss"></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
   $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t='';egRefresh()}
 /* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
