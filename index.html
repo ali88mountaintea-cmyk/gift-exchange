@@ -204,7 +204,7 @@ SH.setAttribute('preserveAspectRatio','xMaxYMax meet');sizeShelf();
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄍㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:LAB[(gi*5)%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%10===6&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
+const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:LAB[(gi*5)%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%4===2&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
 const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
 const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const poly=(a,f,o)=>`<polygon points="${P(a)}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
