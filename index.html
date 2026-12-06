@@ -36,7 +36,7 @@ h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,6vw,54px)/1.05 "LX
 .steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
 .steps li.done{background:rgba(255,255,255,.2);color:#fff}
 .steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
-.shelf{position:relative;display:block;width:100%;height:clamp(190px,22vw,260px);margin-top:6px}
+.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:6px}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;padding-top:28px;padding-bottom:56px}
 .card{background:var(--tag);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
 h2{font:700 clamp(26px,3.4vw,32px)/1.15 "LXGW WenKai TC","Noto Sans TC",serif;margin:0 0 6px}
@@ -166,7 +166,7 @@ SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio'
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄉㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const spec=()=>{const s={w:74+r()*16,h:56+r()*14,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};gi++;return s};
+const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};gi++;return s};
 const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
 const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const poly=(a,f,o)=>`<polygon points="${P(a)}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
@@ -210,7 +210,7 @@ const DONE={aL:0,aR:0,toy:false,p:1,q:1,b:1,tag:true};
 
 /* 小精靈：身體與手臂分開畫，手臂疊在箱子前面，手會落在真正接觸的位置 */
 function elfBody(x,b,tun,hat,face){const hy=b-62;
-  return `<path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
+  return `<rect x="${x-11}" y="${b}" width="8" height="26" fill="#c4122f"/><rect x="${x+3}" y="${b}" width="8" height="26" fill="#fff"/><rect x="${x-11}" y="${b+8}" width="8" height="5" fill="#fff"/><rect x="${x+3}" y="${b+8}" width="8" height="5" fill="#c4122f"/><path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
   <rect x="${x-19}" y="${b-20}" width="38" height="6" fill="#22181d"/><rect x="${x-4}" y="${b-21}" width="8" height="8" rx="2" fill="none" stroke="#f3b33d" stroke-width="2"/>
   <path d="M${x-17} ${hy+13}l-11-7 7 13zM${x+17} ${hy+13}l11-7-7 13z" fill="#f0b896"/><circle cx="${x}" cy="${hy+15}" r="17" fill="#f6c9a8"/>
   <circle cx="${x-6+face}" cy="${hy+14}" r="2.2" fill="#22141a"/><circle cx="${x+5+face}" cy="${hy+14}" r="2.2" fill="#22141a"/>
@@ -218,7 +218,7 @@ function elfBody(x,b,tun,hat,face){const hy=b-62;
   <path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
   <path d="M${x-19} ${hy+6}q4-28 28-32q-6 9 3 17q4 8-2 15z" fill="${hat}"/><rect x="${x-20}" y="${hy+1}" width="40" height="8" rx="4" fill="#fff"/><circle cx="${x+13}" cy="${hy-27}" r="4.5" fill="#fff"/>`}
 /* 手臂：上臂 + 前臂兩節（各 25），手肘自動往下彎；搆不到時手停在最遠處 */
-function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const sx=x+(i?11:-11),sy=b-40;let dx=hd[0]-sx,dy=hd[1]-sy;
+function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const sx=x+(i?13:-13),sy=b-27;let dx=hd[0]-sx,dy=hd[1]-sy;
   const D=Math.min(Math.max(Math.hypot(dx,dy),6),U+F-.5),a=Math.atan2(dy,dx),k=Math.acos((U*U+D*D-F*F)/(2*U*D));
   const e1=[sx+Math.cos(a+k)*U,sy+Math.sin(a+k)*U],e2=[sx+Math.cos(a-k)*U,sy+Math.sin(a-k)*U],e=e1[1]>e2[1]?e1:e2,hx=sx+Math.cos(a)*D,hy=sy+Math.sin(a)*D,f=v=>v.toFixed(1);
   return `<path d="M${sx} ${f(sy)}L${f(e[0])} ${f(e[1])}L${f(hx)} ${f(hy)}" stroke="${tun}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${f(hx)}" cy="${f(hy)}" r="5.5" fill="#fff"/><circle cx="${f(hx)}" cy="${f(hy)}" r="4.5" fill="#f6c9a8"/>`}).join('')}
@@ -230,7 +230,7 @@ function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;MY=Math.min(70,SHh*.2
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
   <circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="70" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="24" fill="#fff6d8"/><circle cx="${SW*.62+9}" cy="${Math.min(70,SHh*.2)-5}" r="21" fill="#e9e1c4" opacity=".35"/>
-  <g id="santa" opacity="0"></g><g id="snow"></g>`;
+  <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
   $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t=''}
 /* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
 function banner(t){const fs=28,bw=Math.max(140,[...t].length*fs+44),R=-196,Lx=R-bw,g=$('#bn');
@@ -265,7 +265,7 @@ ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FL
 <g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
 ${rollers.map(x=>`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
 <rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/>
-<clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)"></g>
+<g><rect x="1186" y="14" width="14" height="${FLOOR-14}" fill="#5b4a52"/><rect x="1186" y="14" width="4" height="${FLOOR-14}" fill="#fff" opacity=".18"/><rect x="1178" y="${FLOOR-6}" width="30" height="8" rx="2" fill="#3d3036"/><path d="M1186 70L1150 26" stroke="#5b4a52" stroke-width="7"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="16" rx="3" fill="#6b5a62"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="4" fill="#fff" opacity=".2"/>${Array.from({length:9},(_,i)=>`<path d="M${BX-26+i*18} 28l8-12h6l-8 12z" fill="#f3b33d" opacity=".85"/>`).join("")}</g><clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)"></g>
 <rect x="940" y="${TABLE}" width="200" height="11" rx="3" fill="#8a5a35"/><rect x="940" y="${TABLE}" width="200" height="3" fill="#fff" opacity=".22"/><rect x="944" y="${TABLE+11}" width="192" height="10" fill="#6b4428"/>
 <rect x="950" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/><rect x="1120" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/>
 <clipPath id="inClip"><rect x="1130" y="${IN}" width="100" height="7"/></clipPath>
@@ -282,11 +282,11 @@ function addBelt(s,x){const g=document.createElementNS(NS,'g');g.innerHTML=box(s
 for(let x=830;x>-140;x-=SPEED*CYC)addBelt(spec(),x+r()*14);
 
 /* 機械臂：從工作台正上方垂直下來，兩節反向運動學（手肘往左上收），夾爪從兩側夾住箱子 */
-const BASE=[BX,8],L1=110,L2=110,HOME=[935,40];
+const BASE=[BX,36],L1=110,L2=110,HOME=[935,52];
 function arm(G,s,open){let dx=G[0]-BASE[0],dy=G[1]-BASE[1],D=Math.min(Math.max(Math.hypot(dx,dy),20),L1+L2-1);
   const a=Math.atan2(dy,dx),b=Math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)),E1=[BASE[0]+Math.cos(a+b)*L1,BASE[1]+Math.sin(a+b)*L1],E2=[BASE[0]+Math.cos(a-b)*L1,BASE[1]+Math.sin(a-b)*L1],E=E1[0]<E2[0]?E1:E2;
   const w=s?s.w:80,half=w/2+(open?14:4),fy=G[1]+46,f=v=>v.toFixed(1);
-  L.arm.innerHTML=`<rect x="${BASE[0]-80}" y="0" width="160" height="8" rx="3" fill="#3d3036"/><rect x="${BASE[0]-18}" y="2" width="36" height="15" rx="4" fill="#8d7f86"/>
+  L.arm.innerHTML=`<rect x="${BASE[0]-22}" y="24" width="44" height="16" rx="4" fill="#8d7f86"/><rect x="${BASE[0]-22}" y="24" width="44" height="4" fill="#fff" opacity=".25"/>
   <path d="M${BASE[0]} ${BASE[1]}L${f(E[0])} ${f(E[1])}L${f(G[0])} ${f(G[1])}" stroke="#c9ced6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M${BASE[0]} ${BASE[1]}L${f(E[0])} ${f(E[1])}L${f(G[0])} ${f(G[1])}" stroke="#8d96a3" stroke-width="4" stroke-linecap="round" fill="none"/>
   <circle cx="${BASE[0]}" cy="${BASE[1]}" r="10" fill="#f3b33d"/><circle cx="${f(E[0])}" cy="${f(E[1])}" r="9" fill="#f3b33d"/><circle cx="${f(E[0])}" cy="${f(E[1])}" r="3" fill="#3d3036"/>
@@ -303,7 +303,7 @@ const tX=s=>BX-s.w/2,TSTOP=1144;
 function frame(now,dt){const tc=now%CYC;
   if(tc<prev){if(cS){addBelt(cS,lastDrop?lastDrop[0]:848-cS.w/2);cS=null}if(!tS)tS=spec()}
   if(prev<5.85&&tc>=5.85&&tS){cS=tS;tS=null}
-  const dS=cS||tS||{w:80,h:60},DX=848-dS.w/2,ps=tS||cS,pick=ps?grip(ps,tX(ps),TABLE):HOME,drop=grip(dS,DX,BELT),up=p=>[p[0],p[1]-55];
+  const dS=cS||tS||{w:80,h:60},DX=848-dS.w/2,ps=tS||cS,pick=ps?grip(ps,tX(ps),TABLE):HOME,drop=grip(dS,DX,BELT),up=p=>[p[0],p[1]-44];
   if(prev<6.85&&tc>=6.85&&cS){addBelt(cS,DX);lastDrop=[DX,drop];cS=null}
   prev=tc;
   let G=HOME;const ld=lastDrop?lastDrop[1]:drop;
@@ -315,7 +315,7 @@ function frame(now,dt){const tc=now%CYC;
   /* 小精靈位置（蹲下 = 往下移） */
   const duck=50*(ease((tc-5.2)/.3)-ease((tc-6.7)/.3)),bShift=-14*(ease((tc-1.25)/.3)-ease((tc-2)/.3));
   const cheer=tc>=5&&tc<5.35,jump=cheer?-Math.abs(Math.sin((tc-5)/.35*Math.PI*2))*5:0,bob=k=>Math.sin(now*3+k)*1.1;
-  const a0=[978,TABLE+duck+jump+bob(0)],b0=[1104+bShift,TABLE+jump+bob(1)],c0=[BX,TABLE-34+duck+jump+bob(2)];
+  const a0=[980,TABLE-12+duck+jump+bob(0)],b0=[1102+bShift,TABLE-12+jump+bob(1)],c0=[BX,TABLE-44+duck+jump+bob(2)];
   /* 桌上紙箱 */
   let st=null,ox=0,oy=TABLE,sq=1,hA=[[a0[0]-6,TABLE-4],[a0[0]+18,TABLE-4]],hB=[[b0[0]-18,TABLE-4],[b0[0]+6,TABLE-4]],hC=[[c0[0]-12,c0[1]-30],[c0[0]+12,c0[1]-30]],roll='',fly='';
   if(tS){const {fw,sw,d}=geo(tS),h=tS.h;ox=tX(tS);const top=TABLE-h,L0=ox,R0=ox+fw+sw,rest=[ox+fw/2+sw*.5,TABLE-h*.5],rim=[R0-12,top-2];
@@ -334,14 +334,17 @@ function frame(now,dt){const tc=now%CYC;
     else if(tc>=4.1&&tc<4.85){const qd=cl((st.q-.35)/.65),bx=L0+fw/2+sw*.5,by=top-d*.5;hC=[[bx-7,by-4],[bx+7,by-4]];
       if(qd>0){hA=[[L0+fw/2-6,top+h*qd],[L0+6,top+h*qd-4]];hB=[[R0-sw*.5+2,top-d*.5+h*qd],[R0+2,top-d*.5+h*qd-6]]}
       if(st.q<.5)roll=`<circle cx="${bx}" cy="${by-12}" r="7" fill="${tS.c[1]}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><circle cx="${bx}" cy="${by-12}" r="2.5" fill="#fff"/>`}}
-  if(duck>8){hA=[[a0[0]-9,a0[1]-72],[a0[0]+9,a0[1]-72]];hC=[[c0[0]-9,c0[1]-72],[c0[0]+9,c0[1]-72]]}
-  if(cheer){hA=[[a0[0]-13,a0[1]-84],[a0[0]+13,a0[1]-84]];hB=[[b0[0]-13,b0[1]-84],[b0[0]+13,b0[1]-84]];hC=[[c0[0]-13,c0[1]-84],[c0[0]+13,c0[1]-84]]}
+  let cBehind=!roll;
+  if(duck>8){hA=[[a0[0]-9,a0[1]-66],[a0[0]+9,a0[1]-66]];hC=[[c0[0]-9,c0[1]-66],[c0[0]+9,c0[1]-66]];cBehind=false}
+  if(cheer){hA=[[a0[0]-16,a0[1]-74],[a0[0]+16,a0[1]-74]];hB=[[b0[0]-16,b0[1]-74],[b0[0]+16,b0[1]-74]];hC=[[c0[0]-16,c0[1]-74],[c0[0]+16,c0[1]-74]];cBehind=false}
   L.tbox.innerHTML=tS?`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(1 ${sq})">${box(tS,st)}</g>`:'';
   L.fly.innerHTML=fly;
-  L.elves.innerHTML=`<rect x="${BX-24}" y="${(TABLE-30).toFixed(1)}" width="48" height="7" rx="2" fill="#8a5a35"/><path d="M${BX-18} ${TABLE-23}L${BX-22} ${TABLE}M${BX+18} ${TABLE-23}L${BX+22} ${TABLE}" stroke="#6b4428" stroke-width="5"/>`
-    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3)+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
+  /* 後面的小精靈：手放在箱子後緣時，手臂畫在箱子後面，不會穿過箱子 */
+  const cArms=elfArms(c0[0],c0[1],'#1f7a4d',hC);
+  L.elves.innerHTML=`<rect x="${BX-24}" y="${TABLE-40}" width="48" height="7" rx="2" fill="#8a5a35"/><path d="M${BX-18} ${TABLE-33}L${BX-22} ${TABLE}M${BX+18} ${TABLE-33}L${BX+22} ${TABLE}" stroke="#6b4428" stroke-width="5"/>`
+    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+(cBehind?cArms:'')+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3)+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
   L.arms.innerHTML=elfArms(a0[0],a0[1],'#1f7a4d',hA)+elfArms(b0[0],b0[1],'#c4122f',hB);
-  L.roll.innerHTML=roll+elfArms(c0[0],c0[1],'#1f7a4d',hC);
+  L.roll.innerHTML=roll+(cBehind?'':cArms);
   L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
   arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
@@ -352,14 +355,18 @@ function frame(now,dt){const tc=now%CYC;
   const sn=$('#snow');if(sn){sn.innerHTML=snow.map(f=>{f.y+=f.v*dt;if(f.y>SHh+4){f.y=-4;f.x=Math.random()*SW}const x=f.x+Math.sin(now+f.ph)*8;return`<circle cx="${x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${f.r}" fill="#fff" opacity=".85"/>`}).join('')}
   const sa=$('#santa');if(sa){const fl=now-.6,idx=Math.floor(fl/26),ss=fl-idx*26,sc=SW<600?.42:.6;
     const tt=(H1.textContent||'').trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
-    const first=idx===0,bwp=first?160*sc:(Math.max(140,[...tt].length*28+44)+200)*sc,bn=$('#bn');if(bn)bn.style.display=first?'none':'';
+    const first=idx===0,bwp=160*sc,bn=$('#bn');if(bn)bn.style.display='none';
     if(fl>=0&&ss<9){const k=ss/9,sx=-220+k*(SW+440+bwp),sy=MY+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
       sa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`));
-      if(first){const hr=H1.getBoundingClientRect(),kr=SKY.getBoundingClientRect(),rear=sx-150*sc-(hr.left-kr.left),shown=Math.max(0,Math.min(hr.width,rear));H1.style.clipPath=shown>=hr.width?'none':`inset(-20px ${(hr.width-shown).toFixed(0)}px -20px 0)`}}
-    else{sa.setAttribute('opacity','0');if(fl>=9||fl<-1)H1.style.clipPath='none'}}
+      if(first&&!S0.done){const tw=$('#tow'),tt2=$('#towt'),rg=document.createRange();rg.selectNodeContents(H1);const r=rg.getBoundingClientRect(),kr=SKY.getBoundingClientRect(),cs=getComputedStyle(H1);
+        const tx0=r.left-kr.left,ty=r.top-kr.top+r.height/2,rear=sx-150*sc,x=Math.min(tx0,rear-36-r.width);
+        tt2.textContent=H1.textContent;tt2.style.font=cs.font;tt2.style.letterSpacing=cs.letterSpacing;tt2.setAttribute('x',x.toFixed(1));tt2.setAttribute('y',ty.toFixed(1));
+        const ex=x+r.width+4;$('#rope').setAttribute('d',`M${rear.toFixed(1)} ${sy.toFixed(1)}Q${((rear+ex)/2).toFixed(1)} ${((sy+ty)/2+14).toFixed(1)} ${ex.toFixed(1)} ${ty.toFixed(1)}`);tw.style.display='';
+        if(x>=tx0){S0.done=true;tw.style.display='none';H1.style.opacity=''}}}
+    else{sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity=''}}}
 }
 function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
-if(!calm)H1.style.clipPath="inset(-20px 100% -20px 0)";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
+const S0={done:false};if(!calm)H1.style.opacity="0";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
 function tick(ts){if(last==null)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;acc+=dt;frame(acc,dt);requestAnimationFrame(tick)}
