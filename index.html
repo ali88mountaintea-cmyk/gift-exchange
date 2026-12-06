@@ -199,7 +199,7 @@ const EGPOS={};let egRefresh=()=>{};
 const SH=$('#shelf'),SKY=$('#sky'),H1=$('#title'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1040,IN=TABLE-8;
 let MY=70,U=1;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let VX0=0;function sizeShelf(){const w=SH.clientWidth||VW,h=SH.clientHeight||250,W=Math.max(300,250*w/h);VX0=VW-W;SH.setAttribute('viewBox',`${VX0.toFixed(1)} 0 ${W.toFixed(1)} 250`)}
+let VX0=0;function sizeShelf(){const w=SH.clientWidth||VW,h=SH.clientHeight||250,W=Math.max(300,250*w/h);VX0=VW-W;const hm=SH.querySelector('#hseMove');if(hm)hm.setAttribute('transform',`translate(${Math.min(0,VX0+W*.4-760).toFixed(1)} 0)`);SH.setAttribute('viewBox',`${VX0.toFixed(1)} 0 ${W.toFixed(1)} 250`)}
 SH.setAttribute('preserveAspectRatio','xMaxYMax meet');sizeShelf();
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄍㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
@@ -316,7 +316,7 @@ SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSp
 <clipPath id="beltClip"><rect x="-2410" y="${BELT}" width="3330" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
 ${['','scale(-1 1)','translate(-2400 0)'].map(t=>`<path transform="${t}" d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>`).join('')}
 ${Array.from({length:63},(_,i)=>tree(i*58-2380+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
-${house(760)}
+<g id="hseMove">${house(760)}</g>
 <path d="M-2400 ${FLOOR-4}q300-8 600 0t600 0t600 0t600 0t600 0t600 0V250H-2400z" fill="url(#gnd)"/>
 ${Array.from({length:14},(_,i)=>-2340+i*240).map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
 <rect x="-2410" y="${BELT}" width="3330" height="22" rx="11" fill="#3a2c33"/><rect x="-2410" y="${BELT}" width="3330" height="9" fill="#22181d"/>
@@ -432,18 +432,22 @@ function frame(now,dt){const tc=now%CYC;
 }
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
 const DKP=[[.42,0],[.32,.2],[0,.82],[1,.2],[.97,.6],[.86,1],[.66,.9]],DKL=[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]];
-function dkXY(i){const w=Math.min(58*U,SW*.12),x0=SW*.62-48*U-w*1.4,y0=Math.max(10,MY-58*U);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
+/* 放在標題「物」和月亮中間；空間不夠（手機）就放回月亮左上 */
+function dkXY(i){const top=H1.parentElement.parentElement,tr=top.offsetLeft+H1.parentElement.offsetLeft+H1.offsetLeft+H1.offsetWidth,ml=SW*.62-34*U,gap=ml-tr;let w,x0,y0;
+  if(gap>70){w=Math.min(64*U,gap*.6);x0=tr+(gap-w)/2;y0=top.offsetTop+H1.parentElement.offsetTop+H1.offsetTop+H1.offsetHeight/2-w/2}
+  else{w=Math.min(58*U,SW*.12);x0=SW*.62-48*U-w*1.4;y0=Math.max(10,MY-58*U)}
+  return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
   for(const [a,b] of DKL)if(b<n){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
-  for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff6d8" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#fff"/>`}
-  if(n<7){const [x,y]=dkXY(n);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#fff" opacity="${(.18+.82*Math.max(0,Math.sin(now*3.4))**3).toFixed(2)}"/>`;EGPOS.dk=[x,y]}else EGPOS.dk=null;
+  for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#fff6d8" opacity=".25"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="#fff"/>`}
+  if(n<7){const [x,y]=dkXY(n),k=Math.max(0,Math.sin(now*3.4))**3;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3+5*k).toFixed(1)}" fill="#fff6d8" opacity="${(.35*k).toFixed(2)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#fff" opacity="${(.25+.75*k).toFixed(2)}"/>`;EGPOS.dk=[x,y]}else EGPOS.dk=null;
   g.innerHTML=o;
   /* ㄢ 流星：4 秒後第一顆，之後每 8 秒一顆。從天空左上斜斜往右下墜落，越掉越快，一路掉到地平線後面（被山丘、雪地擋住）才消失 */
-  const ss=$('#ss'),T0=4,PER=8,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER,ux=.866,uy=.5,v0=95*U,acc=55*U,y0=8*U,x0=SW*(.05+((c*37)%40)/100),
+  const ss=$('#ss'),T0=4,PER=8,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER,ux=.866,uy=.5,v0=75*U,acc=40*U,y0=8*U,x0=SW*(.05+((c*37)%40)/100),
     dist=ph*v0+acc*ph*ph/2,hx=x0+ux*dist,hy=y0+uy*dist,L=Math.min(70*U+dist*.08,140*U);
   if(now>=T0&&hy<SHh+20){
     let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
-    ss.innerHTML=t+(egHas(4)?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`:`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${7*U}" fill="#fff6d8" opacity=".3"/><g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${U.toFixed(2)}) rotate(${(now*1260%360).toFixed(1)})"><rect x="-3.5" y="-3.5" width="7" height="7" rx="1.2" fill="#fffaf2"/><text y=".5" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="5.5" fill="#c4122f">ㄢ</text></g>`);EGPOS.star=egHas(4)?null:[hx,hy]}
+    ss.innerHTML=t+(egHas(4)?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`:`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${7*U}" fill="#fff6d8" opacity=".3"/><g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${U.toFixed(2)}) rotate(${(now*1260%360).toFixed(1)})"><rect x="-3.5" y="-3.5" width="7" height="7" rx="1.2" fill="#fffaf2"/><text y=".5" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="5.5" fill="#c4122f">ㄢ</text></g>`);EGPOS.star=egHas(4)?null:[hx,hy,hx-ux*L*1.4,hy-uy*L*1.4]}
   else{ss.innerHTML='';EGPOS.star=null}}
 /* 標題停下來的瞬間，鬆掉的 ㄢ 字卡被慣性甩動，阻尼擺盪後停住 */
 function anSwing(){document.querySelectorAll('.an').forEach(a=>{a.classList.remove('tow');const f=[];for(let j=0;j<=40;j++){const k=j/40,ang=16+10*Math.exp(-3.2*k)*Math.cos(2*Math.PI*2.3*k);f.push({transform:`rotate(${ang.toFixed(2)}deg) translate(.08em,.02em)`})}a.animate(f,{duration:2000,easing:'linear'})})}
@@ -458,7 +462,7 @@ SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
   if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
-  else if(near(EGPOS.star,Math.max(34,40*U)))egCollect(4,e.clientX,e.clientY);
+  else if(EGPOS.star&&(()=>{/* 反應慢一點點、點在尾巴上也算 */const [ax,ay,bx,by]=EGPOS.star,dx=ax-bx,dy=ay-by,t=Math.max(0,Math.min(1,((x-bx)*dx+(y-by)*dy)/(dx*dx+dy*dy)));return Math.hypot(bx+dx*t-x,by+dy*t-y)<Math.max(34,36*U)})())egCollect(4,e.clientX,e.clientY);
   else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
@@ -630,7 +634,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
   $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.wished?'已許願':'未許願'}${x.drawn?'・已抽':''}</small></span><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></li>`).join('')||'<li>還沒有人</li>'}
 
 /* ---- 首頁：建立活動 ---- */
-function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';zyBrand($('#title'));$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
+function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';document.querySelector('main').style.justifyContent='center';zyBrand($('#title'));$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
   $('#main').innerHTML=`<div class="card"><h2>開一場交換禮物</h2><p class="sub">建立後會拿到一個邀請連結，丟到群組裡，朋友打開就能加入，不用註冊。</p>
     <form id="fNew"><label for="nt">活動名稱</label><input id="nt" maxlength="30" value="聖誕交換禮物"><div class="row"><button class="btn big">建立活動</button></div></form>
     <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
