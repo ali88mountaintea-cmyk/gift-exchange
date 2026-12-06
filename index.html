@@ -32,12 +32,13 @@ header .sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:relative;padding-top:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .brand{font:700 15px/1 "LXGW WenKai TC",serif;color:#ffe2a6;text-decoration:none;display:inline-block;margin-bottom:10px}
 h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,calc(2.4vw + 22px),74px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
-.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;color:#d4def5;font-size:15px}
-.meta b{color:#fff;white-space:nowrap}
+.infobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:18px}.infobar[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink);white-space:nowrap}
 .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
-.steps li.done{background:rgba(255,255,255,.2);color:#fff}
-.steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
+.steps li{padding:7px 14px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:14px;color:var(--mute);white-space:nowrap}
+.steps li.done{color:var(--ink)}
+.steps li.on{background:var(--gold);border-color:var(--gold);color:#3a2300;font-weight:700}
 .shelf{position:relative;display:block;width:100%;height:clamp(200px,17vw,380px);margin-top:clamp(36px,5vw,100px);overflow:visible}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;padding-top:28px;padding-bottom:56px}
 .card{background:var(--tag);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
@@ -118,7 +119,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.pop,.sway{animation:none}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.meta{gap:4px 14px;font-size:14px}.steps{flex-wrap:nowrap;gap:5px}.steps li{padding:6px 9px;font-size:13px}.top{gap:10px}.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
+@media(max-width:600px){.shelf{height:172px;margin-top:28px}.infobar{padding-top:14px}.meta{gap:2px 14px;font-size:14px}.steps{flex-wrap:nowrap;gap:5px}.steps li{padding:6px 9px;font-size:13px}.top{gap:10px}.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
 /* 彩蛋 */
 .zk{display:inline-flex;align-items:flex-end;vertical-align:middle;font-size:.38em;line-height:1;margin:0 .16em;text-shadow:none;position:relative;top:-.05em}.zk+.zk{margin-left:.7em}.brand .zk{font-size:.42em;top:0}
 .zc{display:flex;flex-direction:column;align-items:center;gap:.1em}
@@ -153,12 +154,12 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 <header>
   <svg class="sky" id="sky" aria-hidden="true"></svg>
   <div class="wrap top">
-    <div><a class="brand" href="./">注音交換禮物</a><h1 id="title">交換禮物派對</h1><p class="meta" id="meta"></p></div>
-    <ol class="steps" id="steps"></ol>
+    <div><a class="brand" href="./">注音交換禮物</a><h1 id="title">交換禮物派對</h1></div>
   </div>
   <svg class="shelf" id="shelf" viewBox="0 0 1200 230" aria-hidden="true"></svg>
 </header>
 
+<div class="wrap infobar" id="infobar" hidden><p class="meta" id="meta"></p><ol class="steps" id="steps"></ol></div>
 <main class="wrap">
   <section id="main"><div class="card"><h2>載入中…</h2><p class="sub">正在打開活動</p></div></section>
   <aside id="side"></aside>
@@ -425,7 +426,7 @@ function frame(now,dt){const tc=now%CYC;
   sky2(now);
   const sn=$('#snow');if(sn){sn.innerHTML=snow.map(f=>{f.y+=f.v*dt;if(f.y>SHh+4){f.y=-4;f.x=Math.random()*SW}const x=f.x+Math.sin(now+f.ph)*8;return`<circle cx="${x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${f.r}" fill="#fff" opacity=".85"/>`}).join('')}
   const sa=$('#santa');if(sa){const fl=now-.6,idx=Math.floor(fl/26),ss=fl-idx*26,sc=Math.max(.42,.6*U);
-    const tt=plain(H1).trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
+    const tt=(H1.dataset.t||plain(H1)).trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
     const first=idx===0,bwp=160*sc,bn=$('#bn');if(bn)bn.style.display='none';
     if(fl>=0&&ss<9){const k=ss/9,sx=-380*sc+k*(SW+760*sc+bwp),sy=MY+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
       sa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`));
@@ -481,8 +482,9 @@ requestAnimationFrame(tick);
 })();
 
 /* ---- 彩蛋：找到的方塊會掉進畫面落在雪地上，拖（或點一下再點窗格）放進小木屋窗戶 ---- */
-function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=`<i class="zcard an${egHas(4)?' an-gap':''}">ㄢ</i>`;
-  el.innerHTML=`注音<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>禮物`}
+function zyWord(){const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=`<i class="zcard an${egHas(4)?' an-gap':''}">ㄢ</i>`;
+  return `<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>`}
+function zyBrand(el){if(!el)return;el.innerHTML=`注音${zyWord()}禮物`}
 zyBrand(document.querySelector('.brand'));
 /* ㄢ 彩蛋：標題裡鬆掉的 ㄢ 字卡，點兩下會晃，第三下掉下來 */
 let anHits=0;document.addEventListener('click',e=>{const a=e.target.closest('#title .an,.brand .an');if(a&&a.closest('.brand'))e.preventDefault();if(!a||a.classList.contains('an-gap')||egHas(4)||EGS.done)return;
@@ -544,7 +546,10 @@ const base=()=>location.origin+location.pathname;
 const evLink=()=>base()+'?e='+EID;
 
 function budgetTxt(){const st=S.st,e=st.event;if(e.budget)return esc(e.budget);if(st.avg!=null)return `NT$${st.avg}`;return ''}
-function renderHead(){const e=S.st.event;$('#title').textContent=e.title||'交換禮物派對';document.title=(e.title||'交換禮物')+'｜注音交換禮物';
+function renderHead(){const e=S.st.event,tt=e.title||'交換禮物派對';
+  /* 頂部只留標題：活動名稱裡的「交換」換成注音字卡（ㄢ 彩蛋就藏在這），左上小標誌收起來 */
+  if(S.tt!==tt){S.tt=tt;$('#title').dataset.t=tt;const i=tt.indexOf('交換');if(i>=0){$('#title').innerHTML=esc(tt.slice(0,i))+zyWord()+esc(tt.slice(i+2));document.querySelector('.brand').style.display='none'}else{$('#title').textContent=tt;document.querySelector('.brand').style.display=''}}
+  $('#infobar').hidden=false;document.title=(e.title||'交換禮物')+'｜注音交換禮物';
   const m=[];if(e.date)m.push(`活動日 <b>${esc(e.date)}</b>`);{const b=budgetTxt();if(b)m.push(`預算 <b>${b}</b>${!e.budget&&S.st.avgN?`（${S.st.avgN} 人填的平均）`:''}`)}m.push(`<b>${S.st.people.length}</b> 人參加`);if(e.note)m.push(esc(e.note));
   $('#meta').innerHTML=m.map(x=>'<span>'+x+'</span>').join('');const p=phase(),i=p==='wish'?0:p==='draw'?(S.me&&S.me.drawn?2:1):3;
   $('#steps').innerHTML=['許願','抽籤','買禮物','開箱'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${"ㄅㄆㄇㄈ"[k]} ${s}</li>`).join('')}
@@ -672,7 +677,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
   $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.play===false?'不玩交換':x.play==null?'還沒回答':(x.wished?'已許願':'未許願')+(x.budget!=null?`・NT$${x.budget}`:'')+(x.drawn?'・已抽':'')}</small></span><span style="display:flex;gap:6px"><button class="ghost" data-rl="${esc(x.id)}" data-n="${esc(x.nick)}">個人連結</button><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></span></li>`).join('')||'<li>還沒有人</li>'}
 
 /* ---- 首頁：建立活動 ---- */
-function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';document.querySelector('main').style.justifyContent='center';zyBrand($('#title'));$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
+function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';document.querySelector('main').style.justifyContent='center';zyBrand($('#title'));$('#title').dataset.t='注音交換禮物';$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
   $('#main').innerHTML=`<div class="card"><h2>開一場交換禮物</h2><p class="sub">建立後會拿到一個邀請連結，丟到群組裡，朋友打開就能加入，不用註冊。</p>
     <form id="fNew"><label for="nt">活動名稱</label><input id="nt" maxlength="30" value="跨年交換禮物"><div class="row"><button class="btn big">建立活動</button></div></form>
     <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
