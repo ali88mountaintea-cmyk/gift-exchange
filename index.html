@@ -431,7 +431,7 @@ function frame(now,dt){const tc=now%CYC;
     else{EGPOS.santa=null;sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity='';H1.style.transform=''}}}
 }
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
-const DKP=[[.42,0],[.32,.2],[0,.82],[1,.2],[.97,.6],[.86,1],[.66,.9]],DKL=[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]];
+const DKP=[[.42,0],[.32,.2],[1,.2],[.97,.6],[.86,1],[.66,.9],[.14,.82]],DKL=[[0,1],[1,2],[2,3],[3,4],[4,5],[1,6]];
 /* 放在標題「物」和月亮中間；空間不夠（手機）就放回月亮左上 */
 function dkXY(i){const top=H1.parentElement.parentElement,tr=top.offsetLeft+H1.parentElement.offsetLeft+H1.offsetLeft+H1.offsetWidth,ml=SW*.62-34*U,gap=ml-tr;let w,x0,y0;
   if(gap>70){w=Math.min(64*U,gap*.6);x0=tr+(gap-w)/2;y0=top.offsetTop+H1.parentElement.offsetTop+H1.offsetTop+H1.offsetHeight/2-w/2}
