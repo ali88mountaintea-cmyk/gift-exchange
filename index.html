@@ -663,8 +663,9 @@ function home(){document.querySelector('main').style.gridTemplateColumns='minmax
 function onState(){const no=S.st.cur?S.st.cur.no:null;
   if(S.lastNo!==undefined&&no&&no!==S.lastNo&&phase()==='reveal'&&!calm){S.rolling=true;setTimeout(()=>{S.rolling=false;clearInterval(flicker.h);S.key='';render()},1300)}
   S.lastNo=no;render()}
-async function refresh(){try{const [st,me]=await Promise.all([rpc('get_state',{p_event:EID}),S.tok?rpc('my_state',{p_token:S.tok}).catch(e=>{if(e.code==='NO_PERSON'){store.del('gx:'+EID);S.tok=null}return null}):null]);
-    S.st=st;S.me=me;if(me&&me.isCur!==undefined&&S.st.cur&&S.st.cur.claimed)S.me.isCur=false;onState()}
+async function refresh(){try{const [st,me,ad]=await Promise.all([rpc('get_state',{p_event:EID}),S.tok?rpc('my_state',{p_token:S.tok}).catch(e=>{if(e.code==='NO_PERSON'){store.del('gx:'+EID);S.tok=null}return null}):null,
+      /* 主辦人：參加者清單跟著更新 */S.adm&&S.admBuilt?rpc('admin_action',{p_event:EID,p_admin:S.adm,p_action:'check',p_data:{}}).catch(()=>null):null]);
+    if(ad&&ad.people)S.admPeople=ad.people;S.st=st;S.me=me;if(me&&me.isCur!==undefined&&S.st.cur&&S.st.cur.claimed)S.me.isCur=false;onState()}
   catch(e){if(e.code==='NO_EVENT'){$('#main').innerHTML=`<div class="card"><h2>找不到這個活動</h2><p class="sub">連結可能打錯了，或活動已被刪除。</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="./">開一場新的</a></div>`;clearTimeout(loop.h);loop.dead=true}}}
 async function loop(){if(loop.dead)return;if(!document.hidden&&!S.spin)await refresh();loop.h=setTimeout(loop,phase()==='reveal'?1500:4000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&EID){clearTimeout(loop.h);loop()}});
