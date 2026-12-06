@@ -29,7 +29,7 @@ header{position:relative;background:linear-gradient(180deg,#0a1530 0%,#16295a 55
 header .sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:relative;padding-top:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .brand{font:700 15px/1 "LXGW WenKai TC",serif;color:#ffe2a6;text-decoration:none;display:inline-block;margin-bottom:10px}
-h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,6vw,54px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,5.4vw,100px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;color:#d4def5;font-size:15px}
 .meta b{color:#fff;white-space:nowrap}
 .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -195,7 +195,7 @@ const EGPOS={};let egRefresh=()=>{};
 /* ---- 橫幅動畫：雪夜工坊。三隻小精靈把玩具裝箱、包裝、綁緞帶 → 機械臂夾到輸送帶 → 往左送 ---- */
 (()=>{
 const SH=$('#shelf'),SKY=$('#sky'),H1=$('#title'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1040,IN=TABLE-8;
-let MY=70;
+let MY=70,U=1;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio','xMaxYMax slice');
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
@@ -260,11 +260,11 @@ function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const 
 
 /* 夜空 */
 let SW=0,SHh=0,stars='',snow=[];
-function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;MY=Math.min(70,SHh*.2);SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
+function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;U=Math.min(2.4,Math.max(.55,SW/820));MY=Math.min(70*U,SHh*.2);SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
   stars=Array.from({length:Math.round(SW/14)},()=>`<circle cx="${(rr()*SW).toFixed(0)}" cy="${(rr()*SHh*.6).toFixed(0)}" r="${(.6+rr()*1.2).toFixed(1)}" fill="#fff" opacity="${(.3+rr()*.6).toFixed(2)}"/>`).join('');
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
-  <circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="70" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="24" fill="#fff6d8"/><circle cx="${SW*.62+9}" cy="${Math.min(70,SHh*.2)-5}" r="21" fill="#e9e1c4" opacity=".35"/>
+  <circle cx="${SW*.62}" cy="${MY}" r="${70*U}" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${MY}" r="${24*U}" fill="#fff6d8"/><circle cx="${SW*.62+9*U}" cy="${MY-5*U}" r="${21*U}" fill="#e9e1c4" opacity=".35"/>
   <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="dk"></g><g id="ss"></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
   $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t='';egRefresh()}
 /* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
@@ -411,10 +411,10 @@ function frame(now,dt){const tc=now%CYC;
   /* 夜空：飄雪 + 聖誕老人在月亮高度從左飛到右。第一趟把標題「拉出來」，之後每 26 秒拉著標題布條飛過 */
   sky2(now);
   const sn=$('#snow');if(sn){sn.innerHTML=snow.map(f=>{f.y+=f.v*dt;if(f.y>SHh+4){f.y=-4;f.x=Math.random()*SW}const x=f.x+Math.sin(now+f.ph)*8;return`<circle cx="${x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${f.r}" fill="#fff" opacity=".85"/>`}).join('')}
-  const sa=$('#santa');if(sa){const fl=now-.6,idx=Math.floor(fl/26),ss=fl-idx*26,sc=SW<600?.42:.6;
+  const sa=$('#santa');if(sa){const fl=now-.6,idx=Math.floor(fl/26),ss=fl-idx*26,sc=Math.max(.42,.6*U);
     const tt=plain(H1).trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
     const first=idx===0,bwp=160*sc,bn=$('#bn');if(bn)bn.style.display='none';
-    if(fl>=0&&ss<9){const k=ss/9,sx=-220+k*(SW+440+bwp),sy=MY+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
+    if(fl>=0&&ss<9){const k=ss/9,sx=-380*sc+k*(SW+760*sc+bwp),sy=MY+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
       sa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`));
       EGPOS.santa=egHas(0)?null:[sx-145*sc,sy-44*sc];
       if(first&&!S0.done){const tw=$('#tow');
@@ -429,7 +429,7 @@ function frame(now,dt){const tc=now%CYC;
 }
 /* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
 const DKP=[[.42,0],[.32,.2],[0,.82],[1,.2],[.97,.6],[.86,1],[.66,.9]],DKL=[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6]];
-function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
+function dkXY(i){const w=Math.min(58*U,SW*.12),x0=SW*.62-48*U-w*1.4,y0=Math.max(10,MY-58*U);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w]}
 function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
   for(const [a,b] of DKL)if(b<n){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
   for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff6d8" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#fff"/>`}
@@ -437,9 +437,9 @@ function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS
   g.innerHTML=o;
   /* ˋ 流星：30 秒後第一顆，之後每 90 秒一顆，從左上劃到右下 */
   const ss=$('#ss'),T0=4,PER=8,DUR=1.9,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER;
-  if(now>=T0&&ph<DUR){const k=ph/DUR,x0=SW*(.12+((c*37)%40)/100),y0=8,vx=Math.min(260,SW*.5),vy=vx*.58,hx=x0+vx*k,hy=y0+vy*k,L=70,ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);
+  if(now>=T0&&ph<DUR){const k=ph/DUR,x0=SW*(.12+((c*37)%40)/100),y0=8*U,vx=Math.min(260*U,SW*.5),vy=vx*.58,hx=x0+vx*k,hy=y0+vy*k,L=70*U,ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);
     let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
-    ss.innerHTML=t+(egHas(4)?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`:`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="7" fill="#fff6d8" opacity=".3"/><g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(now*1260%360).toFixed(1)})"><rect x="-3.5" y="-3.5" width="7" height="7" rx="1.2" fill="#fffaf2"/><text y=".5" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="5.5" fill="#c4122f">ㄢ</text></g>`);EGPOS.star=egHas(4)?null:[hx,hy]}
+    ss.innerHTML=t+(egHas(4)?`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`:`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${7*U}" fill="#fff6d8" opacity=".3"/><g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) scale(${U.toFixed(2)}) rotate(${(now*1260%360).toFixed(1)})"><rect x="-3.5" y="-3.5" width="7" height="7" rx="1.2" fill="#fffaf2"/><text y=".5" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="5.5" fill="#c4122f">ㄢ</text></g>`);EGPOS.star=egHas(4)?null:[hx,hy]}
   else{ss.innerHTML='';EGPOS.star=null}}
 /* 標題停下來的瞬間，鬆掉的 ㄢ 字卡被慣性甩動，阻尼擺盪後停住 */
 function anSwing(){document.querySelectorAll('.an').forEach(a=>{a.classList.remove('tow');const f=[];for(let j=0;j<=40;j++){const k=j/40,ang=16+10*Math.exp(-3.2*k)*Math.cos(2*Math.PI*2.3*k);f.push({transform:`rotate(${ang.toFixed(2)}deg) translate(.08em,.02em)`})}a.animate(f,{duration:2000,easing:'linear'})})}
