@@ -482,9 +482,9 @@ function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:$
   el.innerHTML=`注音<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>禮物`}
 zyBrand(document.querySelector('.brand'));
 /* ㄢ 彩蛋：標題裡鬆掉的 ㄢ 字卡，點兩下會晃，第三下掉下來 */
-let anHits=0;document.addEventListener('click',e=>{const a=e.target.closest('#title .an');if(!a||a.classList.contains('an-gap')||egHas(4)||EGS.done)return;
+let anHits=0;document.addEventListener('click',e=>{const a=e.target.closest('#title .an,.brand .an');if(a&&a.closest('.brand'))e.preventDefault();if(!a||a.classList.contains('an-gap')||egHas(4)||EGS.done)return;
   anHits++;if(anHits<3){a.getAnimations().forEach(x=>x.cancel());const f=[];for(let j=0;j<=30;j++){const k=j/30,ang=16+(14+anHits*6)*Math.exp(-3.5*k)*Math.sin(2*Math.PI*2*k);f.push({transform:`rotate(${ang.toFixed(2)}deg) translate(.08em,.02em)`})}a.animate(f,{duration:1100,easing:'linear'});return}
-  const r=a.getBoundingClientRect();a.classList.add('an-gap');egCollect(4,r.left+r.width/2,r.top+r.height/2)});
+  const r=a.getBoundingClientRect();document.querySelectorAll('.an').forEach(x=>x.classList.add('an-gap'));egCollect(4,r.left+r.width/2,r.top+r.height/2)});
 const SVGNS='http://www.w3.org/2000/svg',GY=238,GR=[-12,9,-6,14,-14,7];
 const toVB=(cx,cy)=>new DOMPoint(cx,cy).matrixTransform($('#shelf').getScreenCTM().inverse());
 function tileEl(i){const sh=$('#shelf');let g=sh.querySelector(`.etg[data-t="${i}"]`);
