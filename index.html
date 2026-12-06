@@ -25,18 +25,20 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .hand{font-family:"LXGW WenKai TC","Noto Sans TC",serif}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap.top{max-width:none}
+@media(min-width:1500px){main.wrap{zoom:1.15}}@media(min-width:1800px){main.wrap{zoom:1.3}}
 header{position:relative;background:linear-gradient(180deg,#0a1530 0%,#16295a 55%,#2a4780 100%);color:#fff;overflow:hidden}
 header .sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:relative;padding-top:clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .brand{font:700 15px/1 "LXGW WenKai TC",serif;color:#ffe2a6;text-decoration:none;display:inline-block;margin-bottom:10px}
-h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,5.4vw,100px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{text-shadow:0 2px 12px rgba(0,0,0,.35);font:700 clamp(34px,calc(2.4vw + 22px),74px)/1.05 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0 0;color:#d4def5;font-size:15px}
 .meta b{color:#fff;white-space:nowrap}
 .steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 .steps li{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.1);font-size:14px;color:#c9d6f2;white-space:nowrap}
 .steps li.done{background:rgba(255,255,255,.2);color:#fff}
 .steps li.on{background:var(--gold);color:#3a2300;font-weight:700}
-.shelf{position:relative;display:block;width:100%;height:clamp(190px,20.8vw,420px);margin-top:clamp(36px,6vw,110px);overflow:visible}
+.shelf{position:relative;display:block;width:100%;height:clamp(200px,17vw,380px);margin-top:clamp(36px,5vw,100px);overflow:visible}
 main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;padding-top:28px;padding-bottom:56px}
 .card{background:var(--tag);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
 h2{font:700 clamp(26px,3.4vw,32px)/1.15 "LXGW WenKai TC","Noto Sans TC",serif;margin:0 0 6px}
@@ -197,7 +199,8 @@ const EGPOS={};let egRefresh=()=>{};
 const SH=$('#shelf'),SKY=$('#sky'),H1=$('#title'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1040,IN=TABLE-8;
 let MY=70,U=1;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio','xMaxYMax slice');
+let VX0=0;function sizeShelf(){const w=SH.clientWidth||VW,h=SH.clientHeight||250,W=Math.max(300,250*w/h);VX0=VW-W;SH.setAttribute('viewBox',`${VX0.toFixed(1)} 0 ${W.toFixed(1)} 250`)}
+SH.setAttribute('preserveAspectRatio','xMaxYMax meet');sizeShelf();
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄍㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -260,7 +263,7 @@ function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const 
 
 /* 夜空 */
 let SW=0,SHh=0,stars='',snow=[];
-function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;U=Math.min(2.4,Math.max(.55,SW/820));MY=Math.min(70*U,SHh*.2);SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
+function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;sizeShelf();if(typeof fillLeft==='function'&&belt.length)fillLeft();U=Math.min(2,Math.max(.6,(SH.clientHeight||190)/195));MY=Math.min(70*U,SHh*.2);SKY.setAttribute('viewBox',`0 0 ${SW} ${SHh}`);let s2=5;const rr=()=>(s2=s2*16807%2147483647)/2147483647;
   stars=Array.from({length:Math.round(SW/14)},()=>`<circle cx="${(rr()*SW).toFixed(0)}" cy="${(rr()*SHh*.6).toFixed(0)}" r="${(.6+rr()*1.2).toFixed(1)}" fill="#fff" opacity="${(.3+rr()*.6).toFixed(2)}"/>`).join('');
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
@@ -308,17 +311,17 @@ const house=cx=>{const W=150,L=cx-W/2,R=cx+W/2,B=154,T=B-94,ap=T-30,P=15,G=2,wy=
   <circle cx="${cx}" cy="${B-48}" r="5" fill="none" stroke="#2f6b3f" stroke-width="2.6"/><path d="M${cx-2} ${B-43.5}l2 3 2-3z" fill="#c8323a"/>
   <path d="M${L-4} ${B}h${W+8}v3h-${W+8}z" fill="#eef3ff"/>
   </g>`};
-const rollers=Array.from({length:16},(_,i)=>20+i*56);
+const rollers=Array.from({length:59},(_,i)=>-2388+i*56);
 SH.innerHTML=`<defs><pattern id="pp" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="10" fill="#fff" opacity=".18"/></pattern>
-<clipPath id="beltClip"><rect x="-10" y="${BELT}" width="930" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
-<path d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>
-${Array.from({length:22},(_,i)=>tree(i*58+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
+<clipPath id="beltClip"><rect x="-2410" y="${BELT}" width="3330" height="9"/></clipPath><radialGradient id="winGlow" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f3a948"/></radialGradient><linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9d8f0"/></linearGradient></defs>
+${['','scale(-1 1)','translate(-2400 0)'].map(t=>`<path transform="${t}" d="M0 170q150-50 300-12t320-22 300 18 280-16v100H0z" fill="#2a4474"/>`).join('')}
+${Array.from({length:63},(_,i)=>tree(i*58-2380+r3()*30,FLOOR,40+r3()*40,'#16294d')).join('')}
 ${house(760)}
-<path d="M0 ${FLOOR-4}q300-8 600 0t600 0V250H0z" fill="url(#gnd)"/>
-${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
-<rect x="-10" y="${BELT}" width="930" height="22" rx="11" fill="#3a2c33"/><rect x="-10" y="${BELT}" width="930" height="9" fill="#22181d"/>
-<g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
-${rollers.map((x,i)=>i===13?`<g transform="translate(${x} ${BELT+15})" data-egg="5"><circle r="9" fill="#000" fill-opacity="0"/><circle r="6" fill="#7d7076"/><line id="brk" x1="-3.6" y1="-3.6" x2="3.6" y2="3.6" stroke="#3a2c33" stroke-width="2.2" stroke-linecap="round"/></g>`:`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
+<path d="M-2400 ${FLOOR-4}q300-8 600 0t600 0t600 0t600 0t600 0t600 0V250H-2400z" fill="url(#gnd)"/>
+${Array.from({length:14},(_,i)=>-2340+i*240).map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FLOOR-BELT-14}" fill="#5b4a52"/>`).join('')}
+<rect x="-2410" y="${BELT}" width="3330" height="22" rx="11" fill="#3a2c33"/><rect x="-2410" y="${BELT}" width="3330" height="9" fill="#22181d"/>
+<g clip-path="url(#beltClip)" id="stripes">${Array.from({length:113},(_,i)=>`<rect x="${i*30-2430}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
+${rollers.map((x,i)=>x===748?`<g transform="translate(${x} ${BELT+15})" data-egg="5"><circle r="9" fill="#000" fill-opacity="0"/><circle r="6" fill="#7d7076"/><line id="brk" x1="-3.6" y1="-3.6" x2="3.6" y2="3.6" stroke="#3a2c33" stroke-width="2.2" stroke-linecap="round"/></g>`:`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
 <rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/>
 <g><rect x="1186" y="14" width="14" height="${FLOOR-14}" fill="#5b4a52"/><rect x="1186" y="14" width="4" height="${FLOOR-14}" fill="#fff" opacity=".18"/><rect x="1178" y="${FLOOR-6}" width="30" height="8" rx="2" fill="#3d3036"/><path d="M1186 70L1150 26" stroke="#5b4a52" stroke-width="7"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="16" rx="3" fill="#6b5a62"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="4" fill="#fff" opacity=".2"/>${Array.from({length:9},(_,i)=>`<path d="M${BX-26+i*18} 28l8-12h6l-8 12z" fill="#f3b33d" opacity=".85"/>`).join("")}</g><clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)" pointer-events="none"></g>
 <rect x="940" y="${TABLE}" width="200" height="11" rx="3" fill="#8a5a35"/><rect x="940" y="${TABLE}" width="200" height="3" fill="#fff" opacity=".22"/><rect x="944" y="${TABLE+11}" width="192" height="10" fill="#6b4428"/>
@@ -334,7 +337,7 @@ const L={};for(const k of ['belt','elves','tbox','fly','arms','roll','carry','ar
 /* 輸送帶上的禮物 */
 const belt=[];
 function addBelt(s,x){const g=document.createElementNS(NS,'g');g.innerHTML=box(s,DONE);L.belt.appendChild(g);belt.push({s,x,g})}
-for(let x=830;x>-140;x-=SPEED*CYC)addBelt(spec(),x+r()*14);
+for(let x=830;x>VX0-160;x-=SPEED*CYC)addBelt(spec(),x+r()*14);
 
 /* 機械臂：從工作台正上方垂直下來，兩節反向運動學（手肘往左上收），夾爪從兩側夾住箱子 */
 const BASE=[BX,36],L1=110,L2=110,HOME=[935,52];
@@ -405,7 +408,7 @@ function frame(now,dt){const tc=now%CYC;
   L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
   arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
-  while(belt.length&&belt[0].x<-140){belt[0].g.remove();belt.shift()}
+  while(belt.length&&belt[0].x<Math.min(-140,VX0-160)){belt[0].g.remove();belt.shift()}
   L.stripes.setAttribute('transform',`translate(${(-(now*SPEED%30)).toFixed(1)} 0)`);
   const ang=(-(now*SPEED/6)*180/Math.PI)%360;spk.forEach(s=>s.setAttribute('transform',`rotate(${ang.toFixed(1)})`));
   /* 夜空：飄雪 + 聖誕老人在月亮高度從左飛到右。第一趟把標題「拉出來」，之後每 26 秒拉著標題布條飛過 */
@@ -436,7 +439,7 @@ function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS
   if(n<7){const [x,y]=dkXY(n);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#fff" opacity="${(.18+.82*Math.max(0,Math.sin(now*3.4))**3).toFixed(2)}"/>`;EGPOS.dk=[x,y]}else EGPOS.dk=null;
   g.innerHTML=o;
   /* ㄢ 流星：4 秒後第一顆，之後每 8 秒一顆。從天空左上斜斜往右下墜落，越掉越快，一路掉到地平線後面（被山丘、雪地擋住）才消失 */
-  const ss=$('#ss'),T0=4,PER=8,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER,ux=.866,uy=.5,v0=150*U,acc=160*U,y0=8*U,x0=SW*(.05+((c*37)%40)/100),
+  const ss=$('#ss'),T0=4,PER=8,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER,ux=.866,uy=.5,v0=95*U,acc=55*U,y0=8*U,x0=SW*(.05+((c*37)%40)/100),
     dist=ph*v0+acc*ph*ph/2,hx=x0+ux*dist,hy=y0+uy*dist,L=Math.min(70*U+dist*.08,140*U);
   if(now>=T0&&hy<SHh+20){
     let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
@@ -445,16 +448,17 @@ function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS
 /* 標題停下來的瞬間，鬆掉的 ㄢ 字卡被慣性甩動，阻尼擺盪後停住 */
 function anSwing(){document.querySelectorAll('.an').forEach(a=>{a.classList.remove('tow');const f=[];for(let j=0;j<=40;j++){const k=j/40,ang=16+10*Math.exp(-3.2*k)*Math.cos(2*Math.PI*2.3*k);f.push({transform:`rotate(${ang.toFixed(2)}deg) translate(.08em,.02em)`})}a.animate(f,{duration:2000,easing:'linear'})})}
 function plain(el){const c=el.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent||''}
+function fillLeft(){let x=belt.length?belt[belt.length-1].x:830;/* belt[] 由右往左排序：最後一個在最左 */let mn=Math.min(...belt.map(b=>b.x),830);for(x=mn-SPEED*CYC;x>VX0-160;x-=SPEED*CYC){const s=spec(),g=document.createElementNS(NS,'g');g.innerHTML=box(s,DONE);L.belt.insertBefore(g,L.belt.firstChild);belt.push({s,x,g})}belt.sort((a,b)=>a.x-b.x)}
 function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
 const S0={done:false};if(!calm)H1.style.opacity="0";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
 egRefresh=()=>{const sb=$('#sblk');if(sb)sb.style.display=egHas(0)?'none':'';const bk=SH.querySelector('#brk');if(bk)bk.style.display=egHas(5)?'none':'';
-  if(egHas(1)){for(const b of belt)if(b.s.egg){b.s.egg=0;b.s.lab='ㄍ';b.g.innerHTML=box(b.s,DONE)}for(const x of [tS,cS])if(x&&x.egg){x.egg=0;x.lab='ㄍ'}}};egRefresh();
+  if(egHas(1)){for(const b of belt)if(b.s.egg){b.s.egg=0;b.s.lab=null;b.g.innerHTML=box(b.s,DONE)}for(const x of [tS,cS])if(x&&x.egg){x.egg=0;x.lab=null}}};egRefresh();
 SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane');if(!t)return;
   if(t.classList.contains('pane'))egPlace(+t.dataset.i,t);else egCollect(+t.dataset.egg,e.clientX,e.clientY)});
 document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
   const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
   if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
-  else if(near(EGPOS.star,34))egCollect(4,e.clientX,e.clientY);
+  else if(near(EGPOS.star,Math.max(34,40*U)))egCollect(4,e.clientX,e.clientY);
   else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
@@ -473,7 +477,7 @@ function tileEl(i){const sh=$('#shelf');let g=sh.querySelector(`.etg[data-t="${i
     g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})}
   return g}
 /* 掉到地上（x 會避開其他方塊） */
-function tileFall(i,x,y0,anim){x=Math.min(1180,Math.max(20,x));for(let k=0;k<6;k++){const near=Object.entries(EGS.ground).some(([j,v])=>+j!==i&&Math.abs(v-x)<28);if(!near)break;x=x>1100?x-30:x+30}
+function tileFall(i,x,y0,anim){const vb=$('#shelf').viewBox.baseVal;x=Math.min(1180,Math.max(vb.x+20,x));for(let k=0;k<6;k++){const near=Object.entries(EGS.ground).some(([j,v])=>+j!==i&&Math.abs(v-x)<28);if(!near)break;x=x>1100?x-30:x+30}
   EGS.ground[i]=Math.round(x);egSave();const g=tileEl(i),R=GR[i];g.classList.remove('sel');
   if(!anim){g.setAttribute('transform',`translate(${x} ${GY}) rotate(${R})`);return}
   const t0=performance.now(),D=Math.max(450,Math.min(1100,(GY-y0)*4));(function st(n){if(!g.isConnected)return;const k=Math.min(1,(n-t0)/D),y=k<.8?y0+(GY-y0)*(k/.8)**2:GY-Math.sin((k-.8)/.2*Math.PI)*6,rot=R+360*(1-Math.min(1,k/.8));
