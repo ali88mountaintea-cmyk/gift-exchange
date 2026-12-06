@@ -628,7 +628,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
     <div class="row"><button class="btn">儲存活動資訊</button></div></form>
     <h3 style="margin-top:26px">流程</h3><p class="sub" id="aStat"></p>
     <div class="row"><button class="btn" id="aDraw">開始抽籤（洗牌）</button><button class="btn pine" id="aReveal">開始開箱</button><button class="ghost" id="aWish">回到許願</button></div>
-    <h3 style="margin-top:26px">參加者</h3><ul class="cl" id="aPeople"></ul>
+    <h3 style="margin-top:26px">參加者</h3><p class="sub" style="font-size:14px">有人換手機、找不到自己的願望時，按「個人連結」產生一條新的給他（原本的連結會失效，願望和抽籤結果都保留）。</p><div id="aRel"></div><ul class="cl" id="aPeople"></ul>
     <div class="note">主辦人連結（別外流）：<div class="linkbox"><input readonly id="aL" value="${esc(evLink()+'&admin='+S.adm)}"><button class="ghost" id="bAL" type="button">複製</button></div></div>
     <div class="row" style="margin:22px 0 18px"><button class="danger" id="aReset">重設整個活動</button></div></details>`;
     $('#cT').value=e.title;$('#cD').value=e.date;$('#cB').value=e.budget;$('#cN').value=e.note;$('#bAL').onclick=()=>copy($('#aL').value);
@@ -639,12 +639,17 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
     $('#aReveal').onclick=async()=>{const n=S.st.people.filter(x=>!x.drawn).length;if(!await ask(`${n?`還有 ${n} 人沒抽籤。`:''}進入開箱？`,'開始開箱'))return;try{await admin('reveal')}catch(er){toast(er.message)}};
     $('#aWish').onclick=async()=>{if(!await ask('回到許願會作廢抽籤結果，大家要重抽。確定？','回到許願'))return;try{await admin('wish')}catch(er){toast(er.message)}};
     $('#aReset').onclick=async()=>{if(!await ask('刪除所有參加者、願望和抽籤紀錄，無法復原。確定？','全部重設'))return;try{await admin('reset');toast('已重設')}catch(er){toast(er.message)}};
-    $('#aPeople').addEventListener('click',async ev=>{const b=ev.target.closest('[data-id]');if(!b)return;if(!await ask(`把「${b.dataset.n}」移出活動？他的願望也會刪除。`,'移出'))return;
+    $('#aPeople').addEventListener('click',async ev=>{const rl=ev.target.closest('[data-rl]');
+      if(rl){if(!await ask(`產生「${rl.dataset.n}」的新個人連結？他原本裝置上的登入會失效，要用新連結重新打開。願望和抽籤結果都會保留。`,'產生連結'))return;
+        try{const r=await admin('relink',{id:rl.dataset.rl}),u=evLink()+'&me='+r.token;
+          $('#aRel').innerHTML=`<div class="note">「${esc(rl.dataset.n)}」的新個人連結（私訊給他本人）：<div class="linkbox"><input readonly id="aRelL" value="${esc(u)}"><button class="ghost" id="bRelL" type="button">複製</button></div></div>`;
+          $('#bRelL').onclick=()=>copy(u);copy(u)}catch(er){toast(er.message)}return}
+      const b=ev.target.closest('[data-id]');if(!b)return;if(!await ask(`把「${b.dataset.n}」移出活動？他的願望也會刪除。`,'移出'))return;
       try{await admin('remove_person',{id:b.dataset.id})}catch(er){toast(er.message)}});
     admin('check').catch(er=>{if(er.code==='BAD_ADMIN'){store.del('gxa:'+EID);S.adm=null;box.innerHTML='';toast(er.message)}})}
   if(!$('#aStat'))return;const st=S.st;
   $('#aStat').textContent=`目前：${{wish:'許願中',draw:'抽籤／買禮物',reveal:'開箱'}[phase()]}。已收到 ${st.cards} 份願望${st.numbered?`，已洗牌 ${st.numbered} 份`:''}。`;
-  $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.wished?'已許願':'未許願'}${x.drawn?'・已抽':''}</small></span><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></li>`).join('')||'<li>還沒有人</li>'}
+  $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.wished?'已許願':'未許願'}${x.drawn?'・已抽':''}</small></span><span style="display:flex;gap:6px"><button class="ghost" data-rl="${esc(x.id)}" data-n="${esc(x.nick)}">個人連結</button><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></span></li>`).join('')||'<li>還沒有人</li>'}
 
 /* ---- 首頁：建立活動 ---- */
 function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';document.querySelector('main').style.justifyContent='center';zyBrand($('#title'));$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
