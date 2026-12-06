@@ -114,6 +114,33 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 @media(prefers-reduced-motion:reduce){.pop,.sway{animation:none}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tagx{padding:20px 16px 20px 48px;margin-left:26px}.tagx::before{left:14px}.g{width:48px;height:48px;font-size:28px}.big{width:100%}}
+/* 彩蛋 */
+.zk{display:inline-flex;align-items:flex-end;vertical-align:middle;font-size:.38em;line-height:1;margin:0 .16em;text-shadow:none;position:relative;top:-.05em}.zk+.zk{margin-left:.7em}.brand .zk{font-size:.42em;top:0}
+.zc{display:flex;flex-direction:column;align-items:center;gap:.1em}
+.zcard{font-style:normal;display:block;background:#fffaf2;color:#c4122f;border-radius:.16em;padding:.1em .16em;box-shadow:0 .08em 0 #d8c7a3,0 .14em .3em rgba(0,0,0,.3);transform:rotate(var(--r,0deg))}
+.zt{color:#fff;margin-left:.1em;font-size:1.15em;margin-bottom:.5em}
+.an{display:block;transform-origin:15% 10%;transform:rotate(16deg) translate(.08em,.02em);animation:loose 5s ease-in-out infinite}.an-gap{visibility:hidden}
+@keyframes loose{0%,82%,100%{transform:rotate(16deg) translate(.08em,.02em)}86%{transform:rotate(24deg) translate(.08em,.04em)}90%{transform:rotate(11deg) translate(.08em,.02em)}94%{transform:rotate(19deg) translate(.08em,.03em)}}
+.an.fall{animation:anFall .9s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes anFall{0%{transform:rotate(16deg) translate(.08em,.02em)}25%{transform:rotate(55deg) translate(.15em,.1em)}100%{transform:translate(.4em,7em) rotate(200deg);opacity:0}}
+.etile{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:7px;background:#fffaf2;color:#c4122f;font:700 24px/1 "LXGW WenKai TC","Noto Sans TC",sans-serif;box-shadow:0 2px 0 #d8c7a3,0 4px 10px rgba(0,0,0,.18);border:0;padding:0;min-height:0}
+.etile.fly{position:fixed;z-index:60;margin:-20px 0 0 -20px;pointer-events:none;transition:transform .75s cubic-bezier(.45,-.45,.35,1),opacity .75s ease-in}
+.mit{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;padding:0;border-radius:50%;background:#fffaf2;box-shadow:0 4px 14px rgba(0,0,0,.22);display:grid;place-items:center}
+.mit[hidden],.tray[hidden],.egd[hidden]{display:none}
+.mit.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.18)}}
+.mit b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#c4122f;color:#fff;font:700 13px/22px sans-serif}
+.tray{position:fixed;right:16px;bottom:84px;z-index:50;background:#fffaf2;border-radius:14px;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:8px;flex-wrap:wrap;max-width:260px}
+.tray .etile{cursor:pointer}.tray .etile.sel{outline:3px solid #f3b33d;transform:translateY(-3px)}.tray .etile.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#shelf .pane.nope{animation:nope .45s}@keyframes nope{50%{fill:#e0574f}}
+#eggHouse.won .eggWin{animation:won 1.2s ease-in-out infinite alternate}@keyframes won{to{filter:drop-shadow(0 0 6px #ffe08a) brightness(1.15)}}
+.egd{position:fixed;inset:0;z-index:70;background:rgba(10,21,48,.72);display:grid;place-items:center;padding:20px;overflow:hidden}
+.egcard{position:relative;background:#fffaf2;border-radius:20px;padding:28px 24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.egcard h2{font:700 28px/1.2 "LXGW WenKai TC","Noto Sans TC",serif;margin:12px 0 6px;color:#c4122f}.egcard p{margin:6px 0;color:#5a4a4f}
+.egk{display:flex;gap:6px;justify-content:center}.egk .etile{width:36px;height:36px;font-size:21px}
+.egcard input{width:100%;margin:12px 0 10px;padding:12px;border:1.5px solid #e3d3bd;border-radius:12px;font:inherit;background:#fff}
+.egcard .btn{width:100%}.egcard .lnk{background:none;color:#8a7a7f;margin-top:6px;min-height:36px}
+.conf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:conf linear forwards}@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -135,6 +162,9 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 
 <div class="dlg" id="dlg" hidden><div><p id="dlgMsg" style="margin-top:0;font-size:17px"></p><div class="row"><button class="btn" id="dlgOk">確定</button><button class="ghost" id="dlgNo">取消</button></div></div></div>
 <div id="toast" role="status"></div>
+<button id="mit" class="mit" hidden aria-label="收集到的方塊"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 25V12a7 7 0 0 1 14 0v3l3-4a3 3 0 0 1 4.6 3.8L23 25z" fill="#c4122f"/><rect x="7" y="24" width="18" height="7" rx="3" fill="#fff" stroke="#e3d3bd"/></svg><b>0</b></button>
+<div id="tray" class="tray" hidden></div>
+<div id="egd" class="egd" hidden><div class="egcard"><div class="egk"><span class="etile">ㄘ</span><span class="etile">ㄞ</span><span class="etile">ˇ</span><span class="etile">ㄉ</span><span class="etile">ㄢ</span><span class="etile">ˋ</span></div><h2>你找到彩蛋了！</h2><p>留下你的名字，讓主辦人知道是你。</p><input id="egn" maxlength="20" placeholder="你的暱稱" autocomplete="off"><button class="btn" id="egs">登記</button><p id="egr"></p><button class="lnk" id="egx">關閉</button></div></div>
 
 <script>
 {
@@ -157,6 +187,11 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('已複製')}catch(e){toast('請長按連結手動複製')}}
 const glyphs=a=>(Array.isArray(a)?a:[]).map(c=>`<span class="g">${esc(c)}</span>`).join('');
 
+/* ---- 彩蛋狀態：收集 ㄘㄞˇㄉㄢˋ 六個方塊（0..5），放進小木屋窗戶 ---- */
+const EGG_CH=['ㄘ','ㄞ','ˇ','ㄉ','ㄢ','ˋ'],EGG_K='gx:egg';
+const EGS=(()=>{const d={got:[],put:[],dk:0,done:false,rank:0};try{const v=JSON.parse(localStorage.getItem(EGG_K));if(v&&Array.isArray(v.got))return Object.assign(d,v)}catch(e){}return d})();
+const egHas=i=>EGS.got.includes(i)||EGS.put.includes(i),egSave=()=>{try{localStorage.setItem(EGG_K,JSON.stringify(EGS))}catch(e){}};
+const EGPOS={};let egRefresh=()=>{};
 /* ---- 橫幅動畫：雪夜工坊。三隻小精靈把玩具裝箱、包裝、綁緞帶 → 機械臂夾到輸送帶 → 往左送 ---- */
 (()=>{
 const SH=$('#shelf'),SKY=$('#sky'),H1=$('#title'),NS='http://www.w3.org/2000/svg',VW=1200,BELT=206,TABLE=194,FLOOR=236,CYC=7,SPEED=30,BX=1040,IN=TABLE-8;
@@ -166,7 +201,7 @@ SH.setAttribute('viewBox',`0 0 ${VW} 250`);SH.setAttribute('preserveAspectRatio'
 const COLS=[['#c4122f','#f3b33d'],['#0f5c45','#f3b33d'],['#f3b33d','#c4122f'],['#ffffff','#c4122f'],['#1d6fa8','#ffffff'],['#f7d2d8','#0f5c45'],['#5a3d9a','#f3b33d']];
 const LAB='ㄅㄒㄇㄑㄉㄓㄌㄏㄗㄎㄈㄊㄐㄙ'.split(''),TOYS=['bear','duck','ball','rocket','car'];
 let seed=11,gi=0;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};gi++;return s};
+const spec=()=>{const s={w:64+r()*14,h:46+r()*12,c:COLS[gi%COLS.length],lab:gi%2?null:LAB[gi%LAB.length],toy:TOYS[gi%TOYS.length]};if(gi%10===6&&!egHas(1)){s.lab='ㄞ';s.egg=1}gi++;return s};
 const geo=s=>({fw:s.w*.74,sw:s.w*.26,d:s.w*.26*.6});
 const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const poly=(a,f,o)=>`<polygon points="${P(a)}" fill="${f}"${o!=null?` opacity="${o}"`:''}/>`;
@@ -204,18 +239,18 @@ function box(s,st){const {fw,sw,d}=geo(s),h=s.h,y=-h,cx=fw/2,rw=5,c=s.c,K='#c99a
     o+=poly([top(cx-rw,0),top(cx+rw,0),top(cx+rw,qt),top(cx-rw,qt)],c[1])+poly([top(0,t1),top(fw*qt,t1),top(fw*qt,t2),top(0,t2)],c[1]);
     if(qd>0){const yy=y+h*qd;o+=`<rect x="${cx-rw}" y="${y}" width="${rw*2}" height="${h*qd}" fill="${c[1]}"/>`+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],c[1])+poly([side(t1,y),side(t2,y),side(t2,yy),side(t1,yy)],'#000',.2)}}
   if(st.b>0){const [bx,by]=top(cx,.5);o+=`<g transform="translate(${bx} ${by}) scale(${st.b.toFixed(3)})"><path d="M0 0c-20-20-34-3-22 2zM0 0c20-20 34-3 22 2z" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="2"/><path d="M0 0l-8 14M0 0l8 14" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="${c[1]}" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/></g>`}
-  if(st.tag&&s.lab)o+=`<g class="sway"><path d="M${fw*.22} ${y+6}l-5 26" stroke="#fff" stroke-width="1.5"/><g transform="rotate(-8 ${fw*.22-5} ${y+34})"><rect x="${fw*.22-22}" y="${y+32}" width="34" height="25" rx="5" fill="#fffaf2"/><circle cx="${fw*.22-5}" cy="${y+37}" r="2.2" fill="#c4122f"/><text x="${fw*.22-5}" y="${y+52}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="14" fill="#22141a">${s.lab}</text></g></g>`;
+  if(st.tag&&s.lab)o+=`<g class="sway"${s.egg?' data-egg="1"':''}><path d="M${fw*.22} ${y+6}l-5 26" stroke="#fff" stroke-width="1.5"/><g transform="rotate(-8 ${fw*.22-5} ${y+34})"><rect x="${fw*.22-22}" y="${y+32}" width="34" height="25" rx="5" fill="#fffaf2"/><circle cx="${fw*.22-5}" cy="${y+37}" r="2.2" fill="#c4122f"/><text x="${fw*.22-5}" y="${y+52}" text-anchor="middle" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="14" fill="#22141a">${s.lab}</text></g></g>`;
   return o}
 const DONE={aL:0,aR:0,toy:false,p:1,q:1,b:1,tag:true};
 
 /* 小精靈：身體與手臂分開畫，手臂疊在箱子前面，手會落在真正接觸的位置 */
-function elfBody(x,b,tun,hat,face){const hy=b-62;
+function elfBody(x,b,tun,hat,face,v){const hy=b-62;
   return `<rect x="${x-11}" y="${b}" width="8" height="26" fill="#c4122f"/><rect x="${x+3}" y="${b}" width="8" height="26" fill="#fff"/><rect x="${x-11}" y="${b+8}" width="8" height="5" fill="#fff"/><rect x="${x+3}" y="${b+8}" width="8" height="5" fill="#c4122f"/><path d="M${x-19} ${b+6}q0-48 19-52q19 4 19 52z" fill="${tun}"/><path d="M${x+2} ${b-46}q15 6 17 52h-10q0-30-7-52z" fill="#000" opacity=".14"/>
   <rect x="${x-19}" y="${b-20}" width="38" height="6" fill="#22181d"/><rect x="${x-4}" y="${b-21}" width="8" height="8" rx="2" fill="none" stroke="#f3b33d" stroke-width="2"/>
   <path d="M${x-17} ${hy+13}l-11-7 7 13zM${x+17} ${hy+13}l11-7-7 13z" fill="#f0b896"/><circle cx="${x}" cy="${hy+15}" r="17" fill="#f6c9a8"/>
   <circle cx="${x-6+face}" cy="${hy+14}" r="2.2" fill="#22141a"/><circle cx="${x+5+face}" cy="${hy+14}" r="2.2" fill="#22141a"/>
   <circle cx="${x-10+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/><circle cx="${x+9+face}" cy="${hy+20}" r="3.2" fill="#f08a8a" opacity=".55"/>
-  <path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${v?`<path d="M${x-4+face} ${hy+20}q3 1 4 5q1-4 4-5" stroke="#22141a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${x-4+face} ${hy+22}q4 4 8 0" stroke="#22141a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`}
   <path d="M${x-19} ${hy+6}q4-28 28-32q-6 9 3 17q4 8-2 15z" fill="${hat}"/><rect x="${x-20}" y="${hy+1}" width="40" height="8" rx="4" fill="#fff"/><circle cx="${x+13}" cy="${hy-27}" r="4.5" fill="#fff"/>`}
 /* 手臂：上臂 + 前臂兩節（各 25），手肘自動往下彎；搆不到時手停在最遠處 */
 function elfArms(x,b,tun,hands){const U=25,F=25;return hands.map((hd,i)=>{const sx=x+(i?13:-13),sy=b-27;let dx=hd[0]-sx,dy=hd[1]-sy;
@@ -230,8 +265,8 @@ function sizeSky(){SW=SKY.clientWidth;SHh=SKY.clientHeight;MY=Math.min(70,SHh*.2
   snow=Array.from({length:Math.round(SW/18)},()=>({x:rr()*SW,y:rr()*SHh,r:1+rr()*2.2,v:12+rr()*22,ph:rr()*6}));
   SKY.innerHTML=`<defs><radialGradient id="mg"><stop offset="0" stop-color="#fff8dc" stop-opacity=".55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient></defs>${stars}
   <circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="70" fill="url(#mg)"/><circle cx="${SW*.62}" cy="${Math.min(70,SHh*.2)}" r="24" fill="#fff6d8"/><circle cx="${SW*.62+9}" cy="${Math.min(70,SHh*.2)-5}" r="21" fill="#e9e1c4" opacity=".35"/>
-  <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
-  $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t=''}
+  <g id="tow" style="display:none"><path id="rope" stroke="#e9d7b5" stroke-width="2" fill="none"/><text id="towt" fill="#fff" dominant-baseline="central"></text></g><g id="dk"></g><g id="ss"></g><g id="santa" opacity="0"></g><g id="snow"></g>`;
+  $('#santa').innerHTML=`<g id="bn"></g><g transform="scale(-1 1)">${SANTA}</g>`;$('#santa').dataset.t='';egRefresh()}
 /* 雪橇後面拉著活動標題布條（文字用 textContent 放入） */
 function banner(t){const fs=28,bw=Math.max(140,[...t].length*fs+44),R=-196,Lx=R-bw,g=$('#bn');
   g.innerHTML=`<path d="M-152 -2L${R} -10M-152 10L${R} 6" stroke="#e9d7b5" stroke-width="2"/>
@@ -246,7 +281,7 @@ const deer=(x,nose)=>`<g transform="translate(${x} 0)"><g class="gal"><path d="M
 const SANTA=`<path d="M-60 -6L60 4M-60 -6L60 12M-130 -8L-60 -6" stroke="#f3b33d" stroke-width="1.5" fill="none"/>${deer(-130,true)}${deer(-75,false)}${deer(-20,false)}
   <g transform="translate(110 0)"><path d="M-50 22q-6 0-8-6M-50 22h96q16 0 18-14" stroke="#f3b33d" stroke-width="4" fill="none" stroke-linecap="round"/>
   <path d="M-46 -4h70q18 0 22-22l6 2q-2 40-30 40h-58q-12 0-10-20z" fill="#c4122f"/><path d="M-46 -4h70" stroke="#f3b33d" stroke-width="3"/>
-  <ellipse cx="34" cy="-18" rx="20" ry="16" fill="#8a5a35"/><rect x="22" y="-40" width="12" height="10" rx="2" fill="#0f5c45"/><rect x="36" y="-38" width="10" height="9" rx="2" fill="#f3b33d"/>
+  <ellipse cx="34" cy="-18" rx="20" ry="16" fill="#8a5a35"/><g id="sblk" transform="translate(35 -44) scale(-1 1) rotate(-12)"><rect x="-7.5" y="-7.5" width="15" height="15" rx="2.5" fill="#fffaf2" stroke="#d8c7a3"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="12" fill="#c4122f">ㄘ</text></g><rect x="22" y="-40" width="12" height="10" rx="2" fill="#0f5c45"/><rect x="36" y="-38" width="10" height="9" rx="2" fill="#f3b33d"/>
   <circle cx="-14" cy="-14" r="15" fill="#c4122f"/><circle cx="-18" cy="-32" r="10" fill="#f6c9a8"/><path d="M-30 -30q12 22 22 0q-2 12-11 16q-10-2-11-16z" fill="#fff"/>
   <path d="M-28 -36q8-18 22-6l6 14-4 2-5-9z" fill="#c4122f"/><circle cx="2" cy="-26" r="4" fill="#fff"/><rect x="-29" y="-40" width="22" height="6" rx="3" fill="#fff"/><circle cx="-22" cy="-33" r="1.5" fill="#22141a"/>
   <path d="M-30 -14l-22 0" stroke="#c4122f" stroke-width="7" stroke-linecap="round"/><circle cx="-54" cy="-14" r="4" fill="#fff"/></g>`;
@@ -285,7 +320,7 @@ ${[60,300,540,780].map(x=>`<rect x="${x}" y="${BELT+16}" width="10" height="${FL
 <g clip-path="url(#beltClip)" id="stripes">${Array.from({length:33},(_,i)=>`<rect x="${i*30-30}" y="${BELT}" width="12" height="9" fill="#4a3a42"/>`).join('')}</g>
 ${rollers.map(x=>`<g transform="translate(${x} ${BELT+15})"><circle r="6" fill="#8d7f86"/><line class="spk" x1="-5" y1="0" x2="5" y2="0" stroke="#3a2c33" stroke-width="2"/></g>`).join('')}
 <rect x="905" y="${BELT-4}" width="22" height="30" rx="6" fill="#f3b33d"/>
-<g><rect x="1186" y="14" width="14" height="${FLOOR-14}" fill="#5b4a52"/><rect x="1186" y="14" width="4" height="${FLOOR-14}" fill="#fff" opacity=".18"/><rect x="1178" y="${FLOOR-6}" width="30" height="8" rx="2" fill="#3d3036"/><path d="M1186 70L1150 26" stroke="#5b4a52" stroke-width="7"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="16" rx="3" fill="#6b5a62"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="4" fill="#fff" opacity=".2"/>${Array.from({length:9},(_,i)=>`<path d="M${BX-26+i*18} 28l8-12h6l-8 12z" fill="#f3b33d" opacity=".85"/>`).join("")}</g><clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)"></g>
+<g><rect x="1186" y="14" width="14" height="${FLOOR-14}" fill="#5b4a52"/><rect x="1186" y="14" width="4" height="${FLOOR-14}" fill="#fff" opacity=".18"/><rect x="1178" y="${FLOOR-6}" width="30" height="8" rx="2" fill="#3d3036"/><path d="M1186 70L1150 26" stroke="#5b4a52" stroke-width="7"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="16" rx="3" fill="#6b5a62"/><rect x="${BX-34}" y="12" width="${1200-BX+34}" height="4" fill="#fff" opacity=".2"/>${Array.from({length:9},(_,i)=>`<path d="M${BX-26+i*18} 28l8-12h6l-8 12z" fill="#f3b33d" opacity=".85"/>`).join("")}</g><clipPath id="elfClip"><rect x="880" y="-50" width="360" height="${TABLE+60}"/></clipPath><g id="belt"></g><g id="elves" clip-path="url(#elfClip)" pointer-events="none"></g>
 <rect x="940" y="${TABLE}" width="200" height="11" rx="3" fill="#8a5a35"/><rect x="940" y="${TABLE}" width="200" height="3" fill="#fff" opacity=".22"/><rect x="944" y="${TABLE+11}" width="192" height="10" fill="#6b4428"/>
 <rect x="950" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/><rect x="1120" y="${TABLE+21}" width="9" height="${FLOOR-TABLE-19}" fill="#5a381f"/>
 <clipPath id="inClip"><rect x="1130" y="${IN}" width="100" height="7"/></clipPath>
@@ -293,8 +328,8 @@ ${[1158,1200].map(x=>`<rect x="${x}" y="${IN+10}" width="8" height="${FLOOR-IN-8
 <rect x="1128" y="${IN}" width="100" height="16" rx="8" fill="#3a2c33"/><rect x="1128" y="${IN}" width="100" height="7" fill="#22181d"/>
 <g clip-path="url(#inClip)"><g id="istr">${Array.from({length:6},(_,i)=>`<rect x="${1124+i*20}" y="${IN}" width="8" height="7" fill="#4a3a42"/>`).join('')}</g></g>
 <rect x="1124" y="${IN-3}" width="10" height="22" rx="4" fill="#f3b33d"/>
-<g id="tbox"></g><g id="fly"></g><g id="arms" clip-path="url(#elfClip)"></g><g id="roll" clip-path="url(#elfClip)"></g><g id="carry"></g><g id="arm"></g>`;
-const L={};for(const k of ['belt','elves','tbox','fly','arms','roll','carry','arm','stripes','istr'])L[k]=SH.querySelector('#'+k);const spk=[...SH.querySelectorAll('.spk')];
+<g id="tbox" pointer-events="none"></g><g id="fly" pointer-events="none"></g><g id="arms" clip-path="url(#elfClip)" pointer-events="none"></g><g id="roll" clip-path="url(#elfClip)" pointer-events="none"></g><g id="carry"></g><g id="arm" pointer-events="none"></g><g id="hit"></g>`;
+const L={};for(const k of ['belt','elves','tbox','fly','arms','roll','carry','arm','stripes','istr','hit'])L[k]=SH.querySelector('#'+k);const spk=[...SH.querySelectorAll('.spk')];
 
 /* 輸送帶上的禮物 */
 const belt=[];
@@ -360,11 +395,13 @@ function frame(now,dt){const tc=now%CYC;
   L.tbox.innerHTML=tS?`<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(1 ${sq})">${box(tS,st)}</g>`:'';
   L.fly.innerHTML=fly;
   /* 後面的小精靈：手放在箱子後緣時，手臂畫在箱子後面，不會穿過箱子 */
-  const cArms=elfArms(c0[0],c0[1],'#1f7a4d',hC);
+  const hid=duck>8,cArms=hid?'':elfArms(c0[0],c0[1],'#1f7a4d',hC);
   L.elves.innerHTML=`<rect x="${BX-24}" y="${TABLE-40}" width="48" height="7" rx="2" fill="#8a5a35"/><path d="M${BX-18} ${TABLE-33}L${BX-22} ${TABLE}M${BX+18} ${TABLE-33}L${BX+22} ${TABLE}" stroke="#6b4428" stroke-width="5"/>`
-    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+(cBehind?cArms:'')+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3)+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
-  L.arms.innerHTML=elfArms(a0[0],a0[1],'#1f7a4d',hA)+elfArms(b0[0],b0[1],'#c4122f',hB);
-  L.roll.innerHTML=roll+(cBehind?'':cArms);
+    +elfBody(c0[0],c0[1],'#1f7a4d','#c4122f',0)+(cBehind?cArms:'')+elfBody(a0[0],a0[1],'#1f7a4d','#c4122f',3,!egHas(2))+elfBody(b0[0],b0[1],'#c4122f','#1f7a4d',-3);
+  /* 躲起來（蹲到桌子後面）時不畫左邊和後面小精靈的手；拉包裝紙時後面小精靈的手臂畫在紙捲底下 */
+  L.arms.innerHTML=(hid?'':elfArms(a0[0],a0[1],'#1f7a4d',hA))+elfArms(b0[0],b0[1],'#c4122f',hB);
+  L.roll.innerHTML=(cBehind?'':cArms)+roll;
+  L.hit.innerHTML=(!egHas(2)&&!hid)?`<circle data-egg="2" cx="${a0[0]+3}" cy="${a0[1]-40}" r="10" fill="#000" fill-opacity="0"/>`:'';
   L.carry.innerHTML=holding?(()=>{const {d}=geo(cS);return`<g transform="translate(${(G[0]-cS.w/2).toFixed(1)} ${(G[1]+cS.h+d+30).toFixed(1)})">${box(cS,DONE)}</g>`})():'';
   arm(G,holding?cS:(tS||cS),!holding);
   for(const b of belt){b.x-=SPEED*dt;b.g.setAttribute('transform',`translate(${b.x.toFixed(1)} ${BELT})`)}
@@ -372,26 +409,96 @@ function frame(now,dt){const tc=now%CYC;
   L.stripes.setAttribute('transform',`translate(${(-(now*SPEED%30)).toFixed(1)} 0)`);
   const ang=(-(now*SPEED/6)*180/Math.PI)%360;spk.forEach(s=>s.setAttribute('transform',`rotate(${ang.toFixed(1)})`));
   /* 夜空：飄雪 + 聖誕老人在月亮高度從左飛到右。第一趟把標題「拉出來」，之後每 26 秒拉著標題布條飛過 */
+  sky2(now);
   const sn=$('#snow');if(sn){sn.innerHTML=snow.map(f=>{f.y+=f.v*dt;if(f.y>SHh+4){f.y=-4;f.x=Math.random()*SW}const x=f.x+Math.sin(now+f.ph)*8;return`<circle cx="${x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${f.r}" fill="#fff" opacity=".85"/>`}).join('')}
   const sa=$('#santa');if(sa){const fl=now-.6,idx=Math.floor(fl/26),ss=fl-idx*26,sc=SW<600?.42:.6;
-    const tt=(H1.textContent||'').trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
+    const tt=plain(H1).trim().slice(0,30);if(sa.dataset.t!==tt){sa.dataset.t=tt;banner(tt)}
     const first=idx===0,bwp=160*sc,bn=$('#bn');if(bn)bn.style.display='none';
     if(fl>=0&&ss<9){const k=ss/9,sx=-220+k*(SW+440+bwp),sy=MY+Math.sin(now*3)*3;sa.setAttribute('opacity','1');sa.setAttribute('transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${sc}) rotate(${(Math.sin(now*1.5)*2).toFixed(1)})`);
       sa.querySelectorAll('.gal').forEach((g,i)=>g.setAttribute('transform',`rotate(${(Math.sin(now*14+i)*12).toFixed(1)})`));
-      if(first&&!S0.done){const tw=$('#tow'),tt2=$('#towt'),rg=document.createRange();rg.selectNodeContents(H1);const r=rg.getBoundingClientRect(),kr=SKY.getBoundingClientRect(),cs=getComputedStyle(H1);
-        const tx0=r.left-kr.left,ty=r.top-kr.top+r.height/2,rear=sx-150*sc,x=Math.min(tx0,rear-36-r.width);
-        tt2.textContent=H1.textContent;tt2.style.font=cs.font;tt2.style.letterSpacing=cs.letterSpacing;tt2.setAttribute('x',x.toFixed(1));tt2.setAttribute('y',ty.toFixed(1));
-        const ex=x+r.width+4;$('#rope').setAttribute('d',`M${rear.toFixed(1)} ${sy.toFixed(1)}Q${((rear+ex)/2).toFixed(1)} ${((sy+ty)/2+14).toFixed(1)} ${ex.toFixed(1)} ${ty.toFixed(1)}`);tw.style.display='';
-        if(x>=tx0){S0.done=true;tw.style.display='none';H1.style.opacity=''}}}
-    else{sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity=''}}}
+      EGPOS.santa=egHas(0)?null:[sx-145*sc,sy-44*sc];
+      if(first&&!S0.done){const tw=$('#tow');
+        /* 拉著真正的標題（含注音字卡）：先量好標題原本的位置，再用 transform 從左邊拖進來 */
+        if(!S0.b){H1.style.transform='';const rg=document.createRange();rg.selectNodeContents(H1);const r=rg.getBoundingClientRect(),kr=SKY.getBoundingClientRect();S0.b={tx0:r.left-kr.left,ty:r.top-kr.top+r.height/2,w:r.width}}
+        const {tx0,ty,w}=S0.b,rear=sx-150*sc,x=Math.min(tx0,rear-36-w);
+        H1.style.transform=`translateX(${(x-tx0).toFixed(1)}px)`;H1.style.opacity='';$('#towt').textContent='';
+        const ex=x+w+4;$('#rope').setAttribute('d',`M${rear.toFixed(1)} ${sy.toFixed(1)}Q${((rear+ex)/2).toFixed(1)} ${((sy+ty)/2+14).toFixed(1)} ${ex.toFixed(1)} ${ty.toFixed(1)}`);tw.style.display='';
+        if(x>=tx0){S0.done=true;tw.style.display='none';H1.style.transform=''}}}
+    else{EGPOS.santa=null;sa.setAttribute('opacity','0');if(fl>=9&&!S0.done){S0.done=true;$('#tow').style.display='none';H1.style.opacity='';H1.style.transform=''}}}
 }
+/* ㄉ 星座：一顆星默默地閃，點了常亮、換下一顆閃；七顆全亮連成 ㄉ */
+const DKP=[[0,0],[1,0],[.95,.5],[.8,1],[.58,.88],[.5,.04],[.1,.86]],DKL=[[0,1],[1,2],[2,3],[3,4],[5,6]];
+function dkXY(i){const w=Math.min(58,SW*.12),x0=SW*.62-48-w*1.4,y0=Math.max(10,MY-58);return[x0+DKP[i][0]*w,y0+DKP[i][1]*w*.95]}
+function sky2(now){const g=$('#dk');if(!g)return;const n=egHas(3)?7:Math.min(EGS.dk,7);let o='';
+  for(const [a,b] of DKL)if(b<n){const A=dkXY(a),B=dkXY(b);o+=`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#fff6d8" stroke-opacity="${n>=7?.55:.28}" stroke-width="1"/>`}
+  for(let i=0;i<n;i++){const [x,y]=dkXY(i);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fff6d8" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="#fff"/>`}
+  if(n<7){const [x,y]=dkXY(n);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#fff" opacity="${(.18+.82*Math.max(0,Math.sin(now*3.4))**3).toFixed(2)}"/>`;EGPOS.dk=[x,y]}else EGPOS.dk=null;
+  g.innerHTML=o;
+  /* ˋ 流星：30 秒後第一顆，之後每 90 秒一顆，從左上劃到右下 */
+  const ss=$('#ss'),T0=30,PER=90,DUR=1.9,c=Math.floor((now-T0)/PER),ph=now-T0-c*PER;
+  if(now>=T0&&ph<DUR){const k=ph/DUR,x0=SW*(.12+((c*37)%40)/100),y0=8,vx=Math.min(260,SW*.5),vy=vx*.58,hx=x0+vx*k,hy=y0+vy*k,L=70,ux=vx/Math.hypot(vx,vy),uy=vy/Math.hypot(vx,vy);
+    let t='';for(let j=0;j<5;j++){const a=j/5,b=(j+1)/5;t+=`<line x1="${(hx-ux*L*b).toFixed(1)}" y1="${(hy-uy*L*b).toFixed(1)}" x2="${(hx-ux*L*a).toFixed(1)}" y2="${(hy-uy*L*a).toFixed(1)}" stroke="#fff" stroke-width="${2-j*.3}" stroke-opacity="${(.9-j*.18).toFixed(2)}" stroke-linecap="round"/>`}
+    ss.innerHTML=t+`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#fff6d8" opacity=".35"/><circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.3" fill="#fff"/>`;EGPOS.star=egHas(5)?null:[hx,hy]}
+  else{ss.innerHTML='';EGPOS.star=null}}
+function plain(el){const c=el.cloneNode(true);c.querySelectorAll('rt').forEach(x=>x.remove());return c.textContent||''}
 function lerp(a,b,k){k=ease(k);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
 const S0={done:false};if(!calm)H1.style.opacity="0";sizeSky();const ro=new ResizeObserver(()=>{if(Math.abs(SKY.clientWidth-SW)>2||Math.abs(SKY.clientHeight-SHh)>2)sizeSky()});ro.observe(SKY);
+egRefresh=()=>{const sb=$('#sblk');if(sb)sb.style.display=egHas(0)?'none':'';
+  if(egHas(1)){for(const b of belt)if(b.s.egg){b.s.egg=0;b.s.lab='ㄍ';b.g.innerHTML=box(b.s,DONE)}for(const x of [tS,cS])if(x&&x.egg){x.egg=0;x.lab='ㄍ'}}};egRefresh();
+SH.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-egg],.pane');if(!t)return;
+  if(t.classList.contains('pane'))egPlace(+t.dataset.i,t);else egCollect(+t.dataset.egg,e.clientX,e.clientY)});
+document.addEventListener('pointerdown',e=>{const kr=SKY.getBoundingClientRect(),x=e.clientX-kr.left,y=e.clientY-kr.top;if(y<0||y>kr.height)return;
+  const near=(p,rad)=>p&&Math.hypot(p[0]-x,p[1]-y)<rad;
+  if(near(EGPOS.santa,18))egCollect(0,e.clientX,e.clientY);
+  else if(near(EGPOS.star,34))egCollect(5,e.clientX,e.clientY);
+  else if(near(EGPOS.dk,18)&&!egHas(3)){EGS.dk++;egSave();if(EGS.dk>=7){const a=dkXY(0),b=dkXY(3);setTimeout(()=>egCollect(3,kr.left+(a[0]+b[0])/2,kr.top+(a[1]+b[1])/2),900)}}},true);
 if(calm){frame(3,0);return}
 let last=null,acc=0;
 function tick(ts){if(last==null)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;acc+=dt;frame(acc,dt);requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 })();
+
+/* ---- 彩蛋：ㄢ（標題「交換」的注音）、收集、放進窗戶、完成 ---- */
+function zyBrand(el){if(!el)return;const c=(t,r)=>`<i class="zcard" style="--r:${r}deg">${t}</i>`,an=(egHas(4)||EGS.anX!=null)?'<i class="zcard an-gap">ㄢ</i>':'<i class="zcard an" data-egg="4">ㄢ</i>';
+  el.innerHTML=`注音<span class="zk" aria-label="交"><span class="zc">${c('ㄐ',-5)}${c('ㄧ',3)}${c('ㄠ',-2)}</span></span><span class="zk" aria-label="換"><span class="zc">${c('ㄏ',4)}${c('ㄨ',-3)}${an}</span><span class="zt">ˋ</span></span>禮物`}
+zyBrand(document.querySelector('.brand'));
+document.addEventListener('click',e=>{if(e.target.closest('.an,.an-gap'))e.preventDefault()},true);
+document.addEventListener('pointerdown',e=>{const a=e.target.closest('.an');if(!a||a.classList.contains('fall'))return;e.preventDefault();a.dataset.n=(+a.dataset.n||0)+1;
+  if(a.dataset.n>=3){const r=a.getBoundingClientRect(),pt=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform($('#shelf').getScreenCTM().inverse());
+    document.querySelectorAll('.an').forEach(x=>x.outerHTML='<i class="zcard an-gap">ㄢ</i>');EGS.anX=Math.round(Math.min(1180,Math.max(20,pt.x)));egSave();anGround(EGS.anX,pt.y,true)}
+  else{const b='translate(.08em,.02em)';a.animate([{transform:`rotate(16deg) ${b}`},{transform:`rotate(34deg) ${b}`},{transform:`rotate(4deg) ${b}`},{transform:`rotate(26deg) ${b}`},{transform:`rotate(16deg) ${b}`}],{duration:520,easing:'ease-out'})}});
+/* ㄢ 字卡掉進畫面裡，落在雪地上，要再去撿 */
+function anGround(x,y0,anim){const sh=$('#shelf');let g=sh.querySelector('#anTile');
+  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='anTile';g.setAttribute('data-egg','4');g.innerHTML='<rect x="-12" y="-12" width="24" height="24" rx="3" fill="#fffaf2" stroke="#d8c7a3"/><text y="1" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="17" fill="#c4122f">ㄢ</text>';sh.appendChild(g)}
+  const Y=238,R=-14;if(!anim){g.setAttribute('transform',`translate(${x} ${Y}) rotate(${R})`);return}
+  const t0=performance.now(),D=1000;(function st(n){const k=Math.min(1,(n-t0)/D),y=k<.8?y0+(Y-y0)*(k/.8)**2:Y-Math.sin((k-.8)/.2*Math.PI)*7,rot=16+(R+360-16)*Math.min(1,k/.8);
+    g.setAttribute('transform',`translate(${(x-8*(1-k)).toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);if(k<1)requestAnimationFrame(st)})(t0)}
+let egSel=null;
+function egCollect(i,cx,cy){if(egHas(i)||EGS.done)return;if(i===4){const t=$('#anTile');if(t)t.remove()}EGS.got.push(i);egSave();egRefresh();egMitten();
+  const f=document.createElement('div');f.className='etile fly';f.textContent=EGG_CH[i];f.style.left=cx+'px';f.style.top=cy+'px';document.body.appendChild(f);
+  const m=$('#mit').getBoundingClientRect();f.animate([{transform:'scale(.3)'},{transform:'scale(1.25)'}],{duration:260,fill:'forwards'});
+  setTimeout(()=>{f.style.transform=`translate(${m.left+29-cx}px,${m.top+29-cy}px) scale(.5)`;f.style.opacity='.3'},300);
+  setTimeout(()=>{f.remove();const b=$('#mit');b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),400)},1080)}
+function egMitten(){const b=$('#mit');b.hidden=EGS.done||EGS.got.length===0;b.querySelector('b').textContent=EGS.got.length;if(b.hidden)$('#tray').hidden=true;egTray()}
+function egTray(){const t=$('#tray');t.innerHTML=EGS.got.slice().sort((a,b)=>a-b).map(i=>`<button class="etile${egSel===i?' sel':''}" data-i="${i}">${EGG_CH[i]}</button>`).join('')}
+$('#mit').onclick=()=>{const t=$('#tray');t.hidden=!t.hidden;if(t.hidden)egSel=null;egTray()};
+$('#tray').onclick=e=>{const b=e.target.closest('.etile');if(!b)return;const i=+b.dataset.i;egSel=egSel===i?null:i;egTray()};
+function egPlace(i,pane){if(EGS.done){egDialog();return}if(egSel==null)return;
+  if(egSel!==i){pane.classList.remove('nope');void pane.getBBox();pane.classList.add('nope');const s=$('#tray .sel');if(s){s.classList.add('shake');setTimeout(()=>s.classList.remove('shake'),400)}return}
+  EGS.got=EGS.got.filter(x=>x!==i);EGS.put.push(i);egSel=null;egSave();egPut();egMitten();
+  if(EGS.put.length===6){EGS.done=true;egSave();egMitten();document.querySelector('#eggHouse').classList.add('won');setTimeout(egDialog,1400)}}
+function egPut(){const sh=$('#shelf');for(const i of EGS.put){const p=sh.querySelector(`.pane[data-i="${i}"]`);if(!p||p.dataset.put)continue;p.dataset.put=1;
+  const x=+p.getAttribute('x'),y=+p.getAttribute('y'),w=+p.getAttribute('width'),h=+p.getAttribute('height'),g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('pointer-events','none');g.innerHTML=`<rect x="${x+.6}" y="${y+.6}" width="${w-1.2}" height="${h-1.2}" rx="1.5" fill="#fffaf2"/><text x="${x+w/2}" y="${y+h/2+.5}" text-anchor="middle" dominant-baseline="central" font-family="LXGW WenKai TC,Noto Sans TC" font-weight="700" font-size="${(Math.min(w,h)*.8).toFixed(1)}" fill="#c4122f"></text>`;
+  g.querySelector('text').textContent=EGG_CH[i];p.parentNode.appendChild(g);g.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:300})}}
+function egDialog(){const d=$('#egd');d.hidden=false;d.querySelectorAll('.conf').forEach(x=>x.remove());
+  const C=['#c4122f','#f3b33d','#0f5c45','#1d6fa8','#fff','#f7d2d8'];for(let k=0;k<60;k++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=C[k%C.length];c.style.animationDuration=(2.2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.8)+'s';d.appendChild(c)}
+  const done=EGS.rank>0;$('#egn').hidden=done;$('#egs').hidden=done;$('#egr').textContent=done?`你是第 ${EGS.rank} 位找到彩蛋的人！`:''}
+$('#egx').onclick=()=>{$('#egd').hidden=true};
+$('#egs').onclick=async()=>{const n=$('#egn').value.trim();if(!n){$('#egn').focus();return}$('#egs').disabled=true;
+  try{const r=await rpc('egg_found',{p_nick:n,p_code:EGS.put.map(i=>EGG_CH[i]).sort((a,b)=>EGG_CH.indexOf(a)-EGG_CH.indexOf(b)).join('')});EGS.rank=r.rank;egSave();egDialog()}catch(e){toast(e.message)}finally{$('#egs').disabled=false}};
+if(EGS.anX!=null&&!egHas(4))anGround(EGS.anX,0,false);
+egPut();egMitten();if(EGS.done)document.querySelector('#eggHouse').classList.add('won');
 
 /* ---- 狀態 ---- */
 const P=new URLSearchParams(location.search);
@@ -510,7 +617,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
   $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.wished?'已許願':'未許願'}${x.drawn?'・已抽':''}</small></span><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></li>`).join('')||'<li>還沒有人</li>'}
 
 /* ---- 首頁：建立活動 ---- */
-function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';$('#title').textContent='注音交換禮物';$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
+function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';zyBrand($('#title'));$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
   $('#main').innerHTML=`<div class="card"><h2>開一場交換禮物</h2><p class="sub">建立後會拿到一個邀請連結，丟到群組裡，朋友打開就能加入，不用註冊。</p>
     <form id="fNew"><label for="nt">活動名稱</label><input id="nt" maxlength="30" value="聖誕交換禮物"><div class="row"><button class="btn big">建立活動</button></div></form>
     <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
