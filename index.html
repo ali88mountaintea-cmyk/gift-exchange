@@ -191,7 +191,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const INI='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'.split('');
 const FIN='ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
 const ERR={NO_EVENT:'找不到這個活動，請確認連結',LOCKED:'已經開始抽籤，願望不能再改了',NEED_3:'至少要 3 個人許願才能抽籤',BAD_ADMIN:'主辦人代碼不對',
-  NOT_IN_DRAW:'你的願望沒有排進這次抽籤，請找主辦人重新洗牌',NOT_YET:'還沒開始抽籤',BAD_INI:'注音格式不對',NO_NICK:'請輸入暱稱',FULL:'人數已滿',NOT_DRAWN:'還沒抽籤',NOT_REVEAL:'還沒開始開箱',NOT_PLAYING:'你選了這次不玩，要先改成要玩才能許願',NO_PLAY:'請先選要不要玩交換禮物',BAD_BUDGET:'金額請填 0 到 100000 之間',NOT_OPEN:'要先公布這份的答案，才能抽下一份',NO_CUR:'現在沒有正在猜的禮物',ALREADY_OPEN:'答案已經公布了，來不及猜囉',NO_GUESS_OWN:'這份跟你有關，不能猜'};
+  NOT_IN_DRAW:'你的願望沒有排進這次抽籤，請找主辦人重新洗牌',NOT_YET:'還沒開始抽籤',BAD_INI:'注音格式不對',NO_NICK:'請輸入暱稱',FULL:'人數已滿',NOT_DRAWN:'還沒抽籤',NOT_REVEAL:'還沒開始開箱',NOT_PLAYING:'你選了這次不玩，要先改成要玩才能許願',NO_PLAY:'請先選要不要玩交換禮物',BAD_BUDGET:'金額請填 0 到 100000 之間',NOT_OPEN:'要先公布這份的答案，才能抽下一份',NO_CUR:'現在沒有正在猜的禮物',ALREADY_OPEN:'答案已經公布了，來不及猜囉',NO_GUESS_OWN:'這份跟你有關，不能猜',FOOD_LONG:'想吃的東西最多 40 字'};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
   const j=await r.json().catch(()=>null);if(!r.ok){const m=(j&&j.message)||'NETWORK';const e=new Error(ERR[m]||'連線失敗，請再試一次');e.code=m;throw e}return j}
@@ -552,7 +552,7 @@ const P=new URLSearchParams(location.search);
 const EID=(P.get('e')||'').replace(/[^0-9a-f]/g,'').slice(0,10);
 if(EID){const m=P.get('me'),a=P.get('admin');if(m)store.set('gx:'+EID,m.replace(/[^0-9a-f]/g,''));if(a)store.set('gxa:'+EID,a.replace(/[^0-9A-Za-z]/g,'').toUpperCase());
   if(m||a)history.replaceState(null,'','?e='+EID)}
-const S={st:null,me:null,tok:EID?store.get('gx:'+EID):null,adm:EID?store.get('gxa:'+EID):null,admPeople:[],seq:[],hint:'',editing:false,editProf:false,gseq:[],gno:null,profPlay:null,spin:false,rolling:false,lastNo:undefined,key:'',admBuilt:false};
+const S={st:null,me:null,tok:EID?store.get('gx:'+EID):null,adm:EID?store.get('gxa:'+EID):null,admPeople:[],seq:[],hint:'',editing:false,editProf:false,profFood:null,gseq:[],gno:null,profPlay:null,spin:false,rolling:false,lastNo:undefined,key:'',admBuilt:false};
 const phase=()=>S.st?S.st.event.phase:'wish';
 const base=()=>location.origin+location.pathname;
 const evLink=()=>base()+'?e='+EID;
@@ -570,7 +570,7 @@ function tagHTML(c,cls=''){return `<div class="tagx ${cls}">${c.no?`<span class=
 
 function render(){if(!S.st)return;renderHead();renderSide();renderAdmin();
   const me=S.me,st=S.st,cur=st.cur;
-  const key=JSON.stringify([phase(),!!S.tok,me&&me.wish,me&&me.play,me&&me.budget,S.editProf,S.profPlay,st.avg,S.editing,me&&me.drawn,me&&me.inDraw,me&&me.target,me&&me.isCur,me&&me.isGiver,me&&me.myGuess,S.spin,S.rolling,cur,st.left,st.revealed.length,st.scores]);
+  const key=JSON.stringify([phase(),!!S.tok,me&&me.wish,me&&me.play,me&&me.budget,me&&me.food,S.editProf,S.profPlay,st.avg,S.editing,me&&me.drawn,me&&me.inDraw,me&&me.target,me&&me.isCur,me&&me.isGiver,me&&me.myGuess,S.spin,S.rolling,cur,st.left,st.revealed.length,st.scores]);
   if(key===S.key)return;S.key=key;const el=$('#main');
   if(!S.tok){el.innerHTML=vJoin();bJoin();return}
   if(!me){el.innerHTML='<div class="card"><h2>讀取中…</h2></div>';return}
@@ -594,16 +594,17 @@ function vProf(){const me=S.me,pl=S.profPlay!=null?S.profPlay:me.play;
     <label>這次要玩交換禮物嗎？</label><div class="pick"><button type="button" data-pl="1" class="${pl===true?'on':''}">🎁 要玩</button><button type="button" data-pl="0" class="${pl===false?'on':''}">這次不玩</button></div>
     <div id="pBud" ${pl===true?'':'hidden'}><label for="bud">你覺得禮物預算多少比較好？</label><div class="money"><span>NT$</span><input id="bud" type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="例如 500" value="${me.budget!=null?me.budget:''}"></div>
       <p class="sub" style="font-size:14px;margin-top:6px">每個人填的金額不會公開，最後的預算是所有要玩的人填的<b>平均</b>${S.st.avg!=null?`（目前平均 NT$${S.st.avg}）`:''}。</p></div>
+    <label for="food">跨年當天想吃什麼？（選填）</label><input id="food" maxlength="40" placeholder="例如：火鍋、鹹酥雞、珍奶" value="${esc(S.profFood!=null?S.profFood:(me.food||''))}">
     <div class="row"><button class="btn big" id="bProf">${pl===false?'送出':'下一步：許願'}</button>${me.play!=null?'<button class="ghost" id="bProfX" type="button">取消</button>':''}</div></div>`}
-function bProf(){document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const v=$('#bud')?$('#bud').value:'';S.profPlay=b.dataset.pl==='1';S.key='';render();if($('#bud')&&v)$('#bud').value=v});
-  if($('#bProfX'))$('#bProfX').onclick=()=>{S.editProf=false;S.profPlay=null;S.key='';render()};
+function bProf(){$('#food').oninput=e=>S.profFood=e.target.value;document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const v=$('#bud')?$('#bud').value:'';S.profPlay=b.dataset.pl==='1';S.key='';render();if($('#bud')&&v)$('#bud').value=v});
+  if($('#bProfX'))$('#bProfX').onclick=()=>{S.editProf=false;S.profPlay=null;S.profFood=null;S.key='';render()};
   $('#bProf').onclick=async()=>{const pl=S.profPlay!=null?S.profPlay:S.me.play;if(pl==null)return toast('請先選要不要玩交換禮物');
     let bud=null;if(pl){const v=$('#bud').value.trim();if(v===''){$('#bud').focus();return toast('請填一個你覺得合適的金額')}bud=Math.round(+v);if(!(bud>=0&&bud<=100000))return toast('金額請填 0 到 100000 之間')}
-    const b=$('#bProf');b.disabled=true;try{S.me=await rpc('save_profile',{p_token:S.tok,p_play:pl,p_budget:bud});S.editProf=false;S.profPlay=null;S.key='';toast(pl?'已記下，接著來許願':'已記下，一樣歡迎來跨年！');refresh()}catch(e){b.disabled=false;toast(e.message)}}}
-function vNoPlay(){return `<div class="card"><h2>${esc(S.me.nick)}，你這次不玩交換禮物</h2><p class="sub">一樣歡迎來跨年！抽籤開始前都可以改主意。</p>
+    const b=$('#bProf');b.disabled=true;try{await rpc('save_profile',{p_token:S.tok,p_play:pl,p_budget:bud});S.me=await rpc('save_food',{p_token:S.tok,p_food:$('#food').value});S.editProf=false;S.profPlay=null;S.profFood=null;S.key='';toast(pl?'已記下，接著來許願':'已記下，一樣歡迎來跨年！');refresh()}catch(e){b.disabled=false;toast(e.message)}}}
+function vNoPlay(){return `<div class="card"><h2>${esc(S.me.nick)}，你這次不玩交換禮物</h2><p class="sub">一樣歡迎來跨年！抽籤開始前都可以改主意。</p>${S.me.food?`<p>你想吃：<b>${esc(S.me.food)}</b></p>`:''}
   <div class="row"><button class="ghost" id="bProfE">改成要玩</button></div>${myLink()}</div>`}
 function bNoPlay(){bMyLink();$('#bProfE').onclick=()=>{S.editProf=true;S.profPlay=true;S.key='';render()}}
-function profLine(){const me=S.me;return `<div class="prof"><span>🎁 要玩交換禮物${me.budget!=null?`・你填的預算 NT$${me.budget}`:''}</span><button class="ghost" id="bProfE" type="button">修改</button></div>`}
+function profLine(){const me=S.me;return `<div class="prof"><span>🎁 要玩交換禮物${me.budget!=null?`・你填的預算 NT$${me.budget}`:''}${me.food?`・想吃 ${esc(me.food)}`:''}</span><button class="ghost" id="bProfE" type="button">修改</button></div>`}
 function vWish(){const w=S.me.wish;
   if(w&&!S.editing)return `<div class="card">${profLine()}<h2>${esc(S.me.nick)}，你的願望已送出</h2><p class="sub">抽籤前都可以修改。別人只看得到注音和提示，不知道是誰寫的。</p>
     ${tagHTML(w,'pop')}<div class="row"><button class="ghost" id="bEdit">修改願望</button></div>
@@ -678,6 +679,7 @@ function bReveal(){if(S.rolling)flicker(()=>'No.'+(1+Math.floor(Math.random()*Ma
 function renderSide(){const ps=S.st.people,p=phase(),pp=ps.filter(x=>x.play!==false),n=pp.length,k=p==='wish'?'wished':'drawn',lab=p==='wish'?'已許願':'已抽籤',d=pp.filter(x=>x[k]).length;
   $('#side').innerHTML=`<div class="card"><h3>參加名單（${ps.length}）</h3>${p!=='reveal'?`<div style="font-size:14px;color:var(--mute)">${lab} ${d} / ${n}</div><div class="prog"><i style="width:${n?d/n*100:0}%"></i></div>`:''}
     <ul class="roster">${ps.map(x=>`<li class="${S.me&&x.nick===S.me.nick?'me':''}">${esc(x.nick)}${x.play===false?'<span>不玩交換</span>':p!=='reveal'?`<span class="${x[k]?'ok':''}">${x[k]?lab:'還沒'}</span>`:''}</li>`).join('')||'<li>還沒有人加入</li>'}</ul>
+    ${ps.some(x=>x.food)?`<h3 style="margin-top:16px">🍲 大家想吃</h3><ul class="roster">${ps.filter(x=>x.food).map(x=>`<li>${esc(x.nick)}<span>${esc(x.food)}</span></li>`).join('')}</ul>`:''}
     <div class="note" style="font-size:14px">邀請朋友：<div class="linkbox"><input readonly id="evL" value="${esc(evLink())}"><button class="ghost" id="bEvL">複製</button></div></div></div>`;
   $('#bEvL').onclick=()=>copy(evLink())}
 
