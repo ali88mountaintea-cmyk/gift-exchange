@@ -101,7 +101,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;p
 .claim{margin-top:20px;font:700 24px/1.3 "LXGW WenKai TC","Noto Sans TC";color:var(--red)}
 .done-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--soft)}
-.mini .mi{font:700 22px/1.3 "LXGW WenKai TC","Noto Sans TC";letter-spacing:.08em}
+.mini .mi{word-break:break-all;font:700 22px/1.3 "LXGW WenKai TC","Noto Sans TC";letter-spacing:.08em}
 .mini .who{color:var(--red);font-weight:700}
 .linkbox{display:flex;gap:8px;margin-top:6px}
 .linkbox input{font-size:14px}
@@ -616,11 +616,11 @@ function vWish(){const w=S.me.wish;
     <div class="row" style="margin-top:10px"><button class="ghost" id="bBack" type="button">刪一個</button><button class="ghost" id="bClr" type="button">清空</button></div>
     <label for="hint">提示（最多 60 字）</label><textarea id="hint" maxlength="60" placeholder="例如：冬天上班用，保溫要好，顏色素一點"></textarea>
     <div class="row"><button class="btn big" id="bSave">送出願望</button>${w?'<button class="ghost" id="bCancel">取消</button>':''}</div></div>`}
-function drawSeq(){const s=$('#seq');if(s)s.innerHTML=S.seq.length?glyphs(S.seq):'<span class="ph">點下面的注音，最多 8 個</span>'}
+function drawSeq(){const s=$('#seq');if(s)s.innerHTML=S.seq.length?glyphs(S.seq):'<span class="ph">點下面的注音，一個字一個</span>'}
 function bWish(){bMyLink();if($('#bProfE'))$('#bProfE').onclick=()=>{S.editProf=true;S.profPlay=null;S.key='';render()};
   if($('#bEdit')){$('#bEdit').onclick=()=>{S.seq=[...S.me.wish.ini];S.hint=S.me.wish.hint||'';S.editing=true;S.key='';render()};return}
   drawSeq();$('#hint').value=S.hint;$('#hint').oninput=e=>S.hint=e.target.value;
-  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(S.seq.length<8){S.seq.push(b.dataset.k);drawSeq()}});
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.seq.push(b.dataset.k);drawSeq()});
   $('#bBack').onclick=()=>{S.seq.pop();drawSeq()};$('#bClr').onclick=()=>{S.seq=[];drawSeq()};
   if($('#bCancel'))$('#bCancel').onclick=()=>{S.editing=false;S.key='';render()};
   $('#bSave').onclick=async()=>{if(!S.seq.length)return toast('至少輸入一個注音');const b=$('#bSave');b.disabled=true;b.textContent='送出中…';
