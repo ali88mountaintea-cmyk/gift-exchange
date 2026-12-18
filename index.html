@@ -567,7 +567,14 @@ function egBoardCard(){if(!EGB)return'';const md=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ',
 $('#scd').addEventListener('click',()=>{$('#scd').hidden=true});
 egBoardLoad();
 /* 每次打開網頁（同一個分頁只跳一次），還沒解開的人會看到神秘提示 */
-try{if(!EGS.done&&!sessionStorage.getItem('gx:sc')){sessionStorage.setItem('gx:sc','1');setTimeout(()=>{if(!$('#egd').hidden)return;const d=$('#scd'),w=$('#whis');if(!w.dataset.s){w.dataset.s=1;let k=0;w.innerHTML=w.innerHTML.split('<br>').map(l=>[...l].map(c=>`<span style="animation-delay:${(k++*.12).toFixed(2)}s">${c}</span>`).join('')).join('<br>')}d.hidden=false;setTimeout(()=>{d.classList.add('out');setTimeout(()=>{d.hidden=true;d.classList.remove('out')},1500)},5500)},1200)}}catch(e){}
+const SC_L=[['有些東西，','不在它該在的地方……'],['它，','似乎不想被讀出來……']];
+function scWrite(lines){let k=0;$('#whis').innerHTML=lines.map(l=>[...l].map(c=>`<span style="animation-delay:${(k++*.12).toFixed(2)}s">${c}</span>`).join('')).join('<br>');return k*.12+.9}
+function scPlay(){const d=$('#scd'),w=$('#whis');let t=scWrite(SC_L[0]);d.hidden=false;w.style.transition='opacity 1s';w.style.opacity=1;
+  const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+  at((t+2)*1000,()=>{w.style.opacity=0});
+  at((t+3.2)*1000,()=>{const t2=scWrite(SC_L[1]);w.style.opacity=1;at((t2+2.5)*1000,()=>{d.classList.add('out');at(1500,()=>{d.hidden=true;d.classList.remove('out')})})});
+  d.addEventListener('click',()=>T.forEach(clearTimeout),{once:true})}
+try{if(!EGS.done&&!sessionStorage.getItem('gx:sc2')){sessionStorage.setItem('gx:sc2','1');setTimeout(()=>{if($('#egd').hidden)scPlay()},1200)}}catch(e){}
 
 /* ---- 狀態 ---- */
 const P=new URLSearchParams(location.search);
