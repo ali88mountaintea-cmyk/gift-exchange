@@ -161,7 +161,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 .conf{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:conf linear forwards}@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
 /* 秘密提示視窗、解密者排行榜 */
 .scd .egcard h2{font-size:25px}
-.scd{background:radial-gradient(circle at 50% 45%,rgba(10,21,48,.72),rgba(4,8,20,.94));cursor:pointer;animation:scIn 1.2s ease-out}@keyframes scIn{from{opacity:0}}.scd.out{opacity:0;transition:opacity 1.5s}.whis span{opacity:0;animation:wIn .9s ease-out forwards}@keyframes wIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}.whis{margin:0;color:#e9dcc0;font:400 20px/1.9 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px rgba(0,0,0,.6)}
+.scd{background:rgba(5,10,26,.9);cursor:pointer;animation:scIn 1.2s ease-out}@keyframes scIn{from{opacity:0}}.scd.out{opacity:0;transition:opacity 1.5s}.whis span{opacity:0;animation:wIn .9s ease-out forwards}@keyframes wIn{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}.whis{margin:0;color:#e9dcc0;font:400 20px/1.9 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.12em;text-align:center;text-shadow:0 0 12px rgba(0,0,0,.6)}
 .scd .q{font-size:40px;line-height:1;animation:qbob 1.6s ease-in-out infinite alternate}@keyframes qbob{to{transform:translateY(-5px) rotate(6deg)}}
 .ebc{margin-bottom:16px;background:radial-gradient(120% 90% at 80% 0%,#1f2c5a,#0a1530 70%);border-color:#2a3866;color:#e9dcc0;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}.ebc h3{color:#f3d58a;letter-spacing:.14em;text-align:center;font-family:"LXGW WenKai TC","Noto Sans TC",serif;text-shadow:0 0 10px rgba(243,213,138,.45)}.ebc .ebd li{background:rgba(255,255,255,.05);border:1px solid rgba(243,213,138,.15)}.ebc .rk{color:#f3d58a;font-family:serif}.ebc .dt{color:#8f9bc0}
 .ebd{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.ebd li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:15px}
@@ -568,13 +568,11 @@ $('#scd').addEventListener('click',()=>{$('#scd').hidden=true});
 egBoardLoad();
 /* 每次打開網頁（同一個分頁只跳一次），還沒解開的人會看到神秘提示 */
 const SC_L=[['有些東西，','不在它該在的地方……'],['它，','似乎不想被讀出來……']];
-function scWrite(lines){let k=0;$('#whis').innerHTML=lines.map(l=>[...l].map(c=>`<span style="animation-delay:${(k++*.12).toFixed(2)}s">${c}</span>`).join('')).join('<br>');return k*.12+.9}
-function scPlay(){const d=$('#scd'),w=$('#whis');let t=scWrite(SC_L[0]);d.hidden=false;w.style.transition='opacity 1s';w.style.opacity=1;
-  const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
-  at((t+2)*1000,()=>{w.style.opacity=0});
-  at((t+3.2)*1000,()=>{const t2=scWrite(SC_L[1]);w.style.opacity=1;at((t2+2.5)*1000,()=>{d.classList.add('out');at(1500,()=>{d.hidden=true;d.classList.remove('out')})})});
+function scWrite(){let t=0;$('#whis').innerHTML=SC_L.map((g,gi)=>{if(gi)t+=.5;return g.map(l=>[...l].map(c=>{const h=`<span style="animation-delay:${t.toFixed(2)}s">${c}</span>`;t+=.09;return h}).join('')).join('<br>')}).join('<br><br>');return t+.9}
+function scPlay(){const d=$('#scd'),t=scWrite(),T=[];d.hidden=false;
+  T.push(setTimeout(()=>{d.classList.add('out');T.push(setTimeout(()=>{d.hidden=true;d.classList.remove('out')},1500))},(t+2.5)*1000));
   d.addEventListener('click',()=>T.forEach(clearTimeout),{once:true})}
-try{if(!EGS.done&&!sessionStorage.getItem('gx:sc2')){sessionStorage.setItem('gx:sc2','1');setTimeout(()=>{if($('#egd').hidden)scPlay()},1200)}}catch(e){}
+try{if(!EGS.done&&!sessionStorage.getItem('gx:sc3')){sessionStorage.setItem('gx:sc3','1');setTimeout(()=>{if($('#egd').hidden)scPlay()},1200)}}catch(e){}
 
 /* ---- 狀態 ---- */
 const P=new URLSearchParams(location.search);
