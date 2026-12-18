@@ -167,7 +167,7 @@ footer{color:var(--mute);font-size:13px;padding-bottom:40px}
 .ebc{margin-bottom:16px;background:radial-gradient(120% 90% at 80% 0%,#1f2c5a,#0a1530 70%);border-color:#2a3866;color:#e9dcc0;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}.ebc h3{color:#f3d58a;letter-spacing:.14em;text-align:center;font-family:"LXGW WenKai TC","Noto Sans TC",serif;text-shadow:0 0 10px rgba(243,213,138,.45)}.ebc .ebd li{background:rgba(255,255,255,.05);border:1px solid rgba(243,213,138,.15)}.ebc .rk{color:#f3d58a;font-family:serif}.ebc .dt{color:#8f9bc0}
 .ebd{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.ebd li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:15px}
 .ebd .rk{flex:none;width:26px;text-align:center;font-weight:700}.ebd .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ebd .dt{flex:none;font-size:13px;color:var(--mute)}
-#ebM{display:none}@media(max-width:860px){#ebM{display:block;margin-top:16px}.ebS{display:none}}
+#ebM{margin-top:20px}#ebM .ebc{margin:0}@media(min-width:861px){#ebM .ebc{display:flex;align-items:center;gap:24px;padding:16px 28px}#ebM .ebc h3{margin:0;flex:none}#ebM .ebd{margin:0;flex:1;display:flex;flex-wrap:wrap;gap:8px}#ebM .ebd li{flex:0 1 240px}}
 .ebx{font-size:14px;color:var(--mute);margin:4px 0 0}
 /* 夜空風：深藍 + 金 */
 html,body{background:#091330}
@@ -186,8 +186,8 @@ h2,.evt{color:var(--gold);text-shadow:0 0 12px rgba(243,213,138,.25)}
   <svg class="shelf" id="shelf" viewBox="0 0 1200 230" aria-hidden="true"></svg>
 </header>
 
-<div class="wrap infobar" id="infobar" hidden><div><h2 class="evt" id="evt"></h2><p class="meta" id="meta"></p></div><ol class="steps" id="steps"></ol></div>
 <div class="wrap" id="ebM"></div>
+<div class="wrap infobar" id="infobar" hidden><div><h2 class="evt" id="evt"></h2><p class="meta" id="meta"></p></div><ol class="steps" id="steps"></ol></div>
 <main class="wrap">
   <section id="main"><div class="card"><h2>載入中…</h2><p class="sub">正在打開活動</p></div></section>
   <aside id="side"></aside>
@@ -711,7 +711,7 @@ function bReveal(){if(S.rolling)flicker(()=>'No.'+(1+Math.floor(Math.random()*Ma
     try{S.me=await rpc('submit_guess',{p_token:S.tok,p_ini:S.gseq});toast('答案已送出');S.key='';await refresh()}catch(e){toast(e.message);b.disabled=false}}}
 
 function renderSide(){const ps=S.st.people,p=phase(),pp=ps.filter(x=>x.play!==false),n=pp.length,k=p==='wish'?'wished':'drawn',lab=p==='wish'?'已許願':'已抽籤',d=pp.filter(x=>x[k]).length;
-  $('#side').innerHTML=`<div class="ebS">${egBoardCard()}</div><div class="card"><h3>參加名單（${ps.length}）</h3>${p!=='reveal'?`<div style="font-size:14px;color:var(--mute)">${lab} ${d} / ${n}</div><div class="prog"><i style="width:${n?d/n*100:0}%"></i></div>`:''}
+  $('#side').innerHTML=`<div class="card"><h3>參加名單（${ps.length}）</h3>${p!=='reveal'?`<div style="font-size:14px;color:var(--mute)">${lab} ${d} / ${n}</div><div class="prog"><i style="width:${n?d/n*100:0}%"></i></div>`:''}
     <ul class="roster">${ps.map(x=>`<li class="${S.me&&x.nick===S.me.nick?'me':''}">${esc(x.nick)}${x.play===false?'<span>不玩交換</span>':p!=='reveal'?`<span class="${x[k]?'ok':''}">${x[k]?lab:'還沒'}</span>`:''}</li>`).join('')||'<li>還沒有人加入</li>'}</ul>
     ${ps.some(x=>x.food)?`<h3 style="margin-top:16px">🍲 大家想吃</h3><ul class="roster">${ps.filter(x=>x.food).map(x=>`<li>${esc(x.nick)}<span>${esc(x.food)}</span></li>`).join('')}</ul>`:''}
     <div class="note" style="font-size:14px">邀請朋友：<div class="linkbox"><input readonly id="evL" value="${esc(evLink())}"><button class="ghost" id="bEvL">複製</button></div></div></div>`;$('#ebM').innerHTML=egBoardCard();
