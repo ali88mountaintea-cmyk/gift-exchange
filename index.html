@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>注音交換禮物</title>
-<meta name="description" content="用注音聲母許願、匿名抽籤、當天一起開箱的交換禮物小站">
+<meta name="description" content="用注音聲母許願、匿名抽籤、當天一起猜謎的交換禮物小站">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -91,11 +91,11 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;p
 .center .tagx{text-align:left;max-width:560px;margin-left:auto;margin-right:auto}
 .drum{font:700 clamp(64px,15vw,120px)/1 "LXGW WenKai TC","Noto Sans TC";color:var(--red);margin:22px 0;min-height:1.1em}
 .blank .g{background:#fff;color:var(--pine);border:2px dashed var(--pine);box-shadow:none}
-.gbox{margin:18px auto 0;max-width:520px;text-align:left}.gbox .seq{justify-content:center}
+.gbox{margin:18px auto 0;max-width:520px;text-align:left}.ansbox{border:2px solid var(--gold);border-radius:16px;padding:14px 18px 18px;margin:0 0 20px;text-align:left}.ansbox label{margin-top:0}.ansbox .ansv{font:700 24px/1.4 "LXGW WenKai TC","Noto Sans TC";word-break:break-word}.reveal-a{margin-top:18px;font:700 clamp(28px,6vw,42px)/1.3 "LXGW WenKai TC","Noto Sans TC";word-break:break-word}.reveal-a small{display:block;font:500 14px "Noto Sans TC";color:var(--mute)}
 .gnum{font-size:14px;color:var(--mute);margin-top:6px;text-align:center}
 .res{display:grid;gap:6px;margin:14px auto 0;max-width:460px;text-align:left}
 .res div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--soft)}
-.res .gs{font:700 20px/1.2 "LXGW WenKai TC","Noto Sans TC";letter-spacing:.1em}.res .gs i{font-style:normal;color:var(--mute)}.res .gs i.hit{color:var(--pine)}
+.res .gs{flex:1;min-width:0;word-break:break-word;font:700 20px/1.3 "LXGW WenKai TC","Noto Sans TC"}.res .hit{outline:2px solid var(--gold)}.res .ghost{flex:none;min-height:34px;padding:4px 12px;font-size:14px}
 .res b{color:var(--red);white-space:nowrap}
 .board{display:grid;gap:4px;margin-top:8px}.board div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:8px}.board div:nth-child(odd){background:var(--soft)}
 .win{font:700 26px/1.4 "LXGW WenKai TC","Noto Sans TC";color:var(--red);margin-top:16px}
@@ -210,7 +210,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const INI='ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'.split('');
 const FIN='ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
 const ERR={NO_EVENT:'找不到這個活動，請確認連結',LOCKED:'已經開始抽籤，願望不能再改了',NEED_3:'至少要 3 個人許願才能抽籤',BAD_ADMIN:'主辦人代碼不對',
-  NOT_IN_DRAW:'你的願望沒有排進這次抽籤，請找主辦人重新洗牌',NOT_YET:'還沒開始抽籤',BAD_INI:'注音格式不對',NO_NICK:'請輸入暱稱',FULL:'人數已滿',NOT_DRAWN:'還沒抽籤',NOT_REVEAL:'還沒開始開箱',NOT_PLAYING:'你選了這次不玩，要先改成要玩才能許願',NO_PLAY:'請先選要不要玩交換禮物',BAD_BUDGET:'金額請填 0 到 100000 之間',NOT_OPEN:'要先公布這份的答案，才能抽下一份',NO_CUR:'現在沒有正在猜的禮物',ALREADY_OPEN:'答案已經公布了，來不及猜囉',NO_GUESS_OWN:'這份跟你有關，不能猜',FOOD_LONG:'想吃的東西最多 40 字'};
+  NOT_IN_DRAW:'你的願望沒有排進這次抽籤，請找主辦人重新洗牌',NOT_YET:'還沒開始抽籤',BAD_INI:'注音格式不對',NO_NICK:'請輸入暱稱',FULL:'人數已滿',NOT_DRAWN:'還沒抽籤',NOT_REVEAL:'還沒開始猜謎',NOT_PLAYING:'你選了這次不玩，要先改成要玩才能許願',NO_PLAY:'請先選要不要玩交換禮物',BAD_BUDGET:'金額請填 0 到 100000 之間',NOT_OPEN:'要先公布這題的答案，才能抽下一題',NO_CUR:'這題已經結束了',ALREADY_OPEN:'答案已經公布了，來不及猜囉',NO_GUESS_OWN:'這題跟你有關，不能猜',FOOD_LONG:'想吃的東西最多 40 字',NO_ANSWER:'請先打字再送出',ANSWER_LONG:'最多 40 字',NO_WISH:'你沒有許願，不用填謎底',NOT_JUDGE:'只有許願的人能在公布後判定'};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
   const j=await r.json().catch(()=>null);if(!r.ok){const m=(j&&j.message)||'NETWORK';const e=new Error(ERR[m]||'連線失敗，請再試一次');e.code=m;throw e}return j}
@@ -587,7 +587,7 @@ const P=new URLSearchParams(location.search);
 const EID=(P.get('e')||'').replace(/[^0-9a-f]/g,'').slice(0,10);
 if(EID){const m=P.get('me'),a=P.get('admin');if(m)store.set('gx:'+EID,m.replace(/[^0-9a-f]/g,''));if(a)store.set('gxa:'+EID,a.replace(/[^0-9A-Za-z]/g,'').toUpperCase());
   if(m||a)history.replaceState(null,'','?e='+EID)}
-const S={st:null,me:null,tok:EID?store.get('gx:'+EID):null,adm:EID?store.get('gxa:'+EID):null,admPeople:[],seq:[],hint:'',editing:false,editProf:false,profFood:null,gseq:[],gno:null,profPlay:null,spin:false,rolling:false,lastNo:undefined,key:'',admBuilt:false};
+const S={st:null,me:null,tok:EID?store.get('gx:'+EID):null,adm:EID?store.get('gxa:'+EID):null,admPeople:[],seq:[],hint:'',editing:false,editProf:false,profFood:null,ansTxt:null,ansEdit:false,gtxt:'',gno:null,composing:false,profPlay:null,spin:false,rolling:false,lastNo:undefined,key:'',admBuilt:false};
 const phase=()=>S.st?S.st.event.phase:'wish';
 const base=()=>location.origin+location.pathname;
 const evLink=()=>base()+'?e='+EID;
@@ -599,14 +599,19 @@ function renderHead(){const e=S.st.event,tt=e.title||'交換禮物派對';
   $('#infobar').hidden=false;document.title=(e.title||'交換禮物')+'｜注音交換禮物';
   const m=[];if(e.date)m.push(`活動日 <b>${esc(e.date)}</b>`);{const b=budgetTxt();if(b)m.push(`預算 <b>${b}</b>${!e.budget&&S.st.avgN?`（${S.st.avgN} 人填的平均）`:''}`)}m.push(`<b>${S.st.people.length}</b> 人參加`);if(e.note)m.push(esc(e.note));
   $('#meta').innerHTML=m.map(x=>'<span>'+x+'</span>').join('');const p=phase(),i=p==='wish'?0:p==='draw'?(S.me&&S.me.drawn?2:1):3;
-  $('#steps').innerHTML=['許願','抽籤','買禮物','開箱'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${"ㄅㄆㄇㄈ"[k]} ${s}</li>`).join('')}
+  $('#steps').innerHTML=['許願','抽籤','買禮物','猜謎'].map((s,k)=>`<li class="${k===i?'on':k<i?'done':''}">${"ㄅㄆㄇㄈ"[k]} ${s}</li>`).join('')}
 
 function tagHTML(c,cls=''){return `<div class="tagx ${cls}">${c.no?`<span class="no">No.${esc(c.no)}</span>`:''}<div class="ini">${glyphs(c.ini)}</div><p class="hint"><small>提示</small>${esc(c.hint||'（沒有提示）')}</p></div>`}
 
 function render(){if(!S.st)return;renderHead();renderSide();renderAdmin();
   const me=S.me,st=S.st,cur=st.cur;
-  const key=JSON.stringify([phase(),!!S.tok,me&&me.wish,me&&me.play,me&&me.budget,me&&me.food,S.editProf,S.profPlay,st.avg,S.editing,me&&me.drawn,me&&me.inDraw,me&&me.target,me&&me.isCur,me&&me.isGiver,me&&me.myGuess,S.spin,S.rolling,cur,st.left,st.revealed.length,st.scores]);
-  if(key===S.key)return;S.key=key;const el=$('#main');
+  const key=JSON.stringify([phase(),!!S.tok,me&&me.wish,me&&me.play,me&&me.budget,me&&me.food,S.editProf,S.profPlay,st.avg,S.editing,me&&me.drawn,me&&me.inDraw,me&&me.target,me&&me.isCur,me&&me.isGiver,me&&me.myAnswer,S.ansEdit,S.spin,S.rolling,cur&&{...cur,guessN:0},st.left,st.revealed.length,st.scores]);
+  const gn=$('#gN');if(gn&&cur)gn.textContent=cur.guessN;
+  /* 注音輸入法選字到一半不能重畫，等選完字下一輪再更新 */
+  if(key===S.key||S.composing)return;S.key=key;const el=$('#main'),f=document.activeElement,fid=f&&(f.id==='ans'||f.id==='gtxt')?f.id:null,pos=fid?f.selectionStart:0,fno=S.gno;
+  draw(el,me,st);
+  if(fid&&fno===S.gno){const n=$('#'+fid);if(n){n.focus({preventScroll:true});n.setSelectionRange(pos,pos)}}}
+function draw(el,me,st){
   if(!S.tok){el.innerHTML=vJoin();bJoin();return}
   if(!me){el.innerHTML='<div class="card"><h2>讀取中…</h2></div>';return}
   if(phase()==='wish'){if(me.play==null||S.editProf){el.innerHTML=vProf();bProf();return}if(me.play===false){el.innerHTML=vNoPlay();bNoPlay();return}el.innerHTML=vWish();bWish();return}
@@ -616,12 +621,24 @@ function render(){if(!S.st)return;renderHead();renderSide();renderAdmin();
 function vJoin(){return `<div class="card"><h2>加入這場交換禮物</h2><p class="sub">取一個大家認得的暱稱，不用註冊。這台裝置會記住你。</p>
   <form id="fJoin"><label for="nick">你的暱稱</label><input id="nick" maxlength="16" autocomplete="nickname" placeholder="例如：小美" required>
   <div class="row"><button class="btn big">加入</button></div></form>
-  <div class="how"><div><b>ㄅ 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，沒人知道誰買的</div></div></div>`}
+  <div class="how"><div><b>ㄅ 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>ㄇ 猜謎</b>當天逐題看每個人的注音，打字猜謎底</div></div></div>`}
 function bJoin(){$('#fJoin').onsubmit=async e=>{e.preventDefault();const n=$('#nick').value.trim();if(!n)return;
   try{const r=await rpc('join_event',{p_event:EID,p_nick:n});S.tok=r.token;store.set('gx:'+EID,r.token);await refresh()}catch(err){toast(err.message)}}}
 
 function myLink(){return `<div class="note"><b>換手機也能用</b>：這是只屬於你的連結，別傳給別人。<div class="linkbox"><input readonly id="myL" value="${esc(evLink()+'&me='+S.tok)}"><button class="ghost" id="bMyL">複製</button></div></div>`}
 function bMyLink(){const b=$('#bMyL');if(b)b.onclick=()=>copy($('#myL').value)}
+
+/* 謎底：許願的人填完整禮物名稱，公布答案前只有自己看得到 */
+function ansHTML(){const w=S.me&&S.me.wish;if(!w||w.opened)return '';const ini=w.ini.map(esc).join('');
+  if(w.answer&&!S.ansEdit)return `<div class="ansbox"><label>你的謎底（${ini}）</label><div class="ansv">${esc(w.answer)}</div><p class="sub" style="font-size:14px">公布答案前只有你看得到。</p><button class="ghost" id="ansE" type="button">修改謎底</button></div>`;
+  return `<form class="ansbox" id="fAns"><label for="ans">你許的 ${ini}，謎底是什麼？</label><p class="sub" style="font-size:14px">填完整的禮物名稱，活動當天大家要猜這個。公布前只有你看得到。</p>
+    <input id="ans" maxlength="40" autocomplete="off" placeholder="例如：保溫杯" value="${esc(S.ansTxt!=null?S.ansTxt:(w.answer||''))}">
+    <div class="row"><button class="btn" id="ansS">送出謎底</button>${w.answer?'<button class="ghost" id="ansX" type="button">取消</button>':''}</div></form>`}
+function bAns(){if($('#ansE'))$('#ansE').onclick=()=>{S.ansTxt=null;S.ansEdit=true;render()};
+  if(!$('#fAns'))return;$('#ans').oninput=e=>S.ansTxt=e.target.value;
+  if($('#ansX'))$('#ansX').onclick=()=>{S.ansTxt=null;S.ansEdit=false;render()};
+  $('#fAns').onsubmit=async ev=>{ev.preventDefault();const v=$('#ans').value.trim();if(!v)return toast('請先填謎底');const b=$('#ansS');b.disabled=true;
+    try{S.me=await rpc('save_answer',{p_token:S.tok,p_answer:v});S.ansTxt=null;S.ansEdit=false;S.key='';toast('謎底已收好');refresh()}catch(e){b.disabled=false;toast(e.message)}}}
 
 /* 先問兩件事：要不要玩交換禮物、心中的預算（最後取所有要玩的人的平均） */
 function vProf(){const me=S.me,pl=S.profPlay!=null?S.profPlay:me.play;
@@ -642,7 +659,7 @@ function bNoPlay(){bMyLink();$('#bProfE').onclick=()=>{S.editProf=true;S.profPla
 function profLine(){const me=S.me;return `<div class="prof"><span>🎁 要玩交換禮物${me.budget!=null?`・你填的預算 NT$${me.budget}`:''}${me.food?`・想吃 ${esc(me.food)}`:''}</span><button class="ghost" id="bProfE" type="button">修改</button></div>`}
 function vWish(){const w=S.me.wish;
   if(w&&!S.editing)return `<div class="card">${profLine()}<h2>${esc(S.me.nick)}，你的願望已送出</h2><p class="sub">抽籤前都可以修改。別人只看得到注音和提示，不知道是誰寫的。</p>
-    ${tagHTML(w,'pop')}<div class="row"><button class="ghost" id="bEdit">修改願望</button></div>
+    ${tagHTML(w,'pop')}<div style="height:18px"></div>${ansHTML()}<div class="row"><button class="ghost" id="bEdit">修改願望</button></div>
     <div class="note">等主辦人按下<b>開始抽籤</b>，再回來這頁抽出你要準備的禮物。</div>${myLink()}</div>`;
   return `<div class="card">${profLine()}<h2>許下你想要的禮物</h2><p class="sub">用禮物名稱每個字的注音聲母拼出來，例如「保溫杯」就是 ㄅㄨㄅ。「溫」沒有聲母，用韻母開頭的 ㄨ。</p>
     <div class="seq" id="seq"></div>
@@ -652,7 +669,7 @@ function vWish(){const w=S.me.wish;
     <label for="hint">提示（最多 60 字）</label><textarea id="hint" maxlength="60" placeholder="例如：冬天上班用，保溫要好，顏色素一點"></textarea>
     <div class="row"><button class="btn big" id="bSave">送出願望</button>${w?'<button class="ghost" id="bCancel">取消</button>':''}</div></div>`}
 function drawSeq(){const s=$('#seq');if(s)s.innerHTML=S.seq.length?glyphs(S.seq):'<span class="ph">點下面的注音，一個字一個</span>'}
-function bWish(){bMyLink();if($('#bProfE'))$('#bProfE').onclick=()=>{S.editProf=true;S.profPlay=null;S.key='';render()};
+function bWish(){bMyLink();bAns();if($('#bProfE'))$('#bProfE').onclick=()=>{S.editProf=true;S.profPlay=null;S.key='';render()};
   if($('#bEdit')){$('#bEdit').onclick=()=>{S.seq=[...S.me.wish.ini];S.hint=S.me.wish.hint||'';S.editing=true;S.key='';render()};return}
   drawSeq();$('#hint').value=S.hint;$('#hint').oninput=e=>S.hint=e.target.value;
   document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.seq.push(b.dataset.k);drawSeq()});
@@ -663,55 +680,49 @@ function bWish(){bMyLink();if($('#bProfE'))$('#bProfE').onclick=()=>{S.editProf=
     catch(e){b.disabled=false;b.textContent='送出願望';toast(e.message)}}}
 
 function vDraw(){const me=S.me;
-  if(!me.inDraw)return me.play===false?`<div class="card"><h2>你這次不玩交換禮物</h2><p class="sub">一樣歡迎來跨年！開箱的時候可以一起看大家拆禮物。</p></div>`:`<div class="card"><h2>抽籤已經開始</h2><p class="sub">${me.wish?'你的願望是洗牌後才送出的，請主辦人重新洗牌。':'你在許願階段沒有送出願望，這一輪沒有排到你。請聯絡主辦人。'}</p></div>`;
+  if(!me.inDraw)return me.play===false?`<div class="card"><h2>你這次不玩交換禮物</h2><p class="sub">一樣歡迎來跨年！猜謎的時候可以一起玩。</p></div>`:`<div class="card"><h2>抽籤已經開始</h2><p class="sub">${me.wish?'你的願望是洗牌後才送出的，請主辦人重新洗牌。':'你在許願階段沒有送出願望，這一輪沒有排到你。請聯絡主辦人。'}</p></div>`;
   if(S.spin)return `<div class="card center"><h2>抽籤中…</h2><div class="drum" id="drum">ㄅㄆㄇ</div><p class="sub">籤筒轉呀轉</p></div>`;
-  if(!me.drawn)return `<div class="card center"><h2>輪到你抽籤了</h2><p class="sub">籤已經洗好，保證不會抽到自己的願望。結果只有你看得到。</p><div class="drum">？？？</div><button class="btn big" id="bDraw">抽出我的籤</button></div>`;
-  const t=me.target;return `<div class="card"><h2>你要準備的禮物</h2><p class="sub">只有你看得到這張籤，小心旁邊的人偷看。</p>${t.owner?`<div class="claim" style="margin:0 0 12px">這是 ${esc(t.owner)} 的願望</div>`:''}${tagHTML(t,'huge pop')}
+  if(!me.drawn)return `<div class="card center"><h2>輪到你抽籤了</h2><p class="sub">籤已經洗好，保證不會抽到自己的願望。結果只有你看得到。</p><div class="drum">？？？</div><button class="btn big" id="bDraw">抽出我的籤</button><div style="height:22px"></div>${ansHTML()}</div>`;
+  const t=me.target;return `<div class="card">${ansHTML()}<h2>你要準備的禮物</h2><p class="sub">只有你看得到這張籤，小心旁邊的人偷看。</p>${t.owner?`<div class="claim" style="margin:0 0 12px">這是 ${esc(t.owner)} 的願望</div>`:''}${tagHTML(t,'huge pop')}
     <div class="note">買好後在禮物外面貼上 <b>No.${esc(t.no)}</b>，不要寫名字。${budgetTxt()?`預算 <b>${budgetTxt()}</b>。`:''}${S.st.event.date?`<b>${esc(S.st.event.date)}</b> 帶來。`:''}</div>${myLink()}</div>`}
 function flicker(fn){clearInterval(flicker.h);flicker.h=setInterval(()=>{const d=$('#drum');if(!d)return clearInterval(flicker.h);d.textContent=fn()},70)}
 const rndG=()=>Array.from({length:3},()=>INI[Math.floor(Math.random()*INI.length)]).join('');
-function bDraw(){bMyLink();if(S.spin)flicker(rndG);const b=$('#bDraw');if(!b)return;
+function bDraw(){bMyLink();bAns();if(S.spin)flicker(rndG);const b=$('#bDraw');if(!b)return;
   b.onclick=async()=>{S.spin=true;S.key='';render();try{const [r]=await Promise.all([rpc('do_draw',{p_token:S.tok}),sleep(calm?200:1900)]);S.me=r}catch(e){toast(e.message)}
     S.spin=false;clearInterval(flicker.h);S.key='';render()}}
 
-function blankTag(c){return `<div class="tagx huge pop"><span class="no">No.${esc(c.no)}</span><div class="ini blank">${'<span class="g">？</span>'.repeat(c.len||0)}</div><p class="hint"><small>提示</small>${esc(c.hint||'（沒有提示）')}</p></div>`}
-function gsHTML(g,ans){return (g||[]).map((x,i)=>`<i class="${ans&&ans[i]===x?'hit':''}">${esc(x)}</i>`).join('')||'<i>沒猜</i>'}
 function boardHTML(){const sc=S.st.scores||[];if(!sc.length)return '';
-  return `<div class="card" style="margin-top:20px"><h3>猜中排行（位置對才算）</h3><div class="board">${sc.map((x,i)=>`<div><span>${i+1}. ${esc(x.nick)}</span><b>${x.pts} 個</b></div>`).join('')}</div></div>`}
+  return `<div class="card" style="margin-top:20px"><h3>猜中排行</h3><div class="board">${sc.map((x,i)=>`<div><span>${i+1}. ${esc(x.nick)}</span><b>${x.pts} 題</b></div>`).join('')}</div></div>`}
 function guessHTML(cur){const me=S.me;
   if(!me)return '<p class="gnum">用自己的連結登入就能在手機上猜</p>';
-  if(me.isCur)return '<div class="note">這是你的願望，先別出聲，看大家猜！</div>';
-  if(me.isGiver)return '<div class="note">這份是你買的，先別說，看大家猜！</div>';
-  if(S.gno!==cur.no){S.gno=cur.no;S.gseq=me.myGuess?[...me.myGuess]:[]}
-  return `<div class="gbox"><label>你猜這 ${cur.len} 個字的聲母是？</label><div class="seq" id="gseq"></div>
-    <div class="kl">聲母</div><div class="keys">${INI.map(c=>`<button type="button" data-gk="${c}">${c}</button>`).join('')}</div>
-    <div class="kl">沒有聲母的字，用第一個韻母</div><div class="keys fin">${FIN.map(c=>`<button type="button" data-gk="${c}">${c}</button>`).join('')}</div>
-    <div class="row" style="margin-top:10px"><button class="ghost" id="gBack" type="button">刪一個</button><button class="btn" id="gSend" type="button">${me.myGuess?'改答案':'送出答案'}</button></div>
-    ${me.myGuess?`<p class="gnum">你已猜：<b>${me.myGuess.map(esc).join('')}</b>（公布前都可以改）</p>`:''}</div>`}
-function drawG(){const s=$('#gseq');if(s)s.innerHTML=S.gseq.length?glyphs(S.gseq):`<span class="ph">點下面的注音，${S.st.cur.len} 個</span>`}
+  if(me.isCur)return '<div class="note">這是你的願望，先別出聲，看大家猜！</div>'+(me.wish.answer?'':'<div style="height:16px"></div>'+ansHTML());
+  if(me.isGiver)return '<div class="note">這題的禮物是你買的，先別說，看大家猜！</div>';
+  if(S.gno!==cur.no){S.gno=cur.no;S.gtxt=me.myAnswer||''}
+  return `<form class="gbox" id="fG"><label for="gtxt">你猜謎底是？</label><input id="gtxt" maxlength="40" autocomplete="off" placeholder="打出完整的禮物名稱" value="${esc(S.gtxt)}">
+    <div class="row"><button class="btn big" id="gSend">${me.myAnswer?'改答案':'送出答案'}</button></div>
+    ${me.myAnswer?`<p class="gnum">你已猜：<b>${esc(me.myAnswer)}</b>（公布前都可以改）</p>`:''}</form>`}
 function vReveal(){const st=S.st,cur=st.cur;let stage,btn='';
   if(S.rolling)stage='<div class="drum" id="drum">No.?</div>';
-  else if(cur&&!cur.open){stage=`${blankTag(cur)}<div class="claim">猜猜這份禮物是什麼？</div>${guessHTML(cur)}<p class="gnum">已經有 ${cur.guessN} 人送出答案</p>`;
+  else if(cur&&!cur.open){stage=`${tagHTML(cur,'huge pop')}<div class="claim">猜猜謎底是什麼？</div>${guessHTML(cur)}<p class="gnum">已經有 <span id="gN">${cur.guessN}</span> 人送出答案</p>`;
     btn=`<button class="btn big pine" id="bOpen">公布答案</button>`}
   else if(cur){const fin=!st.left,sc=st.scores||[],top=sc.length?sc[0].pts:0,w=sc.filter(x=>x.pts===top&&top>0);
-    stage=`${tagHTML(cur,'huge pop')}<div class="claim">這是 ${esc(cur.owner||'？')} 的願望！</div>
-    ${cur.results.length?`<div class="res">${cur.results.map(r=>`<div><span>${esc(r.nick)}</span><span class="gs">${gsHTML(r.ini,cur.ini)}</span><b>${r.pts} 個</b></div>`).join('')}</div>`:'<p class="gnum">這份沒有人猜</p>'}
-    ${fin?`<div class="win">${w.length?`🏆 PK 冠軍：${w.map(x=>esc(x.nick)).join('、')}（猜中 ${top} 個聲母）`:'全部開完了！'}</div>`:''}`;
-    btn=fin?'<div class="claim">全部開完了，新年快樂！</div>':`<button class="btn big" id="bNext">抽下一份（剩 ${st.left} 份）</button>`}
-  else{stage='<div class="drum">開箱</div><p class="sub">把貼了號碼的禮物堆在一起，按下按鈕抽出第一份。</p>';btn=st.left?`<button class="btn big" id="bNext">抽第一份（剩 ${st.left} 份）</button>`:''}
-  return `<div class="card center"><h2>開箱時間</h2><p class="sub">先看號碼和提示，每個人在自己手機上猜聲母；按「公布答案」揭曉是誰的願望。位置對的聲母才算分。</p>${stage}
-    <div class="row" style="justify-content:center">${btn}</div></div>${boardHTML()}
-    ${st.revealed.length?`<div class="card" style="margin-top:20px"><h3>已經開過的禮物</h3><div class="done-list">${st.revealed.map(c=>`<div class="mini"><div>No.${esc(c.no)}</div><div class="mi">${(c.ini||[]).map(esc).join('')}</div><div class="who">${esc(c.owner||'')}</div></div>`).join('')}</div></div>`:''}`}
-function bReveal(){if(S.rolling)flicker(()=>'No.'+(1+Math.floor(Math.random()*Math.max(1,S.st.numbered))));
+    stage=`${tagHTML(cur,'huge pop')}<div class="reveal-a"><small>謎底</small>${cur.answer?esc(cur.answer):`沒有填，請 ${esc(cur.owner||'許願的人')} 說出來`}</div><div class="claim">這是 ${esc(cur.owner||'？')} 的願望！</div>
+    ${cur.results.length?`<div class="res">${cur.results.map(r=>`<div class="${r.pts?'hit':''}"><span>${esc(r.nick)}</span><span class="gs">${esc(r.answer)}</span><b>${r.pts?'答對':'沒中'}</b>${S.me&&S.me.isCur?`<button class="ghost" type="button" data-j="${esc(r.id)}" data-ok="${r.pts?0:1}">${r.pts?'不算':'算對'}</button>`:''}</div>`).join('')}</div>${S.me&&S.me.isCur?'<p class="gnum">意思一樣但字不同？你可以按「算對」。</p>':''}`:'<p class="gnum">這題沒有人猜</p>'}
+    ${fin?`<div class="win">${w.length?`🏆 PK 冠軍：${w.map(x=>esc(x.nick)).join('、')}（猜中 ${top} 題）`:'全部猜完了！'}</div>`:''}`;
+    btn=fin?'<div class="claim">全部猜完了，新年快樂！</div>':`<button class="btn big" id="bNext">下一題（剩 ${st.left} 題）</button>`}
+  else{stage='<div class="drum">猜謎</div><p class="sub">按下按鈕，隨機抽出第一題。</p>';btn=st.left?`<button class="btn big" id="bNext">抽第一題（剩 ${st.left} 題）</button>`:''}
+  return `<div class="card center"><h2>猜謎時間</h2><p class="sub">看注音和提示，每個人在自己手機上打字猜謎底；按「公布答案」揭曉謎底和許願的人。猜中一題得一分。</p>${stage}
+    <div class="row" style="justify-content:center">${btn}</div></div>${(S.me&&S.me.isCur&&cur&&!cur.open)?'':(S.me&&S.me.wish&&!S.me.wish.answer&&!S.me.wish.opened?`<div class="card" style="margin-top:20px">${ansHTML()}</div>`:'')}${boardHTML()}
+    ${st.revealed.length?`<div class="card" style="margin-top:20px"><h3>已經猜過的謎題</h3><div class="done-list">${st.revealed.map(c=>`<div class="mini"><div>No.${esc(c.no)}</div><div class="mi">${(c.ini||[]).map(esc).join('')}</div>${c.answer?`<div>${esc(c.answer)}</div>`:''}<div class="who">${esc(c.owner||'')}</div></div>`).join('')}</div></div>`:''}`}
+function bReveal(){bAns();if(S.rolling)flicker(()=>'No.'+(1+Math.floor(Math.random()*Math.max(1,S.st.numbered))));
   const n=$('#bNext');if(n)n.onclick=async()=>{n.disabled=true;try{S.st=await rpc('next_gift',{p_event:EID,p_expect_no:S.st.cur?S.st.cur.no:null});onState()}catch(e){toast(e.message);n.disabled=false}};
   const o=$('#bOpen');if(o)o.onclick=async()=>{if(!confirm('大家都猜好了嗎？公布後就不能再改答案。'))return;o.disabled=true;try{S.st=await rpc('open_gift',{p_event:EID,p_expect_no:S.st.cur.no});onState()}catch(e){toast(e.message);o.disabled=false}};
-  if(!$('#gseq'))return;const len=S.st.cur.len;drawG();
-  document.querySelectorAll('[data-gk]').forEach(b=>b.onclick=()=>{if(S.gseq.length<len){S.gseq.push(b.dataset.gk);drawG()}else toast(`只有 ${len} 個字喔`)});
-  $('#gBack').onclick=()=>{S.gseq.pop();drawG()};
-  $('#gSend').onclick=async()=>{if(!S.gseq.length)return toast('至少猜一個');const b=$('#gSend');b.disabled=true;
-    try{S.me=await rpc('submit_guess',{p_token:S.tok,p_ini:S.gseq});toast('答案已送出');S.key='';await refresh()}catch(e){toast(e.message);b.disabled=false}}}
+  document.querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{S.st=await rpc('judge_answer',{p_token:S.tok,p_no:S.st.cur.no,p_person:b.dataset.j,p_ok:b.dataset.ok==='1'});onState()}catch(e){toast(e.message);b.disabled=false}});
+  if(!$('#fG'))return;$('#gtxt').oninput=e=>S.gtxt=e.target.value;
+  $('#fG').onsubmit=async ev=>{ev.preventDefault();const v=$('#gtxt').value.trim();if(!v)return toast('請先打字再送出');const b=$('#gSend');b.disabled=true;
+    try{S.me=await rpc('submit_answer',{p_token:S.tok,p_no:S.st.cur.no,p_answer:v});toast('答案已送出');S.key='';await refresh()}catch(e){toast(e.message);b.disabled=false}}}
 
-function renderSide(){const ps=S.st.people,p=phase(),pp=ps.filter(x=>x.play!==false),n=pp.length,k=p==='wish'?'wished':'drawn',lab=p==='wish'?'已許願':'已抽籤',d=pp.filter(x=>x[k]).length;
+function renderSide(){const ps=S.st.people,p=phase(),pp=ps.filter(x=>x.play!==false),n=pp.length,ans=p==='draw'&&n&&pp.every(x=>x.drawn||!x.wished),k=p==='wish'?'wished':ans?'answered':'drawn',lab=p==='wish'?'已許願':ans?'已填謎底':'已抽籤',d=pp.filter(x=>x[k]).length;
   $('#side').innerHTML=`<div class="card"><h3>參加名單（${ps.length}）</h3>${p!=='reveal'?`<div style="font-size:14px;color:var(--mute)">${lab} ${d} / ${n}</div><div class="prog"><i style="width:${n?d/n*100:0}%"></i></div>`:''}
     <ul class="roster">${ps.map(x=>`<li class="${S.me&&x.nick===S.me.nick?'me':''}">${esc(x.nick)}${x.play===false?'<span>不玩交換</span>':p!=='reveal'?`<span class="${x[k]?'ok':''}">${x[k]?lab:'還沒'}</span>`:''}</li>`).join('')||'<li>還沒有人加入</li>'}</ul>
     ${ps.some(x=>x.food)?`<h3 style="margin-top:16px">🍲 大家想吃</h3><ul class="roster">${ps.filter(x=>x.food).map(x=>`<li>${esc(x.nick)}<span>${esc(x.food)}</span></li>`).join('')}</ul>`:''}
@@ -726,7 +737,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
     <div><label for="cB">固定預算（選填，留空就用大家填的平均）</label><input id="cB" maxlength="20" placeholder="留空＝平均"></div><div><label for="cN">備註</label><input id="cN" maxlength="60" placeholder="地點、許願截止日"></div></div>
     <div class="row"><button class="btn">儲存活動資訊</button></div></form>
     <h3 style="margin-top:26px">流程</h3><p class="sub" id="aStat"></p>
-    <div class="row"><button class="btn" id="aDraw">開始抽籤（洗牌）</button><button class="btn pine" id="aReveal">開始開箱</button><button class="ghost" id="aWish">回到許願</button></div>
+    <div class="row"><button class="btn" id="aDraw">開始抽籤（洗牌）</button><button class="btn pine" id="aReveal">開始猜謎</button><button class="ghost" id="aWish">回到許願</button></div>
     <h3 style="margin-top:26px">參加者</h3><p class="sub" style="font-size:14px">有人換手機、找不到自己的願望時，按「個人連結」產生一條新的給他（原本的連結會失效，願望和抽籤結果都保留）。</p><div id="aRel"></div><ul class="cl" id="aPeople"></ul>
     <div class="note">主辦人連結（別外流）：<div class="linkbox"><input readonly id="aL" value="${esc(evLink()+'&admin='+S.adm)}"><button class="ghost" id="bAL" type="button">複製</button></div></div>
     <div class="row" style="margin:22px 0 18px"><button class="danger" id="aReset">重設整個活動</button></div></details>`;
@@ -735,7 +746,7 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
     $('#aDraw').onclick=async()=>{const st=S.st,miss=st.people.filter(x=>x.play!==false).length-st.cards;
       if(!await ask(`用 ${st.cards} 份願望洗牌${miss>0?`，還有 ${miss} 人沒許願，他們不會排進去`:''}。${phase()!=='wish'?'重新洗牌後大家要重抽。':''}開始？`,'洗牌'))return;
       try{await admin('draw');toast('洗好了，請大家上來抽籤')}catch(er){toast(er.message)}};
-    $('#aReveal').onclick=async()=>{const n=S.st.people.filter(x=>!x.drawn).length;if(!await ask(`${n?`還有 ${n} 人沒抽籤。`:''}進入開箱？`,'開始開箱'))return;try{await admin('reveal')}catch(er){toast(er.message)}};
+    $('#aReveal').onclick=async()=>{const n=S.st.people.filter(x=>!x.drawn).length;const a=S.st.people.filter(x=>x.wished&&!x.answered).length;if(!await ask(`${n?`還有 ${n} 人沒抽籤。`:''}${a?`還有 ${a} 人沒填謎底。`:''}進入猜謎？`,'開始猜謎'))return;try{await admin('reveal')}catch(er){toast(er.message)}};
     $('#aWish').onclick=async()=>{if(!await ask('回到許願會作廢抽籤結果，大家要重抽。確定？','回到許願'))return;try{await admin('wish')}catch(er){toast(er.message)}};
     $('#aReset').onclick=async()=>{if(!await ask('刪除所有參加者、願望和抽籤紀錄，無法復原。確定？','全部重設'))return;try{await admin('reset');toast('已重設')}catch(er){toast(er.message)}};
     $('#aPeople').addEventListener('click',async ev=>{const rl=ev.target.closest('[data-rl]');
@@ -747,14 +758,14 @@ function renderAdmin(){if(!S.adm)return;const box=$('#admin');
       try{await admin('remove_person',{id:b.dataset.id})}catch(er){toast(er.message)}});
     admin('check').catch(er=>{if(er.code==='BAD_ADMIN'){store.del('gxa:'+EID);S.adm=null;box.innerHTML='';toast(er.message)}})}
   if(!$('#aStat'))return;const st=S.st;
-  $('#aStat').textContent=`目前：${{wish:'許願中',draw:'抽籤／買禮物',reveal:'開箱'}[phase()]}。已收到 ${st.cards} 份願望${st.numbered?`，已洗牌 ${st.numbered} 份`:''}。`;
+  $('#aStat').textContent=`目前：${{wish:'許願中',draw:'抽籤／買禮物',reveal:'猜謎'}[phase()]}。已收到 ${st.cards} 份願望${st.numbered?`，已洗牌 ${st.numbered} 份`:''}。`;
   $('#aPeople').innerHTML=S.admPeople.map(x=>`<li><span>${esc(x.nick)}　<small style="color:var(--mute)">${x.play===false?'不玩交換':x.play==null?'還沒回答':(x.wished?'已許願':'未許願')+(x.budget!=null?`・NT$${x.budget}`:'')+(x.drawn?'・已抽':'')}</small></span><span style="display:flex;gap:6px"><button class="ghost" data-rl="${esc(x.id)}" data-n="${esc(x.nick)}">個人連結</button><button class="ghost" data-id="${esc(x.id)}" data-n="${esc(x.nick)}">移出</button></span></li>`).join('')||'<li>還沒有人</li>'}
 
 /* ---- 首頁：建立活動 ---- */
 function home(){document.querySelector('main').style.gridTemplateColumns='minmax(0,760px)';document.querySelector('main').style.justifyContent='center';siteTitle();$('#meta').innerHTML='';document.querySelector('.brand').style.display='none';$('#steps').innerHTML='';$('#side').innerHTML='';
   $('#main').innerHTML=`<div class="card"><h2>開一場交換禮物</h2><p class="sub">建立後會拿到一個邀請連結，丟到群組裡，朋友打開就能加入，不用註冊。</p>
     <form id="fNew"><label for="nt">活動名稱</label><input id="nt" maxlength="30" value="跨年交換禮物"><div class="row"><button class="btn big">建立活動</button></div></form>
-    <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 開箱</b>當天隨機抽號碼拆禮物，願望主人認領</div></div></div>`;
+    <div class="how"><div><b>ㄅ 許願</b>每人用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌，大家各自抽出要買的禮物</div><div><b>ㄇ 猜謎</b>當天逐題看每個人的注音，打字猜謎底</div></div></div>`;
   $('#fNew').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('create_event',{p_title:$('#nt').value});
     store.set('gxa:'+r.id,r.admin);const inv=base()+'?e='+r.id,adm=inv+'&admin='+r.admin;
     $('#main').innerHTML=`<div class="card"><h2>活動建好了</h2><p class="sub">先存好主辦人連結，再把邀請連結丟到群組。</p>
@@ -772,6 +783,7 @@ async function refresh(){try{const [st,me,ad]=await Promise.all([rpc('get_state'
     if(ad&&ad.people)S.admPeople=ad.people;S.st=st;S.me=me;onState()}
   catch(e){if(e.code==='NO_EVENT'){$('#main').innerHTML=`<div class="card"><h2>找不到這個活動</h2><p class="sub">連結可能打錯了，或活動已被刪除。</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="./">開一場新的</a></div>`;clearTimeout(loop.h);loop.dead=true}}}
 async function loop(){if(loop.dead)return;if(!document.hidden&&!S.spin)await refresh();loop.h=setTimeout(loop,phase()==='reveal'?1500:4000)}
+document.addEventListener('compositionstart',()=>S.composing=true);document.addEventListener('compositionend',()=>S.composing=false);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&EID){clearTimeout(loop.h);loop()}});
 if(EID)loop();else home();
 }
