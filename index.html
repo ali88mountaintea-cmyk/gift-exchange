@@ -621,7 +621,7 @@ function draw(el,me,st){
 function vJoin(){return `<div class="card"><h2>加入這場交換禮物</h2><p class="sub">取一個大家認得的暱稱，不用註冊。這台裝置會記住你。</p>
   <form id="fJoin"><label for="nick">你的暱稱</label><input id="nick" maxlength="16" autocomplete="nickname" placeholder="例如：小美" required>
   <div class="row"><button class="btn big">加入</button></div></form>
-  <div class="how"><div><b>ㄅ 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>ㄇ 猜謎</b>當天逐題看每個人的注音，打字猜謎底</div></div></div>`}
+  <div class="how"><div><b>ㄅ 許願</b>用注音聲母寫下想要的禮物，加一句提示</div><div><b>ㄆ 抽籤</b>主辦人洗牌後，抽出你要買的禮物</div><div><b>ㄇ 猜謎</b>當天逐題看每個人的注音，打字猜謎底，公布後拆禮物</div></div></div>`}
 function bJoin(){$('#fJoin').onsubmit=async e=>{e.preventDefault();const n=$('#nick').value.trim();if(!n)return;
   try{const r=await rpc('join_event',{p_event:EID,p_nick:n});S.tok=r.token;store.set('gx:'+EID,r.token);await refresh()}catch(err){toast(err.message)}}}
 
@@ -706,12 +706,12 @@ function vReveal(){const st=S.st,cur=st.cur;let stage,btn='';
   else if(cur&&!cur.open){stage=`${tagHTML(cur,'huge pop')}<div class="claim">猜猜謎底是什麼？</div>${guessHTML(cur)}<p class="gnum">已經有 <span id="gN">${cur.guessN}</span> 人送出答案</p>`;
     btn=`<button class="btn big pine" id="bOpen">公布答案</button>`}
   else if(cur){const fin=!st.left,sc=st.scores||[],top=sc.length?sc[0].pts:0,w=sc.filter(x=>x.pts===top&&top>0);
-    stage=`${tagHTML(cur,'huge pop')}<div class="reveal-a"><small>謎底</small>${cur.answer?esc(cur.answer):`沒有填，請 ${esc(cur.owner||'許願的人')} 說出來`}</div><div class="claim">這是 ${esc(cur.owner||'？')} 的願望！</div>
+    stage=`${tagHTML(cur,'huge pop')}<div class="reveal-a"><small>謎底</small>${cur.answer?esc(cur.answer):`沒有填，請 ${esc(cur.owner||'許願的人')} 說出來`}</div><div class="claim">這是 ${esc(cur.owner||'？')} 的願望！</div><div class="note" style="text-align:center">🎁 現在公開禮物：請拆 <b>No.${esc(cur.no)}</b></div>
     ${cur.results.length?`<div class="res">${cur.results.map(r=>`<div class="${r.pts?'hit':''}"><span>${esc(r.nick)}</span><span class="gs">${esc(r.answer)}</span><b>${r.pts?'答對':'沒中'}</b>${S.me&&S.me.isCur?`<button class="ghost" type="button" data-j="${esc(r.id)}" data-ok="${r.pts?0:1}">${r.pts?'不算':'算對'}</button>`:''}</div>`).join('')}</div>${S.me&&S.me.isCur?'<p class="gnum">意思一樣但字不同？你可以按「算對」。</p>':''}`:'<p class="gnum">這題沒有人猜</p>'}
     ${fin?`<div class="win">${w.length?`🏆 PK 冠軍：${w.map(x=>esc(x.nick)).join('、')}（猜中 ${top} 題）`:'全部猜完了！'}</div>`:''}`;
-    btn=fin?'<div class="claim">全部猜完了，新年快樂！</div>':`<button class="btn big" id="bNext">下一題（剩 ${st.left} 題）</button>`}
+    btn=fin?'<div class="claim">全部猜完了，新年快樂！</div>':`<button class="btn big" id="bNext">拆完了，下一題（剩 ${st.left} 題）</button>`}
   else{stage='<div class="drum">猜謎</div><p class="sub">按下按鈕，隨機抽出第一題。</p>';btn=st.left?`<button class="btn big" id="bNext">抽第一題（剩 ${st.left} 題）</button>`:''}
-  return `<div class="card center"><h2>猜謎時間</h2><p class="sub">看注音和提示，每個人在自己手機上打字猜謎底；按「公布答案」揭曉謎底和許願的人。猜中一題得一分。</p>${stage}
+  return `<div class="card center"><h2>猜謎時間</h2><p class="sub">看注音和提示，每個人在自己手機上打字猜謎底；按「公布答案」揭曉謎底和許願的人，接著拆那份禮物。猜中一題得一分。</p>${stage}
     <div class="row" style="justify-content:center">${btn}</div></div>${(S.me&&S.me.isCur&&cur&&!cur.open)?'':(S.me&&S.me.wish&&!S.me.wish.answer&&!S.me.wish.opened?`<div class="card" style="margin-top:20px">${ansHTML()}</div>`:'')}${boardHTML()}
     ${st.revealed.length?`<div class="card" style="margin-top:20px"><h3>已經猜過的謎題</h3><div class="done-list">${st.revealed.map(c=>`<div class="mini"><div>No.${esc(c.no)}</div><div class="mi">${(c.ini||[]).map(esc).join('')}</div>${c.answer?`<div>${esc(c.answer)}</div>`:''}<div class="who">${esc(c.owner||'')}</div></div>`).join('')}</div></div>`:''}`}
 function bReveal(){bAns();if(S.rolling)flicker(()=>'No.'+(1+Math.floor(Math.random()*Math.max(1,S.st.numbered))));
